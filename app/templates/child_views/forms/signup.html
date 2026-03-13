@@ -1,0 +1,78 @@
+{% extends "base_form/base_form_submit.html" %}
+
+{% block head %}
+    <!-- Adds parent styling (e.g., common.css) to childview -->
+    {{ super() }}
+{% endblock %}
+
+{% block pageheader %}Sign Up{% endblock %}
+
+{% block content %}
+<style>
+    .feedback {
+      color: red;
+    }
+    
+    .feedback.orange {
+      color: orange;
+    }
+    
+    .feedback.green {
+      color: green;
+    }
+</style>
+
+<h2>Sign Up</h2>
+
+<form action="" method="post" id="signup-form">
+    {{ form.csrf_access_token }}
+    <p>
+        <label for="email">{{ form.email.label }}</label> <br>
+        <input type="text" id="email" name="email" size="30" required>
+    </p>
+    <p>
+        <label for="password">{{ form.password.label }}</label> <br>
+        <input type="password" id="password" name="password" size="30" required onkeyup="validate_password()">
+        <span id="password_feedback" class="feedback"></span>
+    </p>
+    <p>
+        <label for="confirm_password">{{ form.confirm_password.label }}</label> <br>
+        <input type="password" id="confirm_password" name="confirm_password" size="30" required onkeyup="validate_password()">
+    </p>
+    <p>
+        <label for="first_name">{{ form.first_name.label }}</label> <br>
+        <input type="text" id="first_name" name="first_name" size="30">
+    </p>
+    <p>
+        <label for="last_name">{{ form.last_name.label }}</label> <br>
+        <input type="text" id="last_name" name="last_name" size="30">
+    </p>
+    <p>
+        {{ form.submit() }}
+    </p>
+</form>
+<script>
+  $(document).ready(function() {
+      $('#signup-form').on('submit', function(event) {
+          event.preventDefault(); // Prevent default form submission
+  
+          $.ajax({
+              type: 'POST',
+              url: '/signup', // Flask route for signup
+              data: $(this).serialize(), // Serialize form data
+              success: function(response) {
+                  // Handle successful signup response
+                  $('#signup-form')[0].reset(); // Reset the form
+                  // Redirect to verification page or show success message
+                  window.location.href = '/verification';
+              },
+              error: function(xhr, status, error) {
+                  // Handle errors (show flash messages, etc.)
+                  console.error('Error:', error);
+                  alert('Signup failed. Please try again.');
+              }
+          });
+      });
+  });
+</script>
+{% endblock %}

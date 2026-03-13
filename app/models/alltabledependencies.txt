@@ -1,0 +1,23 @@
+
+corporations → almost everything depends on it
+employees → needed for assignments, payroll, hours
+tools + supplies → independent reference data
+gigs → needs corporation
+tasks → needs gigs
+employee_gig_hours → needs employees + gigs
+payroll_runs → needs corporations
+paychecks → needs payroll_runs + employees
+employee_ytd_wages → should come after paychecks (as it's typically derived)
+Financial/tax entries → depend on gigs, income, costs
+
+
+# Run Order is important for FK dependencies
+corporations → employees → tools/supplies → gigs → tasks → taskgroup_task → employee_gig_hours → payroll_runs → paychecks → employee_ytd_wages → cogs_entries/income_events/overhead_entries/monthly_expenses → capital_events → tax_estimates → tax_installments
+
+financial_snapshots;
+gig_employee;
+gig_tool;
+task_assignments;
+task_employee;
+task_supplies;
+task_tool;

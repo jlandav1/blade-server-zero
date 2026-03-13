@@ -1,0 +1,77 @@
+<!-- templates/child_views/admin/list_items.html -->
+{% extends 'base_admin/base_admin.html' %}
+
+{% block head %}
+    <!-- Parent styling -->
+    {{ super() }}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/child_views/admin/list_items.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/common/common_buttons.css') }}">
+{% endblock %}
+
+{% block content %}
+<h1 class="view-header">Item List</h1>
+    {% if items %}
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-12">
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th class="text-center">Image</th>
+                                    <th class="text-center">Name</th>
+                                    <th class="text-center">Created</th>
+                                    <th class="text-center">Category</th>
+                                    <th class="text-center">Subcategory</th>
+                                    <th class="text-center">Price</th>
+                                    <th class="text-center">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for item, category_name, subcategory_name in items %}
+                                    <tr>
+                                        <!-- Item Image -->
+                                        <td class="text-center">
+                                            <div class="image-container">
+                                                {% if item.image_urls and item.image_urls|length > 0 %}
+                                                    <img src="{{ item.image_urls[0] }}" style="max-width: 100px; height: auto; margin-right: 10px; border-radius: 5px;">
+                                                {% else %}
+                                                    <p>No images available</p>
+                                                {% endif %}
+                                            </div>
+                                        </td>
+                                        <td class="text-center">{{ item.item_name }}</td> <!-- Display item name -->
+                                        <td class="text-center">{{ item.created_at.strftime('%m-%d-%Y') }}</td> <!-- Display the upload date -->
+                                        <td class="text-center">{{ category_name }}</td>  <!-- Display category name -->
+                                        <td class="text-center">{{ subcategory_name }}</td>  <!-- Display subcategory name -->
+                                        <td class="text-center">{{ item.price | currency }}</td>  <!-- Format price as currency -->
+                                        <td class="text-center vertical-buttons">
+                                            <a href="{{ url_for('item.view_item', id=item.id) }}" class="btn btn-add">View</a>
+                                            <a href="{{ url_for('item.edit_item', id=item.id) }}" class="btn btn-edit">Edit</a>
+                                            <a href="{{ url_for('item.delete_item', id=item.id) }}" class="btn btn-delete">Delete</a>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="text-center">
+            <td class="text-center">
+                <a href="{{ url_for('item.create_item') }}" 
+                class="submit-btn">
+                Add Item
+                </a>
+            </td>
+        </div>
+    {% else %}
+        <p>No items available.</p>
+    {% endif %}
+{% endblock %}
+
+{% block scripts %}
+    <!-- Parent scripts -->
+    {{ super() }}
+{% endblock %}

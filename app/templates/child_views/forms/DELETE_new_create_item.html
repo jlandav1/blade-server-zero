@@ -1,0 +1,352 @@
+{% extends "base_form/base_form_submit.html" %}
+
+{% block head %}
+    <!-- Parent styling -->
+    {{ super() }}
+    <!-- <link rel="stylesheet" href="{{ url_for('static', filename='css/child_views/admin/edit_item.css') }}"> -->
+{% endblock %}
+
+{% block pageheader %}Create New Item{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>Upload Multiple Images</h1>
+
+    <div class="flash-messages">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+    </div>
+
+    <div id="dynamic-messages"></div>
+
+
+    <form method="POST" enctype="multipart/form-data" id="multiImageUploadForm">
+        {{ form.csrf_token }}
+
+        {% from "common/form_notifications.html" import render_field %}
+
+        <div class="form-section item-details-section">
+            <h2>Item Details</h2>
+            {{ render_field(form.item_name, placeholder='e.g., Laptop Pro X') }}
+            {{ render_field(form.description, placeholder='A powerful new laptop.') }}
+            {{ render_field(form.price, placeholder='999.99') }}
+            {{ render_field(form.quantity_in_stock, placeholder='100') }}
+            {{ render_field(form.category_id) }}
+            {{ render_field(form.subcategory_id) }}
+        </div>
+        
+        <div id="image-forms-container">
+            {% for image_form_entry in form.images %}
+            <div class="form-section image-section" data-index="{{ loop.index0 }}">
+                <h2>Image Details #<span class="image-index">{{ loop.index0 + 1 }}</span></h2>
+                
+                {# Using the render_field macro for each field #}
+                {{ render_field(image_form_entry.image_id, placeholder='e.g., 12345 (Logical ID for this image)') }}
+                {% if image_form_entry.image_id.description %}<p class="help-block">{{ image_form_entry.image_id.description }}</p>{% endif %}
+
+                {# item_id is now retrieved from the parent form's new_item.id in the route,
+                   so this field might be redundant or automatically populated on client-side if needed.
+                   For now, leaving it as it was in your original snippet, but consider its necessity.
+                   If it's truly not user-input, it should be a HiddenField or removed from template. #}
+                {{ render_field(image_form_entry.item_id, placeholder='e.g., 1 (Associated Item ID)') }}
+                {% if image_form_entry.item_id.description %}<p class="help-block">{{ image_form_entry.item_id.description }}</p>{% endif %}
+
+                {{ render_field(image_form_entry.file_name, placeholder='e.g., my-product-image.jpg (Optional, defaults to original)') }}
+                {% if image_form_entry.file_name.description %}<p class="help-block">{{ image_form_entry.file_name.description }}</p>{% endif %}
+
+                {# File input handled slightly differently as it doesn't always take 'form-control' well #}
+                <div class="form-group">
+                    {{ image_form_entry.image_file.label }}
+                    {{ image_form_entry.image_file() }}
+                    {% if image_form_entry.image_file.errors %}
+                        <div class="myalert">
+                            {% for error in image_form_entry.image_file.errors %}
+                                <p class="myalert-error">{{ image_form_entry.image_file.label.text }}: {{ error }}</p>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                    {% if image_form_entry.image_file.description %}<p class="help-block">{{ image_form_entry.image_file.description }}</p>{% endif %}
+                </div>
+
+                {{ render_field(image_form_entry.image_type) }}
+                {% if image_form_entry.image_type.description %}<p class="help-block">{{ image_form_entry.image_type.description }}</p>{% endif %}
+
+                {{ render_field(image_form_entry.sort_order, placeholder='e.g., 0 (Order in gallery)') }}
+                {% if image_form_entry.sort_order.description %}<p class="help-block">{{ image_form_entry.sort_order.description }}</p>{% endif %}
+
+                <h3>SEO & Accessibility</h3>
+                {{ render_field(image_form_entry.alt_text, placeholder='e.g., A red t-shirt with a bear logo') }}
+                {% if image_form_entry.alt_text.description %}<p class="help-block">{{ image_form_entry.alt_text.description }}</p{% endif %}
+
+                {{ render_field(image_form_entry.description, placeholder='e.g., Detailed description of the product image.') }}
+                {% if image_form_entry.description.description %}<p class="help-block">{{ image_form_entry.description.description }}</p>{% endif %}
+
+                {{ render_field(image_form_entry.keywords, placeholder='e.g., t-shirt, red, bear, clothing') }}
+                {% if image_form_entry.keywords.description %}<p class="help-block">{{ image_form_entry.keywords.description }}</p>{% endif %}
+
+                <h3>Storage & Optimization</h3>
+                {# REMOVED: image_form_entry.url is no longer a user input #}
+                {# It's automatically generated by the backend and saved to the DB #}
+                {{ render_field(image_form_entry.compression_level, placeholder='e.g., 80 (0-100, 100 for no compression)') }}
+                {% if image_form_entry.compression_level.description %}<p class="help-block">{{ image_form_entry.compression_level.description }}</p>{% endif %}
+
+                <h3>Legal & Compliance</h3>
+                {{ render_field(image_form_entry.license, placeholder='e.g., Creative Commons BY 4.0') }}
+                {% if image_form_entry.license.description %}<p class="help-block">{{ image_form_entry.license.description }}</p>{% endif %}
+
+                {{ render_field(image_form_entry.source, placeholder='e.g., John Doe Photography') }}
+                {% if image_form_entry.source.description %}<p class="help-block">{{ image_form_entry.source.description }}</p>{% endif %}
+
+                {{ render_field(image_form_entry.usage_restrictions, placeholder='e.g., For editorial use only') }}
+                {% if image_form_entry.usage_restrictions.description %}<p class="help-block">{{ image_form_entry.usage_restrictions.description }}</p>{% endif %}
+
+                <button type="button" class="btn btn-danger remove-image-section">Remove Image</button>
+            </div>
+            {% endfor %}
+        </div>
+
+        <button type="button" class="btn btn-primary" id="add-image-section">Add Another Image</button>
+        <br>
+        <div class="form-group mt-3"> {# Add some margin top to separate buttons #}
+            {{ form.submit(class="btn btn-success") }}
+        </div>
+    </form>
+</div>
+{% endblock %}
+
+{% block scripts %}
+    {{ super() }}
+    <script>
+        // Declare csrfToken at the top level (global scope)
+        let csrfToken = null; // Initialize to null or empty string
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set csrfToken from the hidden field, assuming Flask-WTF puts it there
+            const csrfInput = document.querySelector('input[name="csrf_token"]');
+            if (csrfInput) {
+                csrfToken = csrfInput.value;
+            } else {
+                console.warn("CSRF token input not found. AJAX requests may fail.");
+            }
+
+            const container = document.getElementById('image-forms-container');
+            const addImageButton = document.getElementById('add-image-section');
+            const form = document.getElementById('multiImageUploadForm');
+            const dynamicMessagesDiv = document.getElementById('dynamic-messages');
+
+            // Function to re-index field names and update headers
+            function reIndexFields() {
+                const sections = container.querySelectorAll('.image-section');
+                sections.forEach((section, index) => {
+                    section.dataset.index = index; // Update data-index
+                    section.querySelector('.image-index').textContent = index + 1; // Update visible number
+
+                    // Update names for all input, select, textarea elements
+                    section.querySelectorAll('input, select, textarea').forEach(input => {
+                        const originalName = input.name;
+                        if (originalName) {
+                            input.name = originalName.replace(/images-\d+-/, `images-${index}-`);
+                            input.id = input.id.replace(/images-\d+-/, `images-${index}-`);
+                        }
+                    });
+
+                    // Update 'for' attribute of labels
+                    section.querySelectorAll('label').forEach(label => {
+                        const originalFor = label.htmlFor;
+                        if (originalFor) {
+                            label.htmlFor = originalFor.replace(/images-\d+-/, `images-${index}-`);
+                        }
+                    });
+                });
+            }
+
+            // Add Image Section
+            addImageButton.addEventListener('click', function() {
+                const lastSection = container.querySelector('.image-section:last-of-type');
+                let newIndex = 0;
+                if (lastSection) {
+                    newIndex = parseInt(lastSection.dataset.index) + 1;
+                }
+
+                // Create a new section by cloning the last one.
+                // It's crucial that your form.images has at least one entry when rendering the template initially.
+                const newSection = lastSection ? lastSection.cloneNode(true) : null;
+                
+                if (!newSection) {
+                    console.error("No initial image form section found to clone. Ensure form.images has at least one entry on render.");
+                    AppHelpers.displayMessage("Could not add new image section. Please refresh.", "danger");
+                    return;
+                }
+
+                newSection.dataset.index = newIndex;
+                newSection.querySelector('.image-index').textContent = newIndex + 1;
+
+                // Clear input values and remove error messages from the cloned section
+                newSection.querySelectorAll('input:not([type="submit"]):not([type="hidden"]), textarea, select').forEach(input => {
+                    input.value = '';
+                    if (input.tagName === 'SELECT') {
+                        input.selectedIndex = 0; // Reset select to first option
+                    }
+                });
+                newSection.querySelectorAll('input[type="checkbox"], input[type="radio"]').forEach(input => {
+                    input.checked = false;
+                });
+                newSection.querySelectorAll('.myalert').forEach(alertDiv => {
+                    alertDiv.innerHTML = ''; // Clear error messages displayed by macro
+                });
+                newSection.querySelectorAll('.is-invalid').forEach(el => {
+                    el.classList.remove('is-invalid'); // Remove highlighting from cloned section
+                });
+
+                let removeButton = newSection.querySelector('.remove-image-section');
+                if (!removeButton) {
+                    removeButton = document.createElement('button');
+                    removeButton.type = 'button';
+                    removeButton.classList.add('btn', 'btn-danger', 'remove-image-section');
+                    removeButton.textContent = 'Remove Image';
+                    newSection.appendChild(removeButton); // Add remove button if it somehow got lost
+                }
+                // Ensure the event listener is correctly attached to the new button (delegation is better for dynamic elements)
+                // If using delegation below, no need to add event listener here.
+
+                container.appendChild(newSection);
+                reIndexFields();
+            });
+
+            // Remove Image Section (Event Delegation for dynamically added elements)
+            container.addEventListener('click', function(event) {
+                if (event.target.classList.contains('remove-image-section')) {
+                    const sectionToRemove = event.target.closest('.image-section');
+                    // Ensure at least one section remains if you have a min_entries=1 requirement
+                    // Adjust this logic if you want to allow 0 image sections or if item creation without images is allowed.
+                    if (sectionToRemove && container.querySelectorAll('.image-section').length > 1) {
+                        sectionToRemove.remove();
+                        reIndexFields();
+                    } else if (container.querySelectorAll('.image-section').length <= 1) {
+                        AppHelpers.displayMessage("You must have at least one image section.", "info");
+                    }
+                }
+            });
+
+            // Initial re-indexing just in case (useful if `form.images` comes with pre-filled data)
+            reIndexFields();
+
+            // --- AJAX Submission Logic ---
+            form.addEventListener('submit', function(event) {
+                event.preventDefault(); // Prevent default form submission
+
+                // Clear any previous dynamic messages before new submission
+                dynamicMessagesDiv.innerHTML = '';
+                // Also clear all existing field error highlights
+                document.querySelectorAll('.is-invalid').forEach(el => el.classList.remove('is-invalid'));
+                document.querySelectorAll('.myalert p').forEach(p => p.remove()); // Clear previous WTForms errors in .myalert
+
+                const formData = new FormData(form);
+
+                fetch(form.action, {
+                    method: form.method,
+                    body: formData,
+                    headers: {
+                        'X-Requested-With': 'XMLHttpRequest',
+                        // Include CSRF token in headers for AJAX requests
+                        'X-CSRFToken': csrfToken // Or use 'X-CSRF-TOKEN' depending on your setup
+                    }
+                })
+                .then(response => {
+                    const contentType = response.headers.get("content-type");
+                    if (response.redirected) {
+                        // If the backend sent a redirect, follow it directly
+                        window.location.href = response.url;
+                        return; // Stop further processing
+                    } else if (contentType && contentType.indexOf("application/json") !== -1) {
+                        return response.json();
+                    } else {
+                        return response.text().then(text => {
+                            console.error("Received non-JSON response:", text);
+                            AppHelpers.displayMessage("Unexpected server response (not JSON or redirect).", "danger");
+                            return Promise.reject("Non-JSON response"); // Propagate error
+                        });
+                    }
+                })
+                .then(data => {
+                    // Only process data if it's not a redirect
+                    if (data) { 
+                        AppHelpers.displayMessage(data.message, data.category);
+
+                        // Display field-specific errors
+                        if (data.errors) {
+                            for (const fieldName in data.errors) {
+                                if (data.errors.hasOwnProperty(fieldName)) {
+                                    const fieldErrors = data.errors[fieldName];
+                                    fieldErrors.forEach(errorText => {
+                                        // Attempt to highlight the specific input field based on the fieldName
+                                        const match = fieldName.match(/Image (\d+) - (.*)/);
+                                        if (match) {
+                                            const imageIndex = parseInt(match[1]) - 1; // Convert to 0-based index
+                                            // Convert formatted field name from backend ('Image N - Field Name')
+                                            // back to a name that can be queried in the form ('field_name' or 'images-N-field_name')
+                                            const originalFieldName = match[2].toLowerCase().replace(/ /g, '_');
+                                            
+                                            const targetSection = container.querySelector(`.image-section[data-index="${imageIndex}"]`);
+                                            if (targetSection) {
+                                                // Find the input by its name attribute part (e.g., 'image_file' or 'alt_text')
+                                                // Using [name$=""] ensures it matches the end of the name string
+                                                const targetInput = targetSection.querySelector(`[name$="${originalFieldName}"]`);
+                                                if (targetInput) {
+                                                    targetInput.classList.add('is-invalid'); // Highlight the input
+                                                    // Add error message next to the field
+                                                    const formGroup = targetInput.closest('.form-group');
+                                                    if (formGroup) {
+                                                        let alertDiv = formGroup.querySelector('.myalert');
+                                                        if (!alertDiv) { // Create if it doesn't exist
+                                                            alertDiv = document.createElement('div');
+                                                            alertDiv.className = 'myalert';
+                                                            formGroup.appendChild(alertDiv);
+                                                        }
+                                                        const errorP = document.createElement('p');
+                                                        errorP.className = 'myalert-error';
+                                                        // Attempt to use the label text, or fallback to formatted field name
+                                                        const labelText = targetInput.previousElementSibling && targetInput.previousElementSibling.tagName === 'LABEL' ? targetInput.previousElementSibling.textContent.trim().replace(':', '') : formattedFieldName;
+                                                        errorP.textContent = `${labelText}: ${errorText}`;
+                                                        alertDiv.appendChild(errorP);
+                                                    }
+                                                } else {
+                                                    // Fallback for fields not directly matched by name (e.g., category_id on main form)
+                                                    const p = document.createElement('p');
+                                                    p.className = `myalert-danger`;
+                                                    p.textContent = `Error for ${fieldName}: ${errorText}`;
+                                                    dynamicMessagesDiv.appendChild(p);
+                                                }
+                                            } else {
+                                                // If image section not found, display in general dynamic messages
+                                                const p = document.createElement('p');
+                                                p.className = `myalert-danger`;
+                                                p.textContent = `Error for ${fieldName}: ${errorText}`;
+                                                dynamicMessagesDiv.appendChild(p);
+                                            }
+                                        } else {
+                                            // Handle general form errors (e.g., category_id, subcategory_id errors)
+                                            const p = document.createElement('p');
+                                            p.className = `myalert-danger`;
+                                            const formattedFieldName = fieldName.replace('_', ' ').split(' ').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
+                                            p.textContent = `Error for ${formattedFieldName}: ${errorText}`;
+                                            dynamicMessagesDiv.appendChild(p);
+                                        }
+                                    });
+                                }
+                            }
+                        }
+                    }
+                })
+                .catch(error => {
+                    console.error('Error submitting form:', error);
+                    AppHelpers.displayMessage('An unexpected network error occurred. Please try again.', 'danger');
+                });
+            });
+        });
+    </script>
+{% endblock %}"

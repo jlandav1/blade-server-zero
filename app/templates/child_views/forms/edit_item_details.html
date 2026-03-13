@@ -1,0 +1,69 @@
+<!-- Flash Notification Container -->
+{% include 'base_form/notification.html' %}
+
+<!-- Add for Systematic Notifications -->
+{% from "common/form_notifications.html" import render_field %}
+
+<h2>Update Details</h2>
+<form id="edit-item-form" method="POST" action="{{ url_for('item.edit_item', id=item.id) }}">
+    {{ edit_form.hidden_tag() }}
+
+    <input type="hidden" name="csrf_access_token" value="{{ csrf_access_token }}">
+    <!-- Hidden input to store the item ID -->
+     <input type="hidden" id="item-id" name="item_id" value="{{ item.id }}">
+
+    <!-- Hidden input fields containing the Jinja route for file POST in when editing -->
+    <input type="hidden" id="get-subcategories" value="{{ url_for('subcategory.get_subcategories_by_category_id', category_id=0)}}"> <!-- Set default category_id in dynamic route '/subcategory/get-subcategories/<int:category_id>' -->
+    <input type="hidden" id="edit-item-url" value="{{ url_for('item.edit_item', id=0)}}"> <!-- Set default item id in dynamic route 'items/edit-item/<int:id>'-->
+    <input type="hidden" id="get-item-image-urls" value="{{ url_for('item.get_items_image_urls', id=0) }}"> <!-- Set default item id in dynamic route '/get-item-image-urls/<int:id>/<int:order>'-->
+    <input type="hidden" id="get-item-to-delete-image-url" value="{{ url_for('item.get_item_image_url_to_delete') }}"> <!-- Set default item id and image order in dynamic route '/get-image-url-to-delete/<int:id>' -->
+    <input type="hidden" id="delete-image-from-storage" value="{{ url_for('item.delete_image_from_storage') }}"> <!-- Set default object_link to placeholder in dynamic route '/delete-image-from-storage/<string:object_link>' -->
+    <input type="hidden" id="delete-item-from-database" value="{{ url_for('item.delete_item', id=0) }}"> <!-- Delete item from the database '/delete-item/<int:id>'' -->
+    <!-- <input type="hidden" id="upload-image-to-database" value="{{ url_for('item.upload_images', id=0) }}"> --> <!-- Update Item in DB '/edit-item/<int:id>' --> 
+
+    <!-- Item Name -->
+    {{ render_field(edit_form.item_name) }}
+
+    <!-- Category -->
+    {{ render_field(edit_form.category_id, id="category_id") }}
+
+    <!-- Subcategory (manually rendered) -->
+    <div class="form-group">
+        <label for="subcategory_id">Subcategory</label>
+        <select id="subcategory_id" name="subcategory_id" class="form-control" required>
+            <option value="" disabled selected hidden>-- Select Subcategory --</option>
+            {% for val, label in edit_form.subcategory_id.choices %}
+                <option value="{{ val }}" {% if val == edit_form.subcategory_id.data %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+        </select>
+        <div class="myalert" id="myalert-subcategory_id">
+            {% if edit_form.subcategory_id.errors %}
+                {% for error in edit_form.subcategory_id.errors %}
+                    <p class="myalert-error">Subcategory: {{ error }}</p>
+                {% endfor %}
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Description -->
+    {{ render_field(edit_form.description) }}
+
+    <!-- Price -->
+    {{ render_field(edit_form.price) }}
+
+    <!-- Quantity -->
+    {{ render_field(edit_form.quantity_in_stock) }}
+
+    <!-- Submit Button -->
+    <div class="form-group">
+        {{ edit_form.submit(class="submit-btn") }}
+    </div>
+
+</form>
+
+<script>
+// Triggered on form submission
+const itemId = document.getElementById('item-id').value;
+const accessToken = localStorage.getItem('access_token_cookie');
+const csrfToken = document.getElementById('csrf_access_token').value;
+</script>

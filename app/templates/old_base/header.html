@@ -1,0 +1,48 @@
+{% block head %}
+<div class="container">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <!-- Main Flex Container -->
+        <div class="d-flex justify-content-between align-items-center w-100">
+            <!-- Logo Section -->
+            <div class="d-flex justify-content-center align-items-center">
+                <img src="{{ url_for('static', filename='images/logo_large.svg') }}" class="d-inline-block align-top logo" alt="Logo">
+            </div>
+
+            <!-- Navbar Title -->
+            <div class="d-flex justify-content-center align-items-center">
+                <a class="navbar-brand" href="#">
+                    <span class="navbar-title">{{ page_header }}</span>
+                </a>
+            </div>
+
+            <!-- Hamburger Menu -->
+            <div class="d-flex justify-content-center align-items-center">
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Dropdown Menu Section -->
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav w-100 d-flex justify-content-center"> <!-- Ensure the ul is centered -->
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('about') }}">About Us</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('user.contact_us') }}">Contact Us</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('clearance') }}">Latest</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('user.login') }}">Login</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('user.register') }}">Register</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+</div>
+{% endblock %}

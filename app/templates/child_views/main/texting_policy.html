@@ -1,0 +1,87 @@
+<!-- child_views/main/texting_policy.html -->
+{% extends 'base_master/master.html' %}
+
+{% block head %}
+    <!-- Include Common Styling -->
+    {{ super() }}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/child_views/main/policies.css') }}">
+{% endblock %}
+
+{% block body %}
+    <header>
+        <h1>{{ config['APP_NAME'] }} Texting Policy and Process</h1>
+    </header>
+
+    <div class="container">
+        <h2>Texting Policy and Process Compliant with the Telephone Consumer Protection Act (TCPA)</h2>
+
+        <p>At {{ config['APP_NAME'] }}, we value our customers' privacy and strive to comply with all relevant regulations, including the Telephone Consumer Protection Act (TCPA). This policy outlines the processes and requirements for obtaining consent before sending text messages and ensures compliance with the TCPA for our SMS campaigns.</p>
+
+        <h3>1. Opt-In Process:</h3>
+        <p>Customers must explicitly opt in to receive text messages from us. We employ the following opt-in methods:</p>
+        <ul>
+            <li><strong>Website Opt-In:</strong> Customers can opt in through a self-service process on our website (e.g., {{ config['APP_DOMAIN'] }}). By entering their phone number and confirming their consent, customers agree to receive SMS messages related to account updates, promotional offers, and other relevant communications.</li>
+            <li><strong>In-Store Opt-In:</strong> Customers may opt in at our physical locations by voluntarily providing their phone number when requesting text message-based services, such as receipt reminders or promotional offers. The customer must confirm that they agree to receive text messages.</li>
+            <li><strong>SMS Opt-In:</strong> Customers can opt in by texting a specific keyword (e.g., "START") to a designated short code. Upon sending the message, the customer receives a confirmation message explaining the terms and conditions of receiving SMS communications from us.</li>
+        </ul>
+        <p><strong>Consent Requirement:</strong> The customer must take an affirmative action (e.g., clicking "submit," texting the keyword, etc.) to confirm their opt-in. Consent must be obtained before any text messages are sent.</p>
+
+        <h3>2. Disclosure:</h3>
+        <p>We provide clear and conspicuous disclosure to all customers opting in. This includes:</p>
+        <ul>
+            <li><strong>Clear Purpose:</strong> The purpose of receiving messages (e.g., for account updates, promotions, offers, or customer service).</li>
+            <li><strong>Message Frequency:</strong> How often customers can expect to receive messages.</li>
+            <li><strong>Message/Data Rates:</strong> A disclosure that standard message and data rates may apply.</li>
+            <li><strong>Opt-Out Instructions:</strong> Clear instructions on how customers can stop receiving text messages, typically by replying with "STOP" to any message.</li>
+        </ul>
+        <p><strong>Example:</strong><br>
+        "By entering your phone number, you consent to receive text messages from {{ config['APP_NAME'] }} about your account and offers. Message and data rates may apply. Reply 'STOP' to opt-out at any time."</p>
+
+        <h3>3. Confirmation and Double Opt-In:</h3>
+        <p>After a customer opts in via any of the methods above, they will receive a confirmation message confirming their consent to receive SMS messages. The message will include details on how to opt-out and the type of messages they will receive.</p>
+        <p><strong>Example of Confirmation Message:</strong><br>
+        "Thanks for signing up! You’ll receive updates and offers from {{ config['APP_NAME'] }}. Reply 'STOP' to unsubscribe."</p>
+
+        <h3>4. Opt-Out Process:</h3>
+        <p>We provide an easy, straightforward way for customers to withdraw their consent at any time. The opt-out process is fully compliant with the TCPA and includes the following features:</p>
+        <ul>
+            <li><strong>Texting "STOP":</strong> Customers can reply with the keyword "STOP" to any message they receive to immediately stop receiving further SMS messages. Upon receiving the "STOP" message, we will send a final confirmation that the customer has been unsubscribed.</li>
+            <li><strong>Unsubscribe at Any Time:</strong> The ability to opt-out at any time is reinforced by including instructions in each message sent to customers (e.g., "Reply 'STOP' to unsubscribe").</li>
+        </ul>
+        <p><strong>Example of Opt-Out Confirmation Message:</strong><br>
+        "You have successfully unsubscribed from {{ config['APP_NAME'] }} SMS alerts. You will no longer receive messages. To resubscribe, text 'START' to [short code]."</p>
+
+        <h3>5. Data Privacy and Security:</h3>
+        <p>We are committed to protecting customer data. Phone numbers collected for SMS campaigns will only be used for the purpose of sending messages related to the customer’s request, and we will not share them with third parties without explicit consent.</p>
+
+        <h3>6. TCPA Compliance Monitoring:</h3>
+        <p>To ensure ongoing compliance with the TCPA, we will:</p>
+        <ul>
+            <li>Regularly review our SMS practices to confirm that they meet TCPA requirements.</li>
+            <li>Train staff to ensure they understand and enforce the requirements of the TCPA.</li>
+            <li>Maintain records of consent for SMS communications, including opt-in dates and methods, for compliance verification if needed.</li>
+        </ul>
+
+        <h3>7. Message Content and Frequency:</h3>
+        <p>The content of our messages is limited to the purpose for which consent was given (e.g., account notifications, promotions, customer service). We will not send unsolicited marketing messages without prior explicit consent.</p>
+        <p><strong>Frequency Limitations:</strong> We will communicate with users at a reasonable frequency to avoid exceeding expectations. Promotional messages will be limited to a specific frequency (e.g., no more than 4-6 per month).</p>
+
+        <h3>8. No Automated Call Systems for SMS:</h3>
+        <p>We will not use automated dialing systems or artificial voices for sending text messages, in compliance with the TCPA.</p>
+
+        <h3>9. Monitoring and Enforcement:</h3>
+        <p>We monitor and audit our processes regularly to ensure full compliance with the TCPA and adjust our practices as needed. Any violations of this policy will be addressed promptly, and corrective actions will be taken to ensure future compliance.</p>
+
+        <h3>Acknowledgment:</h3>
+        <p>By providing your phone number, you acknowledge and agree to the above texting policy and process, including the receipt of text messages related to your account, offers, and other information from {{ config['APP_NAME'] }}. You also acknowledge that message and data rates may apply, and you can withdraw your consent at any time by replying "STOP."</p>
+    </div>
+
+    <footer>
+        <p class="footer-banner">&copy; {{ config['LAST_UPDATE'] }} {{ config['APP_NAME'] }}. All rights reserved.</p>
+    </footer>
+{% endblock %}
+
+{% block scripts %}
+{{ super() }}
+
+{% endblock %}

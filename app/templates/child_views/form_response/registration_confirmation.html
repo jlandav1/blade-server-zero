@@ -1,0 +1,17 @@
+{% extends "base_form/base_form_response.html" %}
+
+{% block head %}
+    <!-- Include Common Styling -->
+    {{ super() }}
+{% endblock %}
+
+{% block content %}
+<div class="success-container">
+    <div>
+        <p>All you have to do is verify your email address. Please click the verification link in your email and login.</p>
+    </div>
+</div>
+<div class="text-center">
+    <a class="submit-btn" href="{{ url_for('user.login') }}">Login In Now</a>
+</div>
+{% endblock %}

@@ -1,0 +1,635 @@
+<!-- Add for Systematic Notifications -->
+{% from "common/form_notifications.html" import render_field %}
+
+<h2>Update Details</h2>
+<form method="POST" action="{{ url_for('item.edit_item', id=item.id) }}">
+
+  {{ edit_form.hidden_tag() }}
+
+  <!-- Hidden Inputs -->
+  <input type="hidden" name="csrf_access_token" value="{{ csrf_access_token }}">
+  <input type="hidden" id="item-id" name="item_id" value="{{ item.id }}">
+
+  <input type="hidden" id="get-subcategories" value="{{ url_for('subcategory.get_subcategories_by_category_id', category_id=0) }}">
+  <input type="hidden" id="edit-item-url" value="{{ url_for('item.edit_item', id=0) }}">
+  <input type="hidden" id="get-item-image-urls" value="{{ url_for('item.get_items_image_urls', id=0) }}">
+  <input type="hidden" id="get-item-to-delete-image-url" value="{{ url_for('item.get_item_image_url_to_delete') }}">
+  <input type="hidden" id="delete-image-from-storage" value="{{ url_for('item.delete_image_from_storage') }}">
+  <input type="hidden" id="delete-item-from-database" value="{{ url_for('item.delete_item', id=0) }}">
+
+  <!-- Item Name -->
+  {{ render_field(edit_form.item_name) }}
+
+  <!-- Category -->
+  {{ render_field(edit_form.category_id, id="category_id") }}
+
+  <!-- Subcategory (manually rendered to support placeholder) -->
+  <div class="form-group">
+    <label for="subcategory_id">Subcategory:</label>
+    <select id="subcategory_id" name="subcategory_id" class="form-control" required>
+      <option value="" disabled selected hidden>-- Select Subcategory --</option>
+      {% for val, label in edit_form.subcategory_id.choices %}
+        <option value="{{ val }}" {% if val == edit_form.subcategory_id.data %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+
+    {% if edit_form.subcategory_id.errors %}
+      <div class="myalert">
+        {% for error in edit_form.subcategory_id.errors %}
+          <p class="myalert-error">Subcategory: {{ error }}</p>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="myalert"></div>
+    {% endif %}
+  </div>
+
+  <!-- Description -->
+  {{ render_field(edit_form.description) }}
+
+  <!-- Price -->
+  {{ render_field(edit_form.price) }}
+
+  <!-- Quantity -->
+  {{ render_field(edit_form.quantity_in_stock) }}
+
+  <!-- Submit Button -->
+  <div class="form-group">
+    {{ edit_form.submit(class="submit-btn") }}
+  </div>
+
+  <div class="form-messages"></div>
+</form>
+
+<script>
+
+// Ensure this variable is defined if not already (it's the main container for general messages)
+// For example, if you have <div id="dynamic-messages"> in your base template
+  const dynamicMessagesDiv = document.getElementById('dynamic-messages'); 
+
+// Helper function to display general messages (e.g., success, info, or global errors)
+// This function assumes dynamicMessagesDiv exists in your HTML (e.g., in your base layout)
+// and that you have CSS for .myalert, .myalert-success, .myalert-danger, .fade-out, .close-btn
+function displayMessage(data) {
+    if (dynamicMessagesDiv) {
+        // Option: Clear any previous general messages (if you want only one message at a time)
+        dynamicMessagesDiv.innerHTML = ''; 
+
+        // Determine the category for the alert class
+        const alertCategoryClass = data.category || (data.success ? 'success' : 'danger');
+
+        // 1. Create the main alert container div
+        const alertDiv = document.createElement('div');
+        alertDiv.className = 'myalert'; 
+
+        // 2. Create the paragraph element for the message
+        const p = document.createElement('p');
+        p.className = `myalert-${alertCategoryClass}`; 
+        p.textContent = data.message; 
+        alertDiv.appendChild(p);
+
+        // --- Add the close button ---
+        const closeBtn = document.createElement('button');
+        closeBtn.className = 'close-btn';
+        closeBtn.innerHTML = '&times;'; 
+        alertDiv.appendChild(closeBtn); 
+
+        dynamicMessagesDiv.appendChild(alertDiv); 
+
+        // --- Automatic Dismissal & Manual Close Logic ---
+        const autoDismissDelay = 5000; 
+        const fadeOutTransitionDuration = 500; 
+
+        let autoDismissTimeoutId = setTimeout(() => {
+            alertDiv.classList.add('fade-out'); 
+            setTimeout(() => alertDiv.remove(), fadeOutTransitionDuration);
+        }, autoDismissDelay);
+
+        closeBtn.addEventListener('click', () => {
+            clearTimeout(autoDismissTimeoutId); 
+            alertDiv.classList.add('fade-out'); 
+            setTimeout(() => alertDiv.remove(), fadeOutTransitionDuration);
+        });
+    }
+}
+
+
+// Your existing form submission JavaScript
+const itemId = document.getElementById('item-id').value;
+const accessToken = localStorage.getItem('access_token_cookie'); // Ensure this is correctly retrieved
+const csrfToken = document.getElementById('csrf_access_token').value;
+
+// Ensure editItemBlpRouteUrl is defined globally or within scope
+const editItemBlpRouteUrl = document.getElementById('edit-item-url').value; 
+
+// --- THIS IS THE CORRECTED PART ---
+// Delegate event to the form's submit button based on its name
+// This listener will now correctly trigger your AJAX and error handling logic
+$('form').on('click', 'button[name="submit_edit_form"]', function(event) {
+    event.preventDefault(); // Prevent default form submission
+    console.log("CSRF Token from hidden input:", csrfToken);
+
+    // Get form data from current values
+    const formData = {
+        csrf_access_token: csrfToken,
+        item_name: $("#item_name").val(),
+        description: $("#description").val(),
+        price: $("#price").val(),
+        quantity_in_stock: $("#quantity_in_stock").val(),
+        category_id: $("#category_id").val(),
+        subcategory_id: $("#subcategory_id").val()
+    };
+
+    console.log("Sending form data:", formData);
+
+    $.ajax({
+        url: editItemBlpRouteUrl.replace('0', itemId), // Adjust URL dynamically
+        type: 'POST',
+        data: formData,
+        xhrFields: {
+            withCredentials: true
+        },
+        success: function(response) {
+            console.log("Server response:", response);
+            displayMessage({message: 'Form data updated successfully!', category: 'success'});
+            // Optionally, clear form or redirect
+        },
+        error: function(xhr, status, error) {
+            console.error('Error:', xhr.responseText || error);
+
+            // 1. Clear all existing field errors and invalid states first
+            $('.form-group .myalert').empty(); // Clear content of .myalert divs within ALL form groups
+            $('input.is-invalid, select.is-invalid, textarea.is-invalid').removeClass('is-invalid'); // Remove red borders
+
+            // 2. Handle the error response
+            if (xhr.status === 400) { // Bad Request, typically validation errors
+                try {
+                    const responseData = JSON.parse(xhr.responseText);
+                    const fieldErrors = responseData.errors; // Expected field-specific errors
+                    const generalMessage = responseData.msg; // Expected general error message
+
+                    if (fieldErrors) {
+                        for (const fieldName in fieldErrors) {
+                            if (fieldErrors.hasOwnProperty(fieldName)) {
+                                const errorsForField = fieldErrors[fieldName];
+                                
+                                // Find the specific form-group for this field using its ID
+                                const $formGroup = $(`#${fieldName}`).closest('.form-group`);
+                                
+                                if ($formGroup.length) {
+                                    // Find the .myalert div within this specific form-group (created by the macro or manually)
+                                    const $errorDiv = $formGroup.find('.myalert');
+                                    // Find the label text for this field to prefix the error message
+                                    // This works for both macro-rendered and manually-rendered labels
+                                    const labelText = $formGroup.find(`label[for="${fieldName}"]`).text().replace(':', '').trim();
+
+                                    if ($errorDiv.length) {
+                                        $errorDiv.empty(); // Clear any old errors in this specific div
+                                        errorsForField.forEach(errorText => {
+                                            $errorDiv.append(`<p class="myalert-error">${labelText}: ${errorText}</p>`);
+                                        });
+                                        // Add 'is-invalid' class to the input/select/textarea element for visual feedback
+                                        $(`#${fieldName}`).addClass('is-invalid');
+                                    }
+                                } else {
+                                    // Fallback for errors that don't match a specific field ID (e.g., global CSRF, or general server errors)
+                                    // Display these using the general displayMessage function
+                                    displayMessage({
+                                        message: `${fieldName}: ${errorsForField.join(', ')}`,
+                                        category: 'danger'
+                                    });
+                                }
+                            }
+                        }
+                    }
+                    
+                    // Display any general message from the server response
+                    if (generalMessage) {
+                        displayMessage({message: generalMessage, category: 'danger'});
+                    }
+
+                    // If no specific errors or general message, show a generic 400 error
+                    if (!fieldErrors && !generalMessage) {
+                        displayMessage({message: 'An unknown validation error occurred (Status 400).', category: 'danger'});
+                    }
+
+                } catch (e) {
+                    console.error("Error parsing JSON or handling specific errors:", e);
+                    displayMessage({message: 'An error occurred while processing the form response.', category: 'danger'});
+                }
+            } else { // Handle other HTTP status errors (e.g., 500, 404)
+                displayMessage({message: `An unexpected error occurred: ${xhr.status} ${xhr.statusText || error}`, category: 'danger'});
+            }
+        }
+    });
+});
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h2>Update Details</h2>
+<form method="POST" action="{{ url_for('item.edit_item', id=item.id) }}">
+    
+    {{ edit_form.hidden_tag() }}
+
+    <input type="hidden" name="csrf_access_token" value="{{ csrf_access_token }}">
+    <!-- Hidden input to store the item ID -->
+    <input type="hidden" id="item-id" name="item_id" value="{{ item.id }}">
+
+    <!-- Hidden input fields containing the Jinja route for file POST in when editing -->
+    <input type="hidden" id="get-subcategories" value="{{ url_for('subcategory.get_subcategories_by_category_id', category_id=0)}}"> <!-- Set default category_id in dynamic route '/subcategory/get-subcategories/<int:category_id>' -->
+    <input type="hidden" id="edit-item-url" value="{{ url_for('item.edit_item', id=0)}}"> <!-- Set default item id in dynamic route 'items/edit-item/<int:id>'-->
+    <input type="hidden" id="get-item-image-urls" value="{{ url_for('item.get_items_image_urls', id=0) }}"> <!-- Set default item id in dynamic route '/get-item-image-urls/<int:id>/<int:order>'-->
+    <input type="hidden" id="get-item-to-delete-image-url" value="{{ url_for('item.get_item_image_url_to_delete') }}"> <!-- Set default item id and image order in dynamic route '/get-image-url-to-delete/<int:id>' -->
+    <input type="hidden" id="delete-image-from-storage" value="{{ url_for('item.delete_image_from_storage') }}"> <!-- Set default object_link to placeholder in dynamic route '/delete-image-from-storage/<string:object_link>' -->
+    <input type="hidden" id="delete-item-from-database" value="{{ url_for('item.delete_item', id=0) }}"> <!-- Delete item from the database '/delete-item/<int:id>'' -->
+    <!-- <input type="hidden" id="upload-image-to-database" value="{{ url_for('item.upload_images', id=0) }}"> --> <!-- Update Item in DB '/edit-item/<int:id>' --> 
+
+
+  
+    <!-- Item Name Field -->
+    <div class="form-group">
+        <label for="item_name">Item Name</label>
+        <input
+        type="text"
+        id="item_name"
+        name="item_name"
+        class="form-control"
+        value="{{ edit_form.item_name.data }}"
+        placeholder="Item Name"
+        required
+        />
+        {% if edit_form.item_name.errors %}
+        <div class="myalert">
+            {% for error in edit_form.item_name.errors %}
+            <p class="myalert-error">Item Name: {{ error }}</p>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="myalert"></div>
+        {% endif %}
+    </div>
+    
+    <!-- Category Field -->
+    <div class="form-group">
+        <label for="category_id">Category</label>
+        <select id="category_id" name="category_id" class="form-control" required>
+        <option value="" disabled selected hidden>-- Select Category --</option>
+        {% for val, label in edit_form.category_id.choices %}
+            <option value="{{ val }}" {% if val == edit_form.category_id.data %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+        </select>
+        {% if edit_form.category_id.errors %}
+        <div class="myalert">
+            {% for error in edit_form.category_id.errors %}
+            <p class="myalert-error">Category: {{ error }}</p>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="myalert"></div>
+        {% endif %}
+    </div>
+    
+    <!-- Subcategory Field -->
+    <div class="form-group">
+        <label for="subcategory_id">Subcategory</label>
+        <select id="subcategory_id" name="subcategory_id" class="form-control" required>
+        <option value="" disabled selected hidden>-- Select Subcategory --</option>
+        {% for val, label in edit_form.subcategory_id.choices %}
+            <option value="{{ val }}" {% if val == edit_form.subcategory_id.data %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+        </select>
+        {% if edit_form.subcategory_id.errors %}
+        <div class="myalert">
+            {% for error in edit_form.subcategory_id.errors %}
+            <p class="myalert-error">Subcategory: {{ error }}</p>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="myalert"></div>
+        {% endif %}
+    </div>
+    
+    <!-- Description Field -->
+    <div class="form-group">
+        <label for="description">Description</label>
+        <textarea
+        id="description"
+        name="description"
+        class="form-control"
+        placeholder="Description"
+        required
+        >{{ edit_form.description.data }}</textarea>
+        {% if edit_form.description.errors %}
+        <div class="myalert">
+            {% for error in edit_form.description.errors %}
+            <p class="myalert-error">Description: {{ error }}</p>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="myalert"></div>
+        {% endif %}
+    </div>
+    
+    <!-- Price Field -->
+    <div class="form-group">
+        <label for="price">Price</label>
+        <input
+        type="number"
+        id="price"
+        name="price"
+        class="form-control"
+        value="{{ edit_form.price.data }}"
+        placeholder="Price"
+        step="0.01"
+        required
+        />
+        {% if edit_form.price.errors %}
+        <div class="myalert">
+            {% for error in edit_form.price.errors %}
+            <p class="myalert-error">Price: {{ error }}</p>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="myalert"></div>
+        {% endif %}
+    </div>
+    
+    <!-- Quantity Field -->
+    <div class="form-group">
+        <label for="quantity_in_stock">Quantity</label>
+        <input
+        type="number"
+        id="quantity_in_stock"
+        name="quantity_in_stock"
+        class="form-control"
+        value="{{ edit_form.quantity_in_stock.data }}"
+        placeholder="Quantity"
+        required
+        />
+        {% if edit_form.quantity_in_stock.errors %}
+        <div class="myalert">
+            {% for error in edit_form.quantity_in_stock.errors %}
+            <p class="myalert-error">Quantity: {{ error }}</p>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="myalert"></div>
+        {% endif %}
+    </div>
+
+    <!-- Submit Button -->
+    <button type="submit" name="submit_edit_form" class="submit-btn">Update Details</button>
+
+</form>
+
+<script>
+    
+// Triggered on form submission
+const itemId = document.getElementById('item-id').value;
+const accessToken = localStorage.getItem('access_token_cookie');
+const csrfToken = document.getElementById('csrf_access_token').value;
+
+
+$("#submit").click(function(event) {
+
+    event.preventDefault();
+    console.log("CSRF Token from hidden input:", csrfToken);
+
+    const formData = {
+        csrf_access_token: csrfToken,  // Include CSRF token in form data
+        item_name: $("#item_name").val(),
+        description: $("#description").val(),
+        price: $("#price").val(),
+        quantity_in_stock: $("#quantity_in_stock").val(),
+        category_id: $("#category_id").val(),
+        subcategory_id: $("#subcategory_id").val()
+    };
+
+    console.log("Sending form data:", formData);
+
+    $.ajax({
+        url: editItemBlpRouteURL.replace('0', itemId),
+        type: 'POST',
+        data: formData,  // Send CSRF token as part of the form data (not in headers)
+        xhrFields: {
+            withCredentials: true
+        },
+        success: function(response) {
+            console.log("Server response:", response);
+            alert('Form data updated successfully!');
+        },
+        error: function(xhr, status, error) {
+            console.error('Error:', xhr.responseText || error);
+            if (xhr.status === 400) {
+                try {
+                    const errors = JSON.parse(xhr.responseText).errors || JSON.parse(xhr.responseText);
+                    console.log("Validation errors:", errors);
+                    if (errors.csrf_access_token) {
+                        alert("CSRF token validation failed: " + errors.csrf_access_token[0]);
+                    } else if (errors.msg) {
+                        alert("Error: " + errors.msg);
+                    } else {
+                        alert("Form validation failed: " + JSON.stringify(errors));
+                    }
+                } catch (e) {
+                    alert('An error occurred while submitting the edit_form.');
+                }
+            } else {
+                alert('An error occurred while submitting the edit_form.');
+            }
+        }
+        });
+});
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h2>Update Details</h2>
+<form method="POST" action="{{ url_for('item.edit_item', id=item.id) }}">
+    
+    {{ edit_form.hidden_tag() }}
+
+    <input type="hidden" name="csrf_access_token" value="{{ csrf_access_token }}">
+    <!-- Hidden input to store the item ID -->
+     <input type="hidden" id="item-id" name="item_id" value="{{ item.id }}">
+
+    <!-- Hidden input fields containing the Jinja route for file POST in when editing -->
+    <input type="hidden" id="get-subcategories" value="{{ url_for('subcategory.get_subcategories_by_category_id', category_id=0)}}"> <!-- Set default category_id in dynamic route '/subcategory/get-subcategories/<int:category_id>' -->
+    <input type="hidden" id="edit-item-url" value="{{ url_for('item.edit_item', id=0)}}"> <!-- Set default item id in dynamic route 'items/edit-item/<int:id>'-->
+    <input type="hidden" id="get-item-image-urls" value="{{ url_for('item.get_items_image_urls', id=0) }}"> <!-- Set default item id in dynamic route '/get-item-image-urls/<int:id>/<int:order>'-->
+    <input type="hidden" id="get-item-to-delete-image-url" value="{{ url_for('item.get_item_image_url_to_delete') }}"> <!-- Set default item id and image order in dynamic route '/get-image-url-to-delete/<int:id>' -->
+    <input type="hidden" id="delete-image-from-storage" value="{{ url_for('item.delete_image_from_storage') }}"> <!-- Set default object_link to placeholder in dynamic route '/delete-image-from-storage/<string:object_link>' -->
+    <input type="hidden" id="delete-item-from-database" value="{{ url_for('item.delete_item', id=0) }}"> <!-- Delete item from the database '/delete-item/<int:id>'' -->
+    <!-- <input type="hidden" id="upload-image-to-database" value="{{ url_for('item.upload_images', id=0) }}"> --> <!-- Update Item in DB '/edit-item/<int:id>' --> 
+
+
+    <!-- Item Name Field -->
+    <div class="form-group">
+        <label for="item_name">Item Name</label>
+        {{ edit_form.item_name(class="form-control", placeholder="Item Name") }}
+        {% if edit_form.item_name.errors %}
+            <div class="error">
+                {% for error in edit_form.item_name.errors %}
+                    <p class="text-danger">{{ error }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+
+    <!-- Category Field -->
+    <div class="form-group">
+        <label for="category_id">Category</label>
+        {{ edit_form.category_id(class="form-control") }}
+        {% if edit_form.category_id.errors %}
+            <div class="error">
+                {% for error in edit_form.category_id.errors %}
+                    <p class="text-danger">{{ error }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+
+    <!-- Subcategory Field -->
+    <div class="form-group">
+        <label for="subcategory_id">Subcategory</label>
+        {{ edit_form.subcategory_id(class="form-control") }}
+        {% if edit_form.subcategory_id.errors %}
+            <div class="error">
+                {% for error in edit_form.subcategory_id.errors %}
+                    <p class="text-danger">{{ error }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+
+    <!-- Description Field -->
+    <div class="form-group">
+        <label for="description">Description</label>
+        {{ edit_form.description(class="form-control", placeholder="Description") }}
+        {% if edit_form.description.errors %}
+            <div class="error">
+                {% for error in edit_form.description.errors %}
+                    <p class="text-danger">{{ error }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+
+    <!-- Price Field -->
+    <div class="form-group">
+        <label for="price">Price</label>
+        {{ edit_form.price(class="form-control", placeholder="Price") }}
+        {% if edit_form.price.errors %}
+            <div class="error">
+                {% for error in edit_form.price.errors %}
+                    <p class="text-danger">{{ error }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+
+    <!-- Quantity Field -->
+    <div class="form-group">
+        <label for="quantity_in_stock">Quantity</label>
+        {{ edit_form.quantity_in_stock(class="form-control", placeholder="Quantity") }}
+        {% if edit_form.quantity_in_stock.errors %}
+            <div class="error">
+                {% for error in edit_form.quantity_in_stock.errors %}
+                    <p class="text-danger">{{ error }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+
+    <!-- Submit Button -->
+    <button type="submit" name="submit_edit_form" class="submit-btn">Update Details</button>
+
+</form>
+
+<script>
+    
+// Triggered on form submission
+const itemId = document.getElementById('item-id').value;
+const accessToken = localStorage.getItem('access_token_cookie');
+const csrfToken = document.getElementById('csrf_access_token').value;
+
+
+$("#submit").click(function(event) {
+
+    event.preventDefault();
+    console.log("CSRF Token from hidden input:", csrfToken);
+
+    const formData = {
+        csrf_access_token: csrfToken,  // Include CSRF token in form data
+        item_name: $("#item_name").val(),
+        description: $("#description").val(),
+        price: $("#price").val(),
+        quantity_in_stock: $("#quantity_in_stock").val(),
+        category_id: $("#category_id").val(),
+        subcategory_id: $("#subcategory_id").val()
+    };
+
+    console.log("Sending form data:", formData);
+
+    $.ajax({
+        url: editItemBlpRouteURL.replace('0', itemId),
+        type: 'POST',
+        data: formData,  // Send CSRF token as part of the form data (not in headers)
+        xhrFields: {
+            withCredentials: true
+        },
+        success: function(response) {
+            console.log("Server response:", response);
+            alert('Form data updated successfully!');
+        },
+        error: function(xhr, status, error) {
+            console.error('Error:', xhr.responseText || error);
+            if (xhr.status === 400) {
+                try {
+                    const errors = JSON.parse(xhr.responseText).errors || JSON.parse(xhr.responseText);
+                    console.log("Validation errors:", errors);
+                    if (errors.csrf_access_token) {
+                        alert("CSRF token validation failed: " + errors.csrf_access_token[0]);
+                    } else if (errors.msg) {
+                        alert("Error: " + errors.msg);
+                    } else {
+                        alert("Form validation failed: " + JSON.stringify(errors));
+                    }
+                } catch (e) {
+                    alert('An error occurred while submitting the edit_form.');
+                }
+            } else {
+                alert('An error occurred while submitting the edit_form.');
+            }
+        }
+        });
+});
+</script>

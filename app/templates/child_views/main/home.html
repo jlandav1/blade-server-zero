@@ -1,0 +1,43 @@
+<!-- templates/child_views/main/new_home.html -->
+{% extends 'base_store_front/base_store_front.html' %}
+
+<!-- Extra styles specific to this page (optional) -->
+{% block head %}
+    <!-- Include Common Styling -->
+    {{ super() }}
+    <!-- Adds styling for new_home.html -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/child_views/main/about.css') }}">
+{% endblock %}
+
+{% block search %}
+    <div class="search-block">
+        {% include 'base_store_front/searchbar.html' %}
+    </div>
+{% endblock %}
+
+<!-- Main content of the page -->
+{% block content %}
+<div class="about-container">
+    <div class="section">
+      <h2>Our Mission</h2>
+      <p>Our mission is to discover and provide rare finds from across valley of the sun.</p>
+    </div>
+    <div class="section image-section">
+        <img src="{{ url_for('static', filename='images/logo_large.svg') }}" alt="Company Image">
+    </div>
+    <div class="section">
+      <h2>Who We Are</h2>
+      <p>We are a dedicated team of professionals passionate about delivering rare finds.</p>
+    </div>
+    <div class="section">
+      <h2>Our Team</h2>
+      <p>Our team consists of expert shoppers working together to bring you the finest selections.</p>
+    </div>
+  </div>
+{% endblock %}
+
+<!-- Extra scripts specific to this page (optional) -->
+{% block scripts %}
+    {{ super() }}
+    <!-- <script src="{{ url_for('static', filename='js/pages/home.js') }}"></script> -->
+{% endblock %}

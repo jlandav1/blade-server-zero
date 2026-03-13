@@ -1,0 +1,40 @@
+/* --- Top Navbar Styling --- */
+
+:root {
+    /* Layout Specific Variables */
+    --navbar-height: 100px; /* UPDATED: Standard Bootstrap navbar height */
+    --footer-height: 80px; /* Height of your footer */
+}
+
+.navbar-brand,
+.nav-link {
+    color: var(--text-color-default); /* Ensure links are white */
+}
+
+.nav-link:hover {
+    color: var(--secondary-hover);
+}
+
+/* Logo Section Styling */
+.logo-section {
+    display: flex;
+    align-items: center;
+    gap: 10px; /* Space between image and text */
+}
+
+.logo-image {
+    width: 75px; /* Size of your logo image */
+    height: 75px;
+    border-radius: 50%; /* Make it circular if desired */
+    border: 1px solid var(--text-color-default); /* Small white border for the logo circle */
+}
+
+.logo-text {
+    font-size: 1.25rem; /* Matches Bootstrap's default navbar-brand font size */
+    font-weight: bold;
+}
+
+/* Responsive Adjustments for Navbar on mobile (max-width: 768px) */
+@media (max-width: 768px) {
+
+}

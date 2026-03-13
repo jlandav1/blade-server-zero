@@ -1,0 +1,49 @@
+{% extends "base_form/base_form_submit.html" %}
+
+{% block head %}
+    <!-- Parent styling -->
+    {{ super() }}
+{% endblock %}
+
+{% block pageheader %}Request Verification{% endblock %}
+
+{% block content %}
+<h2>Verify Email</h2>
+<form method="POST" action="{{ url_for('user.token_renew') }}">
+    {{ form.hidden_tag() }}
+    
+    <!-- Email Field -->
+    <div class="form-group">
+        <div class="input-group">
+            {{ form.email(class="form-control", placeholder="Email", id="email") }}
+        </div>
+        <!-- Display errors if any -->
+        {% if form.email.errors %}
+        <div class="text-danger" id="text-danger-js">
+            {% for error in form.email.errors %}
+                <p>{{ error }}</p>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Submit Button -->
+    <div class="form-group">
+        {{ form.submit(class="submit-btn") }}
+    </div>
+    
+    <!-- Terms and Privacy Links -->
+    <div class="form-group terms-links">
+        <p>When you register by clicking the sign-up button, you agree to our
+            <a href="#" target="_blank">Terms and Conditions</a> and
+            <a href="#" target="_blank">Privacy Policy</a>.
+        </p>
+    </div>
+	
+	<!-- Already have an account? Link to login page -->
+    <div class="form-group privacy-policy">
+		<p>Already have an account? <a href="{{ url_for('user.login') }}">Login here</a>.</p>
+        <p>Return <a href="{{ url_for('home') }}">Home</a>.</p>
+	</div>
+</form>
+{% endblock %}

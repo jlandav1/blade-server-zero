@@ -1,0 +1,115 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='css/base_store_front/searchbar.css') }}">
+<div class="search-container">
+    <div class="card-container">
+        <div class="search_and_filter_container">
+            <div class="search-options-title-container">
+                <h4 class="search-options-title">Product Search</h4>
+            </div>
+            <div class="search_tools_container">
+                <div class="product_search_bar">
+                    <form class="search_form" role="search" method="get" action="#" name="simple_search">
+                        <div class="search_input_wrapper">
+                            <div class="input_wrapper">
+                                <input
+                                    class="search_input" 
+                                    id="header_search_input" 
+                                    type="search" 
+                                    name="q" 
+                                    placeholder="Find an item.."
+                                />
+                            </div>
+                            <button class="search_submit" type="submit" aria-label="Search">
+                                <i class="fast_search">Search</i>
+                            </button>
+                        </div>
+                        <input type="hidden" name="lang" value="en_US">
+                    </form>
+                </div>
+            </div>
+            <div class="search-options-container">
+                <h3 class="search-options-header">Or</h3>
+            </div>
+            <div class="filter_bar_container"> 
+                <div class="cat_sub_filter_bucket">
+                        <!-- Category Dropdown -->
+                        <div>
+                            <label for="category">Category:</label>
+                            <select id="category"></select>
+                        </div>
+                        <!-- Subcategory Dropdown -->
+                        <div>
+                            <label for="subcategory">Subcategory:</label>
+                            <select id="subcategory"></select>
+                        </div>
+                    <div class="search_button_wrapper">
+                        <button class="search_button" id="search_button_id">Search</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const categoryDropdown = document.getElementById('category');
+    const subcategoryDropdown = document.getElementById('subcategory');
+
+    // Add a placeholder to the category dropdown (optional)
+    categoryDropdown.innerHTML = '<option value="">-- Select a Category --</option>';
+
+    // Fetch categories from the backend and create the dropdown
+    fetch('/category/get-categories')
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('Failed to fetch categories');
+            }
+            return response.json();
+        })
+        .then(data => {
+            // Populate category dropdown with available categories
+            data.categories.forEach(category => {
+                const option = document.createElement('option');
+                option.value = category.id;
+                option.textContent = category.name;
+                categoryDropdown.appendChild(option);
+            });
+        })
+        .catch(error => {
+            console.error('Error fetching categories:', error);
+            alert('Could not load categories. Please try again later.');
+        });
+
+    // Update subcategories when a category is selected
+    categoryDropdown.addEventListener('change', function () {
+        const categoryId = this.value;
+
+        // Clear existing subcategory options
+        subcategoryDropdown.innerHTML = '<option value="">-- Select a Subcategory --</option>';
+
+        if (categoryId) {
+            fetch(`/subcategory/get-curated-subcategories/${categoryId}`)
+                .then(response => response.json())
+                .then(data => {
+                    // Populate subcategory dropdown with subcategories for the selected category
+                    if (data.subcategories && data.subcategories.length > 0) {
+                        data.subcategories.forEach(subcategory => {
+                            const option = document.createElement('option');
+                            option.value = subcategory.id;
+                            option.textContent = subcategory.name;
+                            subcategoryDropdown.appendChild(option);
+                        });
+                    } else {
+                        const option = document.createElement('option');
+                        option.value = '';
+                        option.textContent = 'None in list';
+                        subcategoryDropdown.appendChild(option);
+                    }
+                })
+                .catch(error => {
+                    console.error('Error fetching subcategories:', error);
+                    alert('Could not load subcategories. Please try again later.');
+                });
+        }
+    });
+});
+</script>

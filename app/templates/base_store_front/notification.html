@@ -1,0 +1,23 @@
+<div class="notification-container">
+    {% with messages = get_flashed_messages(with_categories=True) %}
+        {% if messages %}
+            {% set latest_message = messages[0] %}
+            <div class="alert alert-{{ latest_message[0] }}">
+                <!-- Close Button (Top-left) -->
+                <button class="close-btn" onclick="fadeOut(this.parentElement);">&times;</button>
+                <!-- Message Content -->
+                <div class="message">
+                    <p class="myalert-p">{{ latest_message[1] }}</p>
+                </div>
+            </div>
+        {% endif %}
+    {% endwith %}
+</div>
+<script>
+    function fadeOut(element) {
+        element.style.animation = "fadeOut 0.5s ease-out";
+        setTimeout(function() {
+            element.style.display = 'none';
+        }, 500); // Wait for the animation to complete before hiding the element
+    }
+</script>

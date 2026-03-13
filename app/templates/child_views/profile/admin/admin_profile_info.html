@@ -1,0 +1,55 @@
+{% block profile_info %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/child_views/profile/profile_info.css') }}">
+<div class="grid-container">
+    <div class="info-category-container">
+        <h1 class="info-category-container-header"><strong>General Details</strong></h1>
+        <div class="data-item"><strong>Name:</strong> <span id="firstName">{{ user_data.first_name }} {{ user_data.last_name }}</span></div>
+        <div class="data-item"><strong>Email:</strong> <span id="email">{{ user_data.email }}</span></div>
+        <div class="data-item"><strong>Secondary Email:</strong> <span id="secondaryEmail">{{ user_data.secondary_email or 'Not provided' }}</span></div>
+        <div class="data-item"><strong>Phone Number:</strong> <span id="phoneNumber">{{ phone_number|phone_format or 'Not provided' }}</span></div>
+        <!-- Display MFA status -->
+        <div class="data-item mfa-data-item"><strong>
+            Text Message Auth:
+            {% if mfa_enabled %}
+                <span class="status-icon yes">
+                    <i class="fas fa-check-circle"></i> Yes
+                </span>
+            {% else %}
+                <span class="status-icon no">
+                    <i class="fas fa-times-circle"></i> No
+                </span>
+            {% endif %}
+        </strong></div>
+    </div>
+    <div class="info-category-container">
+        <h1 class="info-category-container-header"><strong>Home Address</strong></h1>
+        <div class="data-item address-item">
+            <span id="homeAddress">
+                {% if user_data.home_address %}
+                    {{ user_data.home_address.street }}{% if user_data.home_address.secondary_address %}, {{ user_data.home_address.secondary_address }}{% endif %}, {{ user_data.home_address.city }}, {{ user_data.home_address.state }} {{ user_data.home_address.zip_code }}, {{ user_data.home_address.country }}
+                    {% if user_data.home_address.phone_number %}
+                        <br>Phone: {{ user_data.home_address.phone_number|phone_format }}
+                    {% endif %}
+                {% else %}
+                    Not provided
+                {% endif %}
+            </span>
+        </div>
+    </div>
+    <div class="info-category-container">
+        <h1 class="info-category-container-header"><strong>Shipping Address</strong></h1>
+        <div class="data-item address-item">
+            <span id="shippingAddress">
+                {% if user_data.shipping_address %}
+                    {{ user_data.shipping_address.street }}{% if user_data.shipping_address.secondary_address %}, {{ user_data.shipping_address.secondary_address }}{% endif %}, {{ user_data.shipping_address.city }}, {{ user_data.shipping_address.state }} {{ user_data.shipping_address.zip_code }}, {{ user_data.shipping_address.country }}
+                    {% if user_data.shipping_address.phone_number %}
+                        <br>Phone: {{ user_data.shipping_address.phone_number|phone_format }}
+                    {% endif %}
+                {% else %}
+                    Not provided
+                {% endif %}
+            </span>
+        </div>
+    </div>
+</div>
+{% endblock %}

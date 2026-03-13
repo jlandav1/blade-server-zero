@@ -1,0 +1,45 @@
+/* Sidebar container */
+.sidebar {
+    display: flex;
+    flex-direction: column;  /* Stack items vertically */
+    background-color: #a4a2a2;
+    transition: all 0.3s ease;
+    width: 200px;  /* You can adjust the width as needed */
+    padding: 10px 0;  /* Add padding to the sidebar */
+}
+
+/* Sidebar <ul> styling */
+.sidebar ul {
+    list-style-type: none; /* Remove default bullets */
+    padding: 0;            /* Remove padding */
+    margin: 0;             /* Remove margin */
+    display: flex;
+    flex-direction: column;  /* Stack <li> elements vertically */
+}
+
+/* Sidebar <li> styling */
+.sidebar ul li {
+    padding: 10px 20px;  /* Spacing inside each <li> */
+    margin: 5px 0;       /* Add vertical margin to separate list items */
+    border-radius: 5px;  /* Rounded corners for each <li> */
+    background-color: #eaeaea;  /* Background color for <li> */
+}
+
+/* Links inside <li> */
+.sidebar ul li a {
+    color: #333;
+    text-decoration: none;  /* Remove underline */
+    display: block;
+    padding: 10px 15px;     /* Padding inside the link */
+}
+
+/* Hover effect for links */
+.sidebar ul li a:hover {
+    background-color: #ddd;
+    border-radius: 5px;
+}
+
+/* Hover effect for <li> items */
+.sidebar ul li:hover {
+    background-color: #d0d0d0;  /* Change background color on hover */
+}

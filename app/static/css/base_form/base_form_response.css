@@ -1,0 +1,81 @@
+/* Main Layout */
+.submission-page {
+    background-color: #f8f9fa;  /* Light gray background for the entire page */
+    padding: 20px;
+    max-width: 400px;  /* Max-width set to 400px */
+    margin: 50px auto; /* Center the content horizontally */
+    border-radius: 8px; /* Rounded corners for a clean look */
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1); /* Add slight shadow for depth */
+}
+
+/* Header Styling */
+.submission-header h1 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+
+/* Footer Styling */
+.submission-footer {
+    margin-top: 40px;
+    font-size: 0.875rem;
+    color: #6c757d;
+    text-align: center;
+}
+
+.submission-footer p {
+    margin-bottom: 0;
+}
+
+/* Success container (for specific success messages) if using submission success templates */
+.success-container {
+    max-width: 400px;
+    margin: 50px auto;
+    padding: 20px;
+    background-color: var(--background-backdrop);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-subtle);
+}
+
+.success-container h2 {
+    text-align: center;
+    color: var(--text-color-default);
+}
+
+
+
+/* Button Styling */
+.d-grid .btn-primary {
+    width: 100%;
+    padding: 10px 20px;
+    font-size: 1.1rem;
+    background-color: #007bff;
+    border-color: #007bff;
+    border-radius: 5px;
+    box-shadow: 0px 4px 8px rgba(0, 123, 255, 0.2);
+    transition: background-color 0.3s ease;
+}
+
+.d-grid .btn-primary:hover {
+    background-color: #0056b3; /* */
+    border-color: #004085;
+}
+
+
+
+
+/* Responsive Adjustments */
+@media (min-width: 576px) {
+    .submission-header h1 {
+        font-size: 3rem;
+    }
+
+    .d-md-flex {
+        justify-content: flex-start;
+    }
+
+    .d-md-flex .btn-primary {
+        width: auto;
+        margin-left: 20px;
+    }
+}

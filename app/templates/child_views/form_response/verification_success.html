@@ -1,0 +1,18 @@
+{% extends "base_form/base_form_response.html" %}
+
+{% block head %}
+    <!-- Include Common Styling -->
+    {{ super() }}
+{% endblock %}
+
+{% block content %}
+    <div class="success-container">
+        <div>
+            <h4>You are verified, {{ user_first_name }}!</h4>
+            <p>Your account is now active. You may now login to your account to access all features of our website.</p>
+        </div>
+    </div>
+    <div class="container text-center mt-4">
+        <a href="{{ url_for('user.login') }}" class="submit-btn">Login</a>
+    </div>
+{% endblock %}

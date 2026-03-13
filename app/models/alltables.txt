@@ -1,0 +1,304 @@
+'/path/to/models/capital_event.py'
+
+class CapitalEvent(db.Model):
+    __tablename__ = "capital_events"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    corporation_id: Mapped[int] = mapped_column(ForeignKey("corporations.id"), nullable=False)
+    type: Mapped[str] = mapped_column(db.String(10), CheckConstraint("type IN ('debt','equity')"), nullable=False,)
+    amount: Mapped[float] = mapped_column(nullable=False)
+    date: Mapped[dt_date] = mapped_column(nullable=False)
+    description: Mapped[str] = mapped_column(db.String(255))
+
+'/path/to/models/cogs_entry.py'
+
+class COGSEntry(db.Model):
+    __tablename__ = "cogs_entries"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    corporation_id: Mapped[int] = mapped_column(ForeignKey("corporations.id"), nullable=False)
+    gig_id: Mapped[Optional[int]] = mapped_column(ForeignKey("gigs.id"), nullable=True)
+    period: Mapped[str] = mapped_column(db.String(20), CheckConstraint("period IN ('monthly','quarterly','annual')"), nullable=False)
+    raw_materials: Mapped[float] = mapped_column(default=0.0)
+    labor_costs: Mapped[float] = mapped_column(default=0.0)
+    overhead: Mapped[float] = mapped_column(default=0.0)
+    other_costs: Mapped[float] = mapped_column(default=0.0)
+    created_at: Mapped[datetime] = mapped_column(db.DateTime, default=datetime.utcnow, nullable=False)
+
+'/path/to/models/corporation.py'
+class Corporation(db.Model):
+    __tablename__ = "corporations"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    name: Mapped[str] = mapped_column(db.String(150), nullable=False, unique=True)
+    debt: Mapped[float] = mapped_column(db.Float, default=0.0)
+    equity: Mapped[float] = mapped_column(db.Float, default=0.0)
+    state_tax_rate: Mapped[float] = mapped_column(db.Float, default=0.05)
+    created_at: Mapped[datetime] = mapped_column(db.DateTime, default=datetime.utcnow, nullable=False)
+    # Use string "Gig" to avoid circular import issues
+    gigs: Mapped[List["Gig"]] = relationship("Gig", back_populates="corporation", cascade="all, delete-orphan", passive_deletes=True)
+
+'/path/to/models/emp_gig_hours.py'
+class EmployeeGigHours(db.Model):
+    __tablename__ = "employee_gig_hours"
+
+    employee_id: Mapped[int] = mapped_column(ForeignKey("employees.id"), primary_key=True)
+    gig_id: Mapped[int] = mapped_column(ForeignKey("gigs.id"), primary_key=True)
+    date: Mapped[dt_date] = mapped_column(primary_key=True)
+    hours_worked: Mapped[float] = mapped_column(nullable=False)
+
+'/path/to/models/emp_ytd_wages.py'
+class EmployeeYTDWages(db.Model):
+    __tablename__ = "employee_ytd_wages"
+    
+    employee_id: Mapped[int] = mapped_column(ForeignKey("employees.id"), primary_key=True)
+    year: Mapped[int] = mapped_column(primary_key=True)
+    ytd_wages: Mapped[float] = mapped_column(nullable=False)
+
+
+'/path/to/models/employee.py'
+class Employee(db.Model):
+    __tablename__ = "employees"
+
+    id: Mapped[int] = mapped_column(db.Integer, primary_key=True, autoincrement=True)
+    employee_id: Mapped[str] = mapped_column(db.String(20), unique=True, nullable=False)
+    first_name: Mapped[str] = mapped_column(db.String(50), nullable=False)
+    last_name: Mapped[str] = mapped_column(db.String(50), nullable=False)
+    date_of_birth: Mapped[date] = mapped_column(db.Date, nullable=False)
+    gender: Mapped[str] = mapped_column(db.String(20), default="")
+    marital_status: Mapped[str] = mapped_column(db.String(20), default="")
+    nationality: Mapped[str] = mapped_column(db.String(50), default="")
+    social_security_number: Mapped[str] = mapped_column(db.String(30), default="")
+    address: Mapped[str] = mapped_column(db.String(255), default="")
+    phone_number: Mapped[str] = mapped_column(db.String(20), default="")
+    email: Mapped[str] = mapped_column(db.String(120), default="")
+    emergency_contact: Mapped[Dict[str, str]] = mapped_column(db.JSON, default=dict)
+    job_title: Mapped[str] = mapped_column(db.String(50), default="")
+    department: Mapped[str] = mapped_column(db.String(50), default="")
+    manager_id: Mapped[Optional[int]] = mapped_column(db.Integer, ForeignKey("employees.id"), nullable=True)
+    employment_type: Mapped[str] = mapped_column(db.String(20), default="full-time")  # full-time, part-time, contract
+    start_date: Mapped[Optional[date]] = mapped_column(db.Date)
+    end_date: Mapped[Optional[date]] = mapped_column(db.Date)
+    status: Mapped[str] = mapped_column(db.String(20), default="active")  # active, inactive, terminated
+    salary: Mapped[float] = mapped_column(db.Float, default=0.0, nullable=False)
+    fringe_benefits_rate: Mapped[float] = mapped_column(db.Float, default=0.25)
+    work_hours: Mapped[int] = mapped_column(db.Integer, default=40)
+    work_weeks: Mapped[int] = mapped_column(db.Integer, default=48)
+    time_off_balance: Mapped[Dict[str, float]] = mapped_column(db.JSON, default=dict)
+    certifications: Mapped[List[str]] = mapped_column(db.JSON, default=list)
+    skills: Mapped[List[str]] = mapped_column(db.JSON, default=list)
+    gigs: Mapped[List["Gig"]] = relationship("Gig", secondary="gig_employee", back_populates="persons")
+    tasks: Mapped[List["Task"]] = relationship("Task", secondary="task_employee", back_populates="assigned_persons")
+
+
+'/path/to/models/finance_snapshot.py'
+class FinancialSnapshot(db.Model):
+    __tablename__ = "financial_snapshots"
+
+    corporation_id: Mapped[int] = mapped_column(ForeignKey("corporations.id"), primary_key=True)
+    period: Mapped[str] = mapped_column(db.String(20), primary_key=True)
+    gross_income: Mapped[float] = mapped_column(nullable=False)
+    cogs: Mapped[float] = mapped_column(nullable=False)
+    salaries: Mapped[float] = mapped_column(nullable=False)  # payroll/wages
+    operating_expenses: Mapped[float] = mapped_column(nullable=False)
+    taxable_income: Mapped[float] = mapped_column(nullable=False)
+    net_income: Mapped[float] = mapped_column(nullable=False)
+    computed_at: Mapped[datetime] = mapped_column(db.DateTime, nullable=False, server_default=db.func.now())
+    computed_by: Mapped[str] = mapped_column(db.String(64), nullable=False)
+    source_row_counts: Mapped[dict] = mapped_column(db.JSON, nullable=False)
+    paychecks: Mapped[List["Paycheck"]] = relationship("Paycheck", primaryjoin="and_(FinancialSnapshot.corporation_id == foreign(Paycheck.payroll_run_id), " "extract('quarter', FinancialSnapshot.period) == foreign(Paycheck.quarter))", viewonly=True)
+    __table_args__ = (
+        db.CheckConstraint("gross_income >= 0", name="chk_financial_snapshots_gross_income_non_negative"),
+        db.CheckConstraint("salaries >= 0", name="chk_financial_snapshots_salaries_non_negative")
+    )
+
+
+'/path/to/models/gig_employee.py'
+gig_employee = db.Table("gig_employee", db.metadata, db.Column("gig_id", db.Integer, db.ForeignKey("gigs.id", ondelete="CASCADE"), primary_key=True), db.Column("employee_id", db.Integer, db.ForeignKey("employees.id", ondelete="CASCADE"), primary_key=True))
+
+'/path/to/models/gig_tool.py'
+gig_tool = db.Table("gig_tool", db.metadata, db.Column("gig_id", db.Integer, db.ForeignKey("gigs.id", ondelete="CASCADE"), primary_key=True), db.Column("tool_id", db.Integer, db.ForeignKey("tools.id", ondelete="CASCADE"), primary_key=True))
+
+'/path/to/models/gig.py'
+class Gig(db.Model):
+    __tablename__ = "gigs"
+
+    id: Mapped[int] = mapped_column(db.Integer, primary_key=True, autoincrement=True)
+    name: Mapped[str] = mapped_column(db.String(100), nullable=False)
+    description: Mapped[Optional[str]] = mapped_column(db.String(255))
+    organization: Mapped[str] = mapped_column(db.String(50), nullable=False)
+    environment: Mapped[str] = mapped_column(db.String(50), nullable=False)
+    revenue: Mapped[float] = mapped_column(db.Float, default=0.0, nullable=False)
+    corporation_id: Mapped[int] = mapped_column(db.Integer, ForeignKey("corporations.id", ondelete="CASCADE"), nullable=False)
+    corporation: Mapped["Corporation"] = relationship("Corporation", back_populates="gigs", passive_deletes=True)  # Ensures cascading deletes work correctly
+    tasks: Mapped[List["Task"]] = relationship("Task", back_populates="gig", cascade="all, delete-orphan", passive_deletes=True)
+    tools: Mapped[List["Tool"]] = relationship("Tool", secondary="gig_tool", back_populates="gigs", passive_deletes=True)
+    persons: Mapped[List["Employee"]] = relationship("Employee", secondary="gig_employee", back_populates="gigs", passive_deletes=True)
+
+'/path/to/models/income_event.py'
+class IncomeEvent(db.Model):
+    __tablename__ = "income_events"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    corporation_id: Mapped[int] = mapped_column(ForeignKey("corporations.id"), nullable=False)
+    gig_id: Mapped[int] = mapped_column(ForeignKey("gigs.id"), nullable=False)
+    amount: Mapped[float] = mapped_column(nullable=False)
+    date: Mapped[dt_date] = mapped_column(nullable=False)
+    description: Mapped[str] = mapped_column(db.String(255))
+
+'/path/to/models/monthly_expenses.py'
+class MonthlyExpense(db.Model):
+    __tablename__ = "monthly_expenses"
+    
+    corporation_id: Mapped[int] = mapped_column(ForeignKey("corporations.id"), primary_key=True)
+    month: Mapped[date] = mapped_column(primary_key=True)
+    rent: Mapped[float] = mapped_column(default=0.0)
+    utilities: Mapped[float] = mapped_column(default=0.0)
+    insurance: Mapped[float] = mapped_column(default=0.0)
+
+'/path/to/models/overhead_entry.py'
+class OverheadEntry(db.Model):
+    __tablename__ = "overhead_entries"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    corporation_id: Mapped[int] = mapped_column(ForeignKey("corporations.id"), nullable=False)
+    period_start: Mapped[date] = mapped_column(nullable=False)
+    period_end: Mapped[date] = mapped_column(nullable=False)
+    rent_mortgage: Mapped[float] = mapped_column(default=0.0)
+    salaries: Mapped[float] = mapped_column(default=0.0)
+    utilities: Mapped[float] = mapped_column(default=0.0)
+    insurance: Mapped[float] = mapped_column(default=0.0)
+    marketing: Mapped[float] = mapped_column(default=0.0)
+    professional_fees: Mapped[float] = mapped_column(default=0.0)
+    office_supplies: Mapped[float] = mapped_column(default=0.0)
+
+
+'/path/to/models/paychecks.py'
+class Paycheck(db.Model):
+    __tablename__ = "paychecks"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    payroll_run_id: Mapped[int] = mapped_column(ForeignKey("payroll_runs.id"), nullable=False)
+    employee_id: Mapped[int] = mapped_column(ForeignKey("employees.id"), nullable=False)
+    wages: Mapped[float] = mapped_column(nullable=False)
+    futa_tax: Mapped[float] = mapped_column(nullable=False)
+    social_security_tax: Mapped[float] = mapped_column(nullable=False)
+    medicare_tax: Mapped[float] = mapped_column(nullable=False)
+    additional_medicare_tax: Mapped[float] = mapped_column(nullable=False)
+    total_fica_tax: Mapped[float] = mapped_column(nullable=False)
+    ytd_wages_after: Mapped[float] = mapped_column(nullable=False)
+    quarter: Mapped[int] = mapped_column(nullable=False)
+    payroll_run: Mapped["PayrollRun"] = relationship("PayrollRun", back_populates="paychecks",foreign_keys=[payroll_run_id]) # Relationship to PayrollRun
+
+
+'/path/to/models/payroll_runs.py'
+class PayrollRun(db.Model):
+    __tablename__ = "payroll_runs"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    corporation_id: Mapped[int] = mapped_column(ForeignKey("corporations.id"), nullable=False)
+    period_start: Mapped[date] = mapped_column(nullable=False)
+    period_end: Mapped[date] = mapped_column(nullable=False)
+    run_date: Mapped[date] = mapped_column(nullable=False)
+    quarter: Mapped[int] = mapped_column(db.Integer, CheckConstraint("quarter BETWEEN 1 AND 4"), nullable=False)
+    paychecks: Mapped[List["Paycheck"]] = relationship("Paycheck", back_populates="payroll_run", foreign_keys="[Paycheck.payroll_run_id]") # Correct relationship to Paycheck
+
+
+'/path/to/models/supply.py'
+class Supply(db.Model):
+    __tablename__ = "supplies"
+
+    id: Mapped[int] = mapped_column(db.Integer, primary_key=True, autoincrement=True)
+    name: Mapped[str] = mapped_column(db.String(50), nullable=False)
+    quantity: Mapped[float] = mapped_column(db.Float, nullable=False, default=0.0)
+    unit: Mapped[str] = mapped_column(db.String(20), nullable=False, default="unit")
+    cost_per_unit: Mapped[float] = mapped_column(db.Float, nullable=False, default=0.0)
+    task_usages: Mapped[List["TaskSupply"]] = relationship("TaskSupply", back_populates="supply", cascade="all, delete-orphan")
+    __table_args__ = (db.CheckConstraint("quantity >= 0", name="ck_supply_quantity_non_negative"), db.CheckConstraint("cost_per_unit >= 0", name="ck_supply_cost_non_negative"))
+
+'/path/to/models/task_assignments.py'
+task_assignments = db.Table("task_assignments", db.Model.metadata, db.Column("task_id", db.Integer, db.ForeignKey("tasks.id"), primary_key=True), db.Column("employee_id", db.String(20), db.ForeignKey("employees.employee_id"), primary_key=True))
+
+'/path/to/models/task_employee.py'
+task_employee = db.Table("task_employee", db.Column("task_id", db.Integer, db.ForeignKey("tasks.id"), primary_key=True), db.Column("employee_id", db.Integer, db.ForeignKey("employees.id"), primary_key=True))
+
+'/path/to/models/task_assignments.py'
+task_assignments = db.Table("task_assignments", db.Model.metadata, db.Column("task_id", db.Integer, db.ForeignKey("tasks.id"), primary_key=True), db.Column("employee_id", db.String(20), db.ForeignKey("employees.employee_id"), primary_key=True))
+
+'/path/to/models/task_group.py'
+class TaskGroup(db.Model):
+    __tablename__ = "task_groups"
+
+    id: Mapped[int] = mapped_column(db.Integer, primary_key=True, autoincrement=True)
+    name: Mapped[str] = mapped_column(db.String(255), nullable=False)
+    tasks: Mapped[List[Task]] = relationship("Task", secondary=taskgroup_task, back_populates="task_groups")
+
+
+'/path/to/models/task_supplies.py'
+class TaskSupply(db.Model):
+    __tablename__ = "task_supplies"
+    
+    task_id = db.Column(db.ForeignKey("tasks.id"), primary_key=True)
+    supply_id = db.Column(db.ForeignKey("supplies.id"), primary_key=True)
+    quantity_used = db.Column(db.Float, nullable=False)
+    task = relationship("Task", back_populates="task_supplies")
+    supply = relationship("Supply", back_populates="task_usages")
+
+'/path/to/models/task_tool.py'
+task_tool = db.Table("task_tool", db.Column("task_id", db.ForeignKey("tasks.id"), primary_key=True), db.Column("tool_id", db.ForeignKey("tools.id"), primary_key=True))
+
+'/path/to/models/task.py'
+class Task(db.Model):
+    __tablename__ = "tasks"
+    id: Mapped[int] = mapped_column(db.Integer, primary_key=True, autoincrement=True)
+    name: Mapped[str] = mapped_column(db.String(100), nullable=False)
+    duration_minutes: Mapped[int] = mapped_column(db.Integer, nullable=False)
+    task_type: Mapped[str] = mapped_column(db.String(50), nullable=False, default="general")
+    assigned_persons: Mapped[List["Employee"]] = relationship("Employee", secondary="task_employee", back_populates="tasks")
+    task_groups: Mapped[List["TaskGroup"]] = relationship("TaskGroup", secondary=taskgroup_task, back_populates="tasks")
+    tools: Mapped[List["Tool"]] = relationship("Tool", secondary="task_tool", back_populates="tasks")
+    task_supplies: Mapped[List["TaskSupply"]] = relationship("TaskSupply", back_populates="task", cascade="all, delete-orphan")
+    gig_id: Mapped[int] = mapped_column(db.Integer, db.ForeignKey("gigs.id", ondelete="CASCADE"), nullable=False)
+    gig: Mapped["Gig"] = relationship("Gig", back_populates="tasks", passive_deletes=True)
+    __table_args__ = (db.CheckConstraint("duration_minutes >= 0", name="ck_task_duration_non_negative"),)
+
+'/path/to/models/taskgroup_task.py'
+taskgroup_task = db.Table("taskgroup_task", db.Column("taskgroup_id", db.Integer, db.ForeignKey("task_groups.id"), primary_key=True), db.Column("task_id", db.Integer, db.ForeignKey("tasks.id"), primary_key=True))
+
+'/path/to/models/tax_estimate.py'
+class TaxEstimate(db.Model):
+    __tablename__ = "tax_estimates"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    corporation_id: Mapped[int] = mapped_column(ForeignKey("corporations.id"), nullable=False)
+    year: Mapped[int] = mapped_column(nullable=False)
+    taxable_income: Mapped[float] = mapped_column(nullable=False)
+    federal_tax: Mapped[float] = mapped_column(nullable=False)
+    state_tax: Mapped[float] = mapped_column(nullable=False)
+    credits_applied: Mapped[float] = mapped_column(default=0.0)
+    total_tax: Mapped[float] = mapped_column(nullable=False)
+    __table_args__ = (UniqueConstraint("corporation_id", "year", name="uq_tax_estimate_year"),)
+
+'/path/to/models/tax_installment.py'
+class TaxInstallment(db.Model):
+    __tablename__ = "tax_installments"
+
+    tax_estimate_id: Mapped[int] = mapped_column(ForeignKey("tax_estimates.id"), primary_key=True)
+    quarter: Mapped[int] = mapped_column(CheckConstraint("quarter BETWEEN 1 AND 4"), primary_key=True) # Positional first and keywords last)
+    amount_due: Mapped[float] = mapped_column(nullable=False)
+    amount_paid: Mapped[float] = mapped_column(default=0.0)
+    paid_date: Mapped[Optional[date]]
+
+
+'/path/to/models/tool.py'
+class Tool(db.Model):
+    __tablename__ = "tools"
+
+    id: Mapped[int] = mapped_column(db.Integer, primary_key=True, autoincrement=True)
+    name: Mapped[str] = mapped_column(db.String(50), nullable=False)
+    quantity: Mapped[int] = mapped_column(db.Integer, nullable=False, default=1)  # type: ignore
+    cost_per_unit: Mapped[float] = mapped_column(db.Float, nullable=False, default=0.0)  # type: ignore
+    useful_life_years: Mapped[float] = mapped_column(db.Float, nullable=False, default=1.0)  # type: ignore
+    tasks: Mapped[List["Task"]] = relationship("Task", secondary="task_tool", back_populates="tools")
+    gigs: Mapped[List["Gig"]] = relationship("Gig", secondary="gig_tool", back_populates="tools")
+    __table_args__ = (db.CheckConstraint("quantity > 0", name="ck_tool_quantity_positive"), db.CheckConstraint("cost_per_unit >= 0", name="ck_tool_cost_non_negative"), db.CheckConstraint("useful_life_years > 0", name="ck_tool_life_positive"))

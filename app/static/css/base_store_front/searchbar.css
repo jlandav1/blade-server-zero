@@ -1,0 +1,306 @@
+/* 
+######################
+Search Container 
+######################
+*/
+
+.search-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: var(--spacing-md);
+    background-color: var(--bg-light);
+    border-radius: var(--radius-lg); /* Increased from default */
+}
+
+/* 
+######################
+Card Container 
+######################
+*/
+
+.card-container {
+    background-color: var(--background-muted);
+    border-radius: var(--radius-lg); /* Increased from --radius-md */
+    padding: var(--spacing-md);
+    box-shadow: var(--shadow-subtle);
+}
+
+/* 
+######################
+Search and Filter Container 
+######################
+*/
+
+.search_and_filter_container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-md);
+}
+
+/* 
+######################
+Search Options Title 
+######################
+*/
+
+.search-options-title-container {
+    text-align: center;
+}
+
+.search-options-title {
+    font-family: var(--font-family);
+    font-size: var(--font-size-xl);
+    font-weight: var(--heading-font-weight);
+    color: var(--text-dark);
+    margin: 0;
+}
+
+/* 
+######################
+Search Tools Container 
+######################
+*/
+
+.search_tools_container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-sm);
+}
+
+/* 
+######################
+Product Search Bar 
+######################
+*/
+
+.product_search_bar {
+    display: flex;
+    align-items: center;
+}
+
+.search_form {
+    width: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.search_input_wrapper {
+    display: flex;
+    width: 100%;
+}
+
+.input_wrapper {
+    flex: 1;
+}
+
+.search_input {
+    width: 100%;
+    padding: var(--spacing-sm);
+    font-family: var(--font-family);
+    font-size: var(--font-size-md);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg) 0 0 var(--radius-lg); /* Increased from --radius-sm */
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+.search_input:focus {
+    border-color: var(--primary-color);
+}
+
+.search_submit {
+    min-width: 120px; /* Added to ensure enough space for icon and text */
+    padding: var(--spacing-sm) var(--spacing-md);
+    font-family: var(--font-family);
+    font-size: var(--font-size-md);
+    background-color: var(--primary-color);
+    color: var(--text-color-default);
+    border: none;
+    border-radius: 0 var(--radius-lg) var(--radius-lg) 0; /* Increased from --radius-sm */
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    display: flex; /* Ensure internal elements can be laid out */
+    align-items: center;
+    justify-content: center;
+}
+
+.search_submit:hover {
+    background-color: var(--primary-hover);
+}
+
+.fast_search {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xxs);
+    font-size: var(--font-size-md);
+}
+
+.fast_search::before {
+    content: '';
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23ffffff"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>') no-repeat center;
+    background-size: contain;
+}
+
+/* 
+######################
+Search Options Container 
+######################
+*/
+
+.search-options-container {
+    text-align: center;
+}
+
+.search-options-header {
+    font-family: var(--font-family);
+    font-size: var(--font-size-md);
+    color: var(--text-muted);
+    margin: 0;
+}
+
+/* 
+######################
+Filter Bar Container 
+######################
+*/
+
+.filter_bar_container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-sm);
+}
+
+.cat_sub_filter_bucket {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-xs);
+}
+
+.cat_sub_filter_bucket div {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xxs);
+}
+
+.cat_sub_filter_bucket label {
+    font-family: var(--font-family);
+    font-size: var(--font-size-md);
+    color: var(--text-dark);
+}
+
+.cat_sub_filter_bucket select {
+    padding: var(--spacing-xs);
+    font-family: var(--font-family);
+    font-size: var(--font-size-md);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg); /* Increased from --radius-sm */
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+.cat_sub_filter_bucket select:focus {
+    border-color: var(--primary-color);
+}
+
+.search_button_wrapper {
+    text-align: center;
+}
+
+.search_button {
+    padding: var(--spacing-sm) var(--spacing-md);
+    font-family: var(--font-family);
+    font-size: var(--font-size-md);
+    background-color: var(--primary-color);
+    color: var(--text-color-default);
+    border: none;
+    border-radius: var(--radius-lg); /* Increased from --radius-sm */
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.search_button:hover {
+    background-color: var(--primary-hover);
+}
+
+/* 
+######################
+Mobile Responsive 
+######################
+*/
+
+@media (max-width: 767.98px) {
+    .search-container {
+        padding: var(--spacing-md);
+        max-width: 100%;
+    }
+
+    .card-container {
+        padding: var(--spacing-xs);
+    }
+
+    .search_and_filter_container {
+        gap: var(--gap-xs);
+    }
+    
+    .search-options-title {
+        font-size: var(--font-size-xl);
+    }
+
+    .product_search_bar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .search_input_wrapper {
+        flex-direction: column;
+    }
+
+    .search_input {
+        font-size: var(--font-size-sm);
+        padding: var(--spacing-xxs) var(--spacing-xs);
+        border-radius: var(--radius-lg); /* Increased from --radius-sm */
+    }
+
+    .search_submit {
+        font-size: var(--font-size-sm);
+        padding: var(--spacing-xxs) var(--spacing-xs);
+        width: 100%;
+        border-radius: var(--radius-lg); /* Increased from --radius-sm */
+        margin-top: var(--spacing-xxs);
+        min-width: 100%; /* Ensure full width on mobile */
+    }
+
+    .fast_search {
+        font-size: var(--font-size-sm);
+    }
+
+    .filter_bar_container {
+        gap: var(--gap-xs);
+    }
+
+    .cat_sub_filter_bucket {
+        gap: var(--gap-xxs);
+    }
+
+    .cat_sub_filter_bucket div {
+        gap: var(--spacing-xxs);
+    }
+
+    .cat_sub_filter_bucket label {
+        font-size: var(--font-size-sm);
+    }
+
+    .cat_sub_filter_bucket select {
+        font-size: var(--font-size-sm);
+        padding: var(--spacing-xxs);
+    }
+
+    .search_button {
+        font-size: var(--font-size-sm);
+        padding: var(--spacing-xxs) var(--spacing-xs);
+        width: 100%;
+    }
+}

@@ -1,0 +1,63 @@
+.section-block {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 1rem;
+}
+
+.profile-title.section-header {
+    font-size: var(--font-size-xl);
+    font-weight: var(--button-font-weight);
+    color: var(--text-color-default);
+    padding: 0.5rem 1rem;
+    background-color: var(--secondary-color);
+    border-bottom: 2px solid var(--secondary-color);
+    border-radius: 0.25rem 0.25rem 0 0;
+    margin: 0 0 0.5rem 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background-color 0.3s ease;
+}
+
+
+.section-content.new {
+    padding: 1rem;
+    background-color: #fff;
+    border: 1px solid #dee2e6;
+    border-radius: 0.25rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    margin-bottom: 1.5rem;
+    max-height: 0; /* Start collapsed by default */
+    overflow: scroll;
+    transition: max-height 0.3s ease-out, padding 0.3s ease-out, margin-bottom 0.3s ease-out, border 0.3s ease-out, box-shadow 0.3s ease-out;
+}
+
+.section-content.new:not(.collapsed) {
+    max-height: 1200px; /* Initial max-height for transition; JavaScript will adjust */
+    padding: 1rem;
+    border: 1px solid #dee2e6;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.section-content.new > * {
+    margin-bottom: 0.5rem;
+}
+
+.section-content.new > *:last-child {
+    margin-bottom: 0;
+}
+
+
+@media (max-width: 767.98px) {
+    .section-block {
+        padding: 0.5rem;
+    }
+
+    .profile-title.section-header {
+        font-size: 1.25rem;
+        padding: 0.25rem 0.5rem;
+    }
+
+}

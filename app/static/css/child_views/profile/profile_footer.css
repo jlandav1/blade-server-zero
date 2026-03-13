@@ -1,0 +1,48 @@
+/* 
+######################
+Profile Footer Styling
+######################
+*/
+
+footer {
+    background-color: var(--primary-bg);
+    padding-top: var(--spacing-md);
+    padding-bottom: var(--spacing-md);
+    color: var(--text-color-default);
+    font-family: var(--font-family);
+    font-size: var(--font-size-md);
+    border-top: 1px solid var(--border-color);
+    box-shadow: var(--shadow-subtle);
+    margin-top: var(--spacing-xl);
+    text-align: center;
+}
+
+footer p {
+    margin-bottom: 0;
+    line-height: 1.6;
+}
+
+/* Optional Hover Effect for Links (if any) */
+footer a {
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+footer a:hover {
+    color: var(--text-dark);
+    text-decoration: underline;
+}
+
+/* 
+######################
+Responsive Adjustments
+######################
+*/
+
+@media (max-width: 576px) {
+    footer {
+        font-size: var(--font-size-xs);
+        padding: var(--spacing-sm) var(--spacing-md);
+    }
+}

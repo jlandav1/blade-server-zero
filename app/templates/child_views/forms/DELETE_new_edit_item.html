@@ -1,0 +1,123 @@
+{% extends "base_form/base_form_submit.html" %}
+
+{% block head %}
+    <!-- Parent styling -->
+    {{ super() }}
+    <!-- <link rel="stylesheet" href="{{ url_for('static', filename='css/child_views/admin/edit_item.css') }}"> -->
+{% endblock %}
+
+{% block pageheader %}Edit Item{% endblock %}
+
+{% block content %}
+<!-- Add for Systematic Notifications -->
+{% from "common/form_notifications.html" import render_field %}
+
+<h2>Item Details</h2>
+<a href="{{ url_for('item.list_items') }}" class="back-icon-container" title="Back" aria-label="Back">
+    <i class="fas fa-angle-left"></i>  <!-- Or use 'fa-chevron-left' -->
+</a>
+<a href='{{ url_for("admin.dashboard") }}' class="exit-icon-container" title="Close" aria-label="Close">
+    <i class="fas fa-times"></i>
+</a>
+
+
+<!-- Create Item Form -->
+<form method="POST" action="{{ url_for('item.upload_multi_images_test', id=item.id) }}" enctype="multipart/form-data">
+    <!-- Hidden input to store the item ID -->
+    <input type="hidden" id="item-id" name="item_id" value="{{ item.id }}">
+
+    <!-- CSRF token -->
+    {{ form.hidden_tag() }}
+
+    <!-- Category Name Field -->
+    {{ render_field(form.item_name, id="item_name", placeholder="Item Name", show_label=False) }}
+    {{ render_field(form.description, id="description", placeholder="Item Description", show_label=False) }}
+    {{ render_field(form.price, id="price", placeholder="Price", show_label=False) }}
+    {{ render_field(form.quantity_in_stock, placeholder="Quantity Available", id="quantity_in_stock", show_label=False) }}
+    {{ render_field(form.category_id, id="category_id", show_label=True) }}
+    {{ render_field(form.subcategory_id, id="subcategory_id", show_label=True) }}
+    {{ render_field(form.image1, id="image1", show_label=False) }}
+    {{ render_field(form.image2, id="image2", show_label=False) }}
+    {{ render_field(form.image3, id="image3", show_label=False) }}
+    {{ render_field(form.image4, id="image4", show_label=False) }}
+    <div class="form-group">
+        {{ form.submit(class="submit-btn") }}
+    </div>
+    
+    <div class="form-messages"></div>
+</form>
+
+<!-- JavaScript for dynamic dropdowns -->
+<script>
+
+document.addEventListener('DOMContentLoaded', function () {
+    const categoryDropdown = document.getElementById('category');
+    const subcategoryDropdown = document.getElementById('subcategory');
+
+    // Add a placeholder to the category dropdown (optional)
+    categoryDropdown.innerHTML = '<option value="">-- Select a Category --</option>';
+
+    // Fetch categories from the backend and create the dropdown
+    fetch('/category/get-categories')
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('Failed to fetch categories');
+            }
+            return response.json();
+        })
+        .then(data => {
+            // Populate category dropdown with available categories
+            data.categories.forEach(category => {
+                const option = document.createElement('option');
+                option.value = category.id;
+                option.textContent = category.name;
+                categoryDropdown.appendChild(option);
+            });
+        })
+        .catch(error => {
+            console.error('Error fetching categories:', error);
+            alert('Could not load categories. Please try again later.');
+        });
+
+    // Update subcategories when a category is selected
+    categoryDropdown.addEventListener('change', function () {
+        const categoryId = this.value;
+
+        // Clear existing subcategory options
+        subcategoryDropdown.innerHTML = '<option value="">-- Select a Subcategory --</option>';
+
+        if (categoryId) {
+            fetch(`/subcategory/get-curated-subcategories/${categoryId}`)
+                .then(response => response.json())
+                .then(data => {
+                    // Populate subcategory dropdown with subcategories for the selected category
+                    if (data.subcategories && data.subcategories.length > 0) {
+                        data.subcategories.forEach(subcategory => {
+                            const option = document.createElement('option');
+                            option.value = subcategory.id;
+                            option.textContent = subcategory.name;
+                            subcategoryDropdown.appendChild(option);
+                        });
+                    } else {
+                        const option = document.createElement('option');
+                        option.value = '';
+                        option.textContent = 'None in list';
+                        subcategoryDropdown.appendChild(option);
+                    }
+                })
+                .catch(error => {
+                    console.error('Error fetching subcategories:', error);
+                    alert('Could not load subcategories. Please try again later.');
+                });
+        }
+    });
+
+});
+</script>
+{% endblock %}
+
+{% block scripts %}
+{{ super() }}
+
+{% endblock %}
+

@@ -1,0 +1,49 @@
+<!-- templates/child_views/admin/list_users.html -->
+{% extends 'base_admin/base_admin.html' %}
+
+{% block head %}
+    <!-- Include Common Styling -->
+    {{ super() }}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/child_views/admin/list_users.css') }}">
+{% endblock %}
+
+{% block content %}
+<h1 class="view-header">User List</h1>    
+    {% if users %}
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th class="text-center">ID</th>
+                    <th class="text-center">Full Name</th>
+                    <th class="text-center">Email</th>
+                    <th class="text-center">Status</th>
+                    <th class="text-center">Role</th>
+                    <th class="text-center">Last login</th>
+                    <th class="text-center">Timezone</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for data in users %}
+                <tr>
+                    <td class="text-center" data-label="ID">{{ data.user.id }}</td>
+                    <td class="text-center" data-label="First Name">{{ data.user.first_name }} {{ data.user.last_name }}</td>
+                    <td class="text-center" data-label="Email">{{ data.user.email }}</td>
+                    <td class="text-center" data-label="Account Status">{{ data.user.account_status }}</td>
+                    <td class="text-center" data-label="Role">{{ data.user.role }}</td>
+                    <td class="text-center" data-label="Last Login">{{ data.last_login }}</td>
+                    <td class="text-center" data-label="Timezone">{{ data.user.timezone }}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+        <p>No Users</p>
+    {% endif %}
+{% endblock %}
+
+{% block scripts %}
+    <!-- Adds super scripts from master.html to childviews -->
+    {{ super() }}
+{% endblock %}

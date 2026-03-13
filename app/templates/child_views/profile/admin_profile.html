@@ -1,0 +1,44 @@
+{% extends "base_admin/base_admin.html" %}
+
+{% block head %}
+    <!-- Add Common & Base styling -->
+    {{ super() }}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/child_views/profile/admin_profile.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="section-block">
+    <input type="hidden" id="user-id" name="user_id" value="{{ user_id }}">
+    <input type="hidden" id="csrf_access_token" value="{{ csrf_access_token }}">
+        {% block profile_info %}
+            <h1 class="profile-title section-header">
+                Profile Information<span class="toggle-icon">▼</span>
+            </h1>
+            <div class="section-content new">
+                {% include "child_views/profile/admin/admin_profile_info.html" %}
+            </div>
+        {% endblock %}
+        {% block profile_edit_details %}
+            <h1 class="profile-title section-header">
+                Edit Profile Information<span class="toggle-icon">▼</span>
+            </h1>
+            <div class="section-content new">
+                {% include "child_views/profile/admin/admin_profile_edit_details.html" %}
+            </div>
+        {% endblock %}
+
+        {% block verify_phone %}
+            <h1 class="profile-title section-header">
+                Enable Authentication<span class="toggle-icon">▼</span>
+            </h1>
+            <div class="section-content new">
+                {% include "child_views/profile/admin/admin_send_text_message_verify.html" %}
+            </div>
+        {% endblock %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+    <!-- Adds base scripts -->
+    {{ super() }}
+{% endblock %}

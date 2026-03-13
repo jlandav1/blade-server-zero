@@ -1,0 +1,54 @@
+<!-- base/header.html -->
+<link rel="stylesheet" href="{{ url_for('static', filename='css/base_store_front/header.css') }}">
+<header>
+    <div class="container bg-inherit">
+        <div class="header-start">
+            {% include 'base_store_front/header_start.html' %}
+        </div>
+        <div class="header-center">
+            {% include 'base_store_front/header_center.html' %}
+        </div>
+        <div class="header-end">
+            {% include 'base_store_front/header_end.html' %}
+        </div>
+    </div>
+</header>
+<!-- Inline JavaScript -->
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const hamburger = document.querySelector(".hamburger-container");
+        const menu = document.getElementById("Menu");
+
+        // Toggle menu function
+        const toggleMenu = (event) => {
+            event.stopPropagation();
+            hamburger.classList.toggle("change");
+            menu.classList.toggle("open");
+        };
+
+        // Add click event for desktop
+        hamburger.addEventListener("click", toggleMenu);
+
+        // Add touchstart event for mobile
+        hamburger.addEventListener("touchstart", function (event) {
+            event.preventDefault(); // Prevent default touch behavior
+            toggleMenu(event);
+        });
+
+        // Close menu when clicking outside
+        document.addEventListener("click", function (event) {
+            if (!hamburger.contains(event.target) && !menu.contains(event.target)) {
+                hamburger.classList.remove("change");
+                menu.classList.remove("open");
+            }
+        });
+
+        // Close menu on touch outside (for mobile)
+        document.addEventListener("touchstart", function (event) {
+            if (!hamburger.contains(event.target) && !menu.contains(event.target)) {
+                hamburger.classList.remove("change");
+                menu.classList.remove("open");
+            }
+        });
+    });
+</script>

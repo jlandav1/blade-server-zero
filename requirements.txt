@@ -1,0 +1,29 @@
+# --- Web Framework & Security ---
+flask
+flask-cors
+flask-jwt-extended
+flask-wtf
+flask-marshmallow
+marshmallow
+
+# --- Database & Migrations ---
+flask-sqlalchemy
+flask_mysqldb
+pymysql
+flask-migrate
+sqlalchemy
+alembic
+cryptography
+# Only attempts to install on Linux to avoid Mac errors
+mysqlclient
+
+# --- AI & LLM Stack ---
+langchain 
+langchain-core 
+langchain-openai 
+langchain-community
+openai 
+
+# --- Utilities & Integration ---
+python-dotenv 
+twilio

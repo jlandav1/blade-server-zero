@@ -1,0 +1,39 @@
+<!-- templates/base_store_front/base_store_front.html -->
+{% extends 'base_master/master.html' %}
+
+{% block head %}
+    <!-- Include Common Styling -->
+    {{ super() }}
+        <!--  Custom Styling For Nested-->
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/base_store_front/base_store_front.css') }}">
+{% endblock %}
+
+{% block body %}
+    <!-- Flash Notification Container -->
+    {% include 'base_store_front/notification.html' %}
+    
+    <!-- Header loads its own styles and scripts and accepts page_header from views.py-->
+    {% include 'base_store_front/header.html' %}
+    <main>
+        <!-- Optional search bar goes here (css handles empty section .search-block:empty) -->
+        <section>
+            <div class="search-block">
+                {% block search %}{% endblock %}
+            </div>
+        </section>
+        <section>
+            <!--  block-content -->
+            <div class="main-block">
+                {% block content %}{% endblock %}
+            </div>
+        </section>
+    </main>
+    <footer>
+        {% include 'base_store_front/footer.html' %}
+    </footer>
+{% endblock %}
+
+{% block scripts %}
+    <!-- Adds super scripts from master.html to childviews -->
+    {{ super() }}
+{% endblock %}

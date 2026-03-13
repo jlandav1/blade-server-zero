@@ -1,0 +1,39 @@
+/* Footer Sections */
+.footer-section {
+    flex: 1 1 220px;
+    min-width: 200px;
+    margin-top: 15px;
+}
+
+.footer-section h3 {
+    font-size: 1.2em;
+    color: #fff;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.footer-section ul {
+    list-style-type: none;
+    font-size: 1em;
+    line-height: 1.8;
+    color: #bbb;
+}
+
+
+.footer-section ul li {
+    margin: 8px 5px;
+}
+
+.footer-section ul li a {
+    padding: 5px 10px;
+    background-color: #7D484A;
+    border-radius: 4px;
+    transition: background-color 0.3s ease;
+    color: #fff;
+    text-decoration: none;
+}
+
+/* Hover Animation for Links */
+.footer-section ul li a:hover {
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.7); /* Subtle glowing effect */
+}

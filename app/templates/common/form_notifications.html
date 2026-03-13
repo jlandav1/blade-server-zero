@@ -1,0 +1,25 @@
+<!-- templates/common/form_notifications.html -->
+{% macro render_field(field, id=None, placeholder=None, extra_classes="", size=None, show_label=True) %}
+  <div class="form-group">
+    {% if show_label %}
+      {{ field.label(class="form-label", **({'for': id} if id else {})) }}
+    {% endif %}
+    
+    {{ field(
+      class="form-control " + extra_classes,
+      id=id,
+      placeholder=placeholder,
+      size=size
+    ) }}
+    
+    {% if field.errors %}
+      <div class="myalert">
+        {% for error in field.errors %}
+          <p class="myalert-error">{{ field.label.text }}: {{ error }}</p>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="myalert"></div>
+    {% endif %}
+  </div>
+{% endmacro %}

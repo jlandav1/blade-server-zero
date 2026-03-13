@@ -1,0 +1,34 @@
+<!-- templates/base_form/base_form_response.html -->
+{% extends 'base_master/master.html' %}
+
+{% block head %}
+    <!-- Include Common Styling -->
+    {{ super() }}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base_form/base_form_response.css') }}">
+{% endblock %}
+
+{% block body %}
+    <main class="submission-page py-5">
+        <div class="container">
+            <!-- Submission Header -->
+            <section class="submission-header text-center mb-4">
+                <h1 class="display-4">{{ heading or "Success!" }}</h1>
+            </section>
+
+            <!-- Submission Content (Page-Specific Content) -->
+            <section class="submission-content text-center">
+                {% block content %}{% endblock %}
+            </section>
+
+            <!-- Submission Footer -->
+            <footer class="submission-footer mt-5 text-center">
+                <p class="text-muted">{{ config['LAST_UPDATE'] }} {{ config['APP_NAME'] }} - All Rights Reserved</p>
+            </footer>
+        </div>
+    </main>
+{% endblock %}
+
+{% block scripts %}
+    <!-- Adds super scripts from master.html to childviews -->
+    {{ super() }}
+{% endblock %}

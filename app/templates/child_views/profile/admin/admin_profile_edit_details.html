@@ -1,0 +1,127 @@
+<!-- templates/child_views/profile/admin/admin_profile_edit_details.html -->
+{% block profile_edit_details %}
+<!-- Add for Systematic Notifications -->
+{% from "common/form_notifications.html" import render_field %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/child_views/profile/admin_profile_edit_details.css') }}">
+<!-- Basic Details Form Section -->
+<div class="row gy-4">
+    <div class="col-12">
+      <button class="toggle-button" onclick="toggleForm('basicDetailsForm')">General Details</button>
+      <form method="POST" action="{{ url_for('admin.admin_profile') }}" class="basic-details-form" id="basicDetailsForm">
+        <input type="hidden" name="csrf_access_token" value="{{ csrf_access_token }}">
+        <input type="hidden" name="user_email" value="{{ user_email }}">
+        <input type="hidden" name="form_type" value="basic_details">
+  
+        <h3>General Details</h3>
+        <h4>Your general account registration information.</h4>
+  
+        {{ render_field(basic_details_form.first_name, id="basicFirstName") }}
+        {{ render_field(basic_details_form.last_name, id="basicLastName") }}
+        {{ render_field(basic_details_form.email, id="basicEmail") }}
+        {{ render_field(basic_details_form.secondary_email, id="basicSecondaryEmail") }}
+        {{ render_field(basic_details_form.phone_number, id="basicPhone_Number", placeholder="(123) 456-7890", extra_classes="phone-input") }}
+  
+        <div class="form-group">
+            {{ basic_details_form.submit(class="submit-btn") }}
+        </div>
+        <div class="form-messages"></div>
+      </form>
+    </div>
+  </div>
+<!-- Home Address Form -->
+<div class="row gy-4">
+    <div class="col-12">
+        <button class="toggle-button" onclick="toggleForm('homeForm')">Home Address</button>
+        <form method="POST" action="{{ url_for('admin.admin_profile') }}" class="home-address-form" id="homeForm">
+            <input type="hidden" name="csrf_access_token" value="{{ csrf_access_token }}">
+            <input type="hidden" name="form_type" value="home_address">
+            <input type="hidden" name="user_email" value="{{ user_email }}">
+            <h3>Home Address</h3>
+            <h4>Your main contact address. It's important to keep it up to date and accurate.</h4>
+
+            {{ render_field(home_address_form.street) }}
+            {{ render_field(home_address_form.secondary_address) }}
+            {{ render_field(home_address_form.city) }}
+            {{ render_field(home_address_form.state) }}
+            {{ render_field(home_address_form.zip_code) }}
+            {{ render_field(home_address_form.country) }}
+            {{ render_field(home_address_form.phone_number, id="home-phone_number", extra_classes="phone-input") }}
+
+            <div class="form-group">
+            {{ home_address_form.submit(class="submit-btn") }}
+            </div>
+            <!-- Required for JavaScript-based global messages -->
+            <div class="form-messages"></div>
+        </form>
+    </div>
+</div>
+<!-- Shipping Address Form -->
+<div class="row gy-4">
+    <div class="col-12">
+        <button class="toggle-button" onclick="toggleForm('shippingForm')">Shipping Address</button>
+        <form method="POST" action="{{ url_for('admin.admin_profile') }}" class="shipping-address-form" id="shippingForm">
+            <input type="hidden" name="csrf_access_token" value="{{ csrf_access_token }}">
+            <input type="hidden" name="form_type" value="shipping_address">
+            <input type="hidden" name="user_email" value="{{ user_email }}">
+            <h3>Shipping Address</h3>
+            <h4>Your main shipping address for purchases. This is where you'd like to receive items you purchase.</h4>
+            <div class="form-group">
+                <label class="form-label">
+                  {{ shipping_address_form.same_as_home(class="same-as-home-checkbox") }}
+                  {{ shipping_address_form.same_as_home.label.text }}
+                </label>
+              </div>
+              
+              {{ render_field(shipping_address_form.street) }}
+              {{ render_field(shipping_address_form.secondary_address) }}
+              {{ render_field(shipping_address_form.city) }}
+              {{ render_field(shipping_address_form.state) }}
+              {{ render_field(shipping_address_form.zip_code) }}
+              {{ render_field(shipping_address_form.country) }}
+              {{ render_field(shipping_address_form.phone_number, id="shipping-phone_number", extra_classes="phone-input") }}
+              
+              <div class="form-group">
+                {{ shipping_address_form.submit(class="submit-btn") }}
+              </div>
+              
+              <!-- Used for JS success/error message injection -->
+              <div class="form-messages"></div>
+        </form>
+    </div>
+</div>
+<!-- Password Form -->
+<div class="row gy-4">
+    <div class="col-12">
+        <button class="toggle-button" onclick="toggleForm('passwordForm')">Change Password</button>
+        <form method="POST" action="{{ url_for('admin.admin_profile') }}" class="password-form" id="passwordForm">
+            <input type="hidden" name="csrf_access_token" value="{{ csrf_access_token }}">
+            <input type="hidden" name="user_email" value="{{ user_email }}">
+            <input type="hidden" name="form_type" value="password">
+            <h3>Change Password</h3>
+            <h4>Password must be at least 6 characters long, contain at least one uppercase letter, and at least one special character.</h4>
+            <div class="form-group password-container">
+                {{ render_field(password_form.current_password, id="currentPassword", placeholder="") }}
+                <span class="toggle-password" data-target="currentPassword"><i class="fas fa-eye"></i></span>
+              </div>
+              
+              <div class="form-group password-container">
+                {{ render_field(password_form.new_password, id="newPassword", placeholder="") }}
+                <span class="toggle-password" data-target="newPassword"><i class="fas fa-eye"></i></span>
+              </div>
+              
+              <div class="form-group password-container">
+                {{ render_field(password_form.confirm_password, id="confirmPassword", placeholder="") }}
+                <span class="toggle-password" data-target="confirmPassword"><i class="fas fa-eye"></i></span>
+              </div>
+              
+              <div class="form-group">
+                {{ password_form.submit(class="submit-btn") }}
+              </div>
+              
+              <!-- JS success/error messages target this -->
+              <div class="form-messages"></div>
+        </form>
+    </div>
+</div>
+<script src="{{ url_for('static', filename='js/profile.js') }}"></script>
+{% endblock %}

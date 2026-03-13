@@ -1,0 +1,84 @@
+<!-- templates/child_views/main/contact.html -->
+{% extends 'base_store_front/base_store_front.html' %}
+
+<!-- Extra styles specific to this page (optional) -->
+{% block head %}
+    <!-- Include Common Styling -->
+    {{ super() }}
+    <!-- Adds styling for contact.html -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/child_views/main/contact.css') }}">
+{% endblock %}
+
+<!-- Main content of the page -->
+{% block content %}
+<div class="contact-form-container">
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Have a question?</h5>
+                    <p class="card-text">We would love to hear from you! Please fill out the form below to reach out to us with any questions or comments.</p>
+                    <!-- Contact Form -->
+                    <form method="POST" action="{{ url_for('user.contact_us') }}">
+                        {{ form.hidden_tag() }}  <!-- CSRF protection -->
+                        
+                        <div class="form-group">
+                            <div class="input-group">
+                                {{ form.name(class="form-control", id="name", placeholder="Your Name", size=32, required=true) }}
+                            </div>
+                            <!-- Display errors if any -->
+                            {% if form.name.errors %}
+                            <div class="text-danger" id="text-danger-js">
+                                {% for error in form.name.errors %}
+                                    <p>{{ error }}</p>
+                                {% endfor %}
+                            </div>
+                            {% endif %}
+                        </div>
+
+                        <div class="form-group">
+                            <div class="input-group">
+                                {{ form.email(class="form-control", placeholder="Your Email", required=true) }}
+                            </div>
+                            <!-- Display errors if any -->
+                            {% if form.email.errors %}
+                            <div class="text-danger" id="text-danger-js">
+                                {% for error in form.email.errors %}
+                                    <p>{{ error }}</p>
+                                {% endfor %}
+                            </div>
+                            {% endif %}
+                        </div>
+                        
+                        <!-- Message Field -->
+                        <div class="form-group">
+                            <div class="input-group">
+                                {{ form.message(class="form-control", rows="4", placeholder="Your Message", required=true) }}
+                            </div>
+                            <!-- Display errors if any -->
+                            {% if form.message.errors %}
+                            <div class="text-danger" id="text-danger-js">
+                                {% for error in form.message.errors %}
+                                    <p>{{ error }}</p>
+                                {% endfor %}
+                            </div>
+                            {% endif %}
+                        </div>
+                        
+                        <!-- Submit Button -->
+                        <div class="form-group">
+                            {{ form.submit(class="submit-btn") }}
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+<!-- Extra scripts specific to this page (optional) -->
+{% block scripts %}
+    {{ super() }}
+    <!-- <script src="{{ url_for('static', filename='js/pages/home.js') }}"></script> -->
+{% endblock %}

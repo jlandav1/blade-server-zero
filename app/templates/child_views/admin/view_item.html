@@ -1,0 +1,82 @@
+{% extends 'base_admin/base_admin.html' %}
+
+{% block content %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/child_views/admin/view_item.css') }}">
+    {% if image_details %}
+        <!-- Filter out images with invalid URLs (None) -->
+        {% set valid_images = image_details | selectattr('url', 'ne', 'None') | list %}
+
+        {% if valid_images %}
+        <!-- Carousel Container with Reduced Size (30%) -->
+        <div id="imageCarousel" class="carousel slide" data-bs-ride="carousel" style="max-width: 40%; margin: auto;">
+            <!-- Carousel Indicators -->
+            <div class="carousel-indicators">
+            {% for index in range(image_details|length) %}
+                <button type="button" data-bs-target="#imageCarousel" data-bs-slide-to="{{ index }}" 
+                        class="{{ 'active' if loop.first else '' }}" aria-current="true" aria-label="Slide {{ index + 1 }}"></button>
+            {% endfor %}
+            </div>
+
+            <!-- Carousel Inner (slides) -->
+            <div class="carousel-inner">
+                {% for image in image_details %}
+                    <div class="carousel-item {{ 'active' if loop.first else '' }}">
+                        <img src="{{ image }}" 
+                            class="d-block w-100" 
+                            alt="Image {{ loop.index }}" 
+                            style="max-width: 100%; height: auto; margin: auto; border: 1px solid #ddd;">
+                    </div>
+                {% endfor %}
+            </div>
+
+            <!-- Carousel Controls -->
+            <button class="carousel-control-prev" type="button" data-bs-target="#imageCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#imageCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+        </div>
+        {% else %}
+            <p>No valid images available.</p> <!-- Optional: Show this message if no valid images exist -->
+        {% endif %}
+    {% else %}
+        <p>No image details available.</p>
+    {% endif %}
+
+    <!-- Custom CSS for Carousel Controls -->
+    <style>
+        /* Customizing the carousel control icons to be black */
+        .carousel-control-prev-icon,
+        .carousel-control-next-icon {
+            background-color: black; /* Set the icon background color to black */
+        }
+
+        /* Optional: Customize the icon size if you need them larger */
+        .carousel-control-prev-icon,
+        .carousel-control-next-icon {
+            width: 40px; /* Adjust width */
+            height: 40px; /* Adjust height */
+        }
+
+        /* Optional: Adjust the carousel control buttons' hover state */
+        .carousel-control-prev-icon:hover,
+        .carousel-control-next-icon:hover {
+            background-color: #333; /* Slightly darker on hover */
+        }
+
+        /* Responsive Design for Mobile */
+        @media (max-width: 768px) {
+            #imageCarousel {
+                max-width: 90%;  /* Increase container size for smaller screens */
+            }
+        }
+    </style>
+
+    <!-- Add Bootstrap JS and CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+
+{% endblock %}

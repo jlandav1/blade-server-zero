@@ -1,0 +1,53 @@
+h3 {
+    font-family: var(--font-family);
+    font-weight: var(--heading-font-weight);
+    font-size: var(--font-size-lg);
+    color: var(--text-dark);
+    margin-top: var(--spacing-md);
+    margin-bottom: var(--spacing-sm);
+    letter-spacing: 0.5px;
+    text-transform: capitalize;
+}
+
+h4 {
+    font-family: var(--font-family);
+    font-weight: normal;
+    font-size: var(--font-size-md);
+    color: var(--text-dark);
+    margin-top: var(--spacing-sm);
+    margin-bottom: var(--spacing-sm);
+    letter-spacing: 0.5px;
+}
+
+
+.toggle-button {
+    display: inline-block; /* Or block, depending on your parent's display */
+    width: 100%; 
+    padding: var(--spacing-md) var(--spacing-lg);
+    background-color: var(--primary-color);
+    color: var(--text-color-default);
+    font-weight: var(--button-font-weight);
+    font-size: var(--font-size-lg);
+    text-align: center;
+    text-decoration: none;
+    border: none;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-btn);
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    margin-bottom: var(--spacing-sm); /* Now part of this class */
+}
+
+.toggle-button:hover {
+    background-color: var(--primary-hover);
+    box-shadow: var(--shadow-primary-hover);
+    cursor: pointer;
+}
+
+
+
+/* Form styling (used in profile_edit_details and verify_phone) */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}

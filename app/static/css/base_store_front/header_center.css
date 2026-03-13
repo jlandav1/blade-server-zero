@@ -1,0 +1,9 @@
+.navbar-brand {
+    color: #ffffff !important; /* Font color (adjust to your preferred color) */
+    font-family: var(--font-family); /* Font family */
+    font-size: 24px; /* Font size */
+    font-weight: bold; /* Bold font weight */
+    text-transform: capitalize; /* Capitalize the text */
+    letter-spacing: 0.6px; /* Space out the letters */
+    text-decoration: none; /* Remove underline */
+}

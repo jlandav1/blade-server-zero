@@ -1,0 +1,84 @@
+{% extends "base_form/base_form_submit.html" %}
+
+{% block head %}
+    <!-- Adds parent styling (e.g., common.css) to childview -->
+    {{ super() }}
+{% endblock %}
+
+{% block pageheader %}Login{% endblock %}
+
+{% block content %}
+<h2>Account Details</h2>
+
+<!-- Login Form -->
+<form method="POST" action="{{ url_for('user.login') }}">
+    
+    <!-- CSRF token -->
+    {{ form.hidden_tag() }}
+    
+    <!-- Email Field -->
+    <div class="form-group">
+        <div class="input-group">
+            {{ form.email(class="form-control", placeholder="Email", id="email") }}
+        </div>
+        <!-- Display errors if any -->
+        {% if form.email.errors %}
+        <div class="text-danger" id="text-danger-js">
+            {% for error in form.email.errors %}
+                <p>{{ error }}</p>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Password Field -->
+    <div class="form-group">
+        <div class="password-container">
+            {{ form.password(class="form-control", placeholder="Password", id="password") }}
+            <span id="togglePassword" class="toggle-password">
+                <i class="fas fa-eye"></i>
+            </span>
+        </div>
+        <!-- Display errors if any -->
+        {% if form.password.errors %}
+            <div class="text-danger" id="text-danger-js">
+                {% for error in form.password.errors %}
+                    <p>{{ error }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+
+    <!-- Submit Button -->
+    <div class="form-group">
+        {{ form.submit(class="submit-btn") }}
+    </div>
+    
+<!-- Do not have an have an account? Link to register page -->
+    <div class="form-group privacy-policy">
+        <p>Forget password? <a href="{{ url_for('user.forgot_password') }}">Reset your password here</a>.</p>
+        <p>Don't have an account? <a href="{{ url_for('user.register') }}">Sign up here</a>.</p>
+        <p>Return <a href="{{ url_for('home') }}">Home</a>.</p>
+    </div>
+</form>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const password = document.querySelector('#password');
+        const togglePassword = document.querySelector('#togglePassword');
+
+        togglePassword.addEventListener('click', function () {
+            // Toggle the type attribute
+            const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
+            password.setAttribute('type', type);
+
+            // Toggle the eye icon
+            this.querySelector('i').classList.toggle('fa-eye');
+            this.querySelector('i').classList.toggle('fa-eye-slash');
+        });
+
+    });
+</script>
+{% endblock %}

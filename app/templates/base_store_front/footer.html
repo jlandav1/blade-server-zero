@@ -1,0 +1,52 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='css/base_store_front/footer.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/base_store_front/footer_signature.css') }}">
+<!-- Row 1: Existing footer wrappers -->
+<div class="footer-row row-1">
+    <div class="footer-wrapper footer-wrapper--logo-slogan">
+        <div class="footer-section">
+            <!-- Logo -->  
+            <div class="footer-section-logo">
+                <a href="{{ url_for('home') }}">
+                <img src="{{ url_for('static', filename='images/logo_large.svg') }}" alt="Company Logo">
+                </a>
+            </div>
+            <!-- Slogan -->
+            <h3 class="footer-section-logo-heading">{{ config['BUSINESS_SLOGAN'] }}</h3>
+        </div>
+    </div>
+    <div class="footer-wrapper footer-wrapper--contact-social">
+        <div class="footer-section">
+            <h3 class="footer-section-address-heading">Contact Us</h3>
+            <ul class="footer-section-address">
+                <li><i class="bi bi-telephone-fill"></i> {{ config['BUSINESS_PHONE'] }}</li>
+                <li><i class="bi bi-envelope-fill"></i> {{ config['BUSINESS_EMAIL'] }}</li>
+                <li><i class="bi bi-geo-alt-fill"></i> {{ config['BUSINESS_ADDRESS'] }}</li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <h3 class="footer-section-social-heading">Follow Us</h3>
+            <ul class="footer-section-social-links">
+                <li><a class="bi bi-tiktok" href="https://tiktok.com" target="_blank"> TikTok</a></li>
+                <li><a class="bi bi-instagram" href="https://instagram.com" target="_blank"> Instagram</a></li>
+                <li><a class="bi bi-youtube" href="https://youtube.com" target="_blank"> YouTube</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-wrapper footer-wrapper--quick-links">
+        <div class="footer-section">
+            <h3 class="footer-section-quick-links-header">Quick Links</h3>
+            <ul class="footer-section-quick-links">
+                <li><a href="{{ url_for('about') }}">About Us</a></li>
+                <li><a href="{{ url_for('shopnow') }}">Shop</a></li>
+                <li><a href="{{ url_for('user.user_home') }}">My Account</a></li>
+                <li><a href="{{ url_for('user.contact_us') }}">Contact Us</a></li>
+            </ul>
+        </div>
+    </div>
+</div>
+<!-- Row 2: Footer signature -->
+<div class="footer-row row-2">
+    <div class="signature-column">
+        {% include 'base_store_front/footer_signature.html' %}
+    </div>
+</div>

@@ -1,0 +1,87 @@
+/* Style for the navbar */
+.navbar {
+    background-color: #7D484A;
+    padding: 10px;
+    color: #fff;
+    position: relative;
+    border-radius: 5%;
+    border: 2px transparent; /* Border for animation */
+}
+
+
+/* Hamburger Icon Hover Animation - Border and Box Shadow */
+.navbar:hover {
+    border: 2px #fff; /* White border on hover */
+    border-radius: 5%;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.7); /* Subtle glowing effect */
+}
+
+/* When the menu is shown (i.e., when the hamburger is clicked) */
+.navbar .hamburger-container.change + #Menu {
+    display: block; /* Show the menu */
+}
+
+
+/* Style for the hamburger icon container */
+.hamburger-container {
+    display: inline-block;
+    border-radius: 5%;
+    cursor: pointer;
+    z-index: 1000; /* Make sure it's on top */
+    transition: box-shadow 0.4s ease; /* Add transition for smooth animation */
+}
+
+
+
+/* Style for the bars inside the hamburger icon */
+.hamburger-container .bar1,
+.hamburger-container .bar2,
+.hamburger-container .bar3 {
+    width: 30px;
+    height: 4px;
+    background-color: #fff;
+    margin: 5px 0;
+    transition: 0.4s; /* Smooth transition for animation */
+}
+
+/* Divider Styling with Box-Shadow */
+.divider {
+    border-top: 1px solid #fff; /* White line for the divider */
+    width: 95%; /* Adjust width as needed */
+    margin: 10px auto; /* Adjust spacing as needed */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3); /* Horizontal, Vertical, Blur Radius, Color */
+}
+
+/* Style for the menu when shown (initially hidden) */
+#Menu {
+    display: none; /* Hidden by default */
+    background-color: #555;
+    color: #fff;
+    padding: 10px;
+    position: absolute;
+    top: 50px; /* Adjust the top position of the menu */
+    left: 0;
+    width: 90%;
+    text-align: center;
+    font-family: var(--font-family);
+}
+
+
+
+/* Style for the menu items */
+#Menu h2 {
+    margin: 10px 0;
+    padding: 5px 0;
+}
+
+#Menu a {
+    text-decoration: none;
+    color: #fff;
+    padding: 5px 10px;
+    display: block;
+}
+
+#Menu a:hover {
+    background-color: #444;
+}
+

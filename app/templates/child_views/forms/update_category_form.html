@@ -1,0 +1,58 @@
+{% extends "base_form/base_form_submit.html" %}
+
+{% block head %}
+    <!-- Parent styling -->
+    {{ super() }}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/common/common_buttons.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/child_views/admin/update_category_form.css') }}">
+{% endblock %}
+
+{% block pageheader %}Update Category '{{ category.name }}'{% endblock %}
+
+{% block content %}
+<a href="{{ url_for('category.create_category') }}" class="back-icon-container" title="Back" aria-label="Back">
+    <i class="fas fa-angle-left"></i>  <!-- Or use 'fa-chevron-left' -->
+</a>
+<a href='{{ url_for("admin.dashboard") }}' class="exit-icon-container" title="Close" aria-label="Close">
+    <i class="fas fa-times"></i>
+</a>
+<form method="POST" action="{{ url_for('category.update_category', category_id=category.id) }}">
+    <!-- CSRF token -->
+    {{ form.hidden_tag() }}  <!-- This line uses the 'form' object -->
+
+    <!-- Category Name Field -->
+    <div class="form-group">
+        <label for="category_name">Category Name</label>
+        {{ form.category_name(class="form-control", id="category_name", placeholder="Enter category name") }}
+        {% if form.category_name.errors %}
+        <div class="text-danger" id="text-danger-js">
+            {% for error in form.category_name.errors %}
+                <p>{{ error }}</p>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Category Description Field -->
+    <div class="form-group">
+        <label for="category_description">Description</label>
+        {{ form.category_description(class="form-control", id="category_description", placeholder="Enter category description") }}
+        {% if form.category_description.errors %}
+        <div class="text-danger" id="text-danger-js">
+            {% for error in form.category_description.errors %}
+                <p>{{ error }}</p>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+    <!-- Submit Button -->
+    <div class="form-group">
+        {{ form.submit(class="submit-btn") }}
+    </div>
+</form>
+{% endblock %}
+
+{% block scripts %}
+    <!-- Parent styling -->
+    {{ super() }}
+{% endblock %}

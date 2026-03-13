@@ -1,0 +1,59 @@
+{% extends "base_form/base_form_submit.html" %}
+
+{% block head %}
+    <!-- Parent styling -->
+    {{ super() }}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/common/common_buttons.css') }}">
+{% endblock %}
+
+{% block pageheader %}{{ subcategory_name }}{% endblock %}
+
+{% block content %}
+<a href="{{ url_for('subcategory.create_subcategory', category_id=category_id) }}" class="back-icon-container" title="Back" aria-label="Back">
+    <i class="fas fa-angle-left"></i>  <!-- Or use 'fa-chevron-left' -->
+</a>
+<a href='{{ url_for("admin.dashboard") }}' class="exit-icon-container" title="Close" aria-label="Close">
+    <i class="fas fa-times"></i>
+</a>
+
+<form method="POST" action="{{ url_for('subcategory.update_subcategory', subcategory_id=subcategory.id) }}">
+    <!-- CSRF token -->
+    {{ form.hidden_tag() }}  <!-- This line uses the 'form' object -->
+
+    <!-- Subcategory Name Field -->
+    <div class="form-group">
+        <label for="subcategory_name">Subcategory Name</label>
+        {{ form.subcategory_name(class="form-control", id="subcategory_name", placeholder="Enter subcategory name") }}
+        {% if form.subcategory_name.errors %}
+        <div class="text-danger" id="text-danger-js">
+            {% for error in form.subcategory_name.errors %}
+                <p>{{ error }}</p>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Subcategory Description Field -->
+    <div class="form-group">
+        <label for="subcategory_description">Description</label>
+        {{ form.subcategory_description(class="form-control", id="subcategory_description", placeholder="Enter subcategory description") }}
+        {% if form.subcategory_description.errors %}
+        <div class="text-danger" id="text-danger-js">
+            {% for error in form.subcategory_description.errors %}
+                <p>{{ error }}</p>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Submit Button -->
+    <div class="form-group">
+        {{ form.submit(class="submit-btn") }}
+    </div>
+</form>
+{% endblock %}
+
+{% block scripts %}
+    <!-- Parent styling -->
+    {{ super() }}
+{% endblock %}

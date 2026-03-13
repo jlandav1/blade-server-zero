@@ -1,0 +1,6 @@
+/* Header & Footer Logo Styling */
+.footer-section-logo img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 100%;
+  }

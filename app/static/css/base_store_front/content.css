@@ -1,0 +1,6 @@
+.block-content {
+    display: flex;             /* Enable flexbox for the parent */
+    justify-content: center;   /* Center child horizontally */
+    align-items: center;       /* Center child vertically (optional, if needed) */
+    height: 100vh;             /* Ensure the parent container takes up the full viewport height */
+}

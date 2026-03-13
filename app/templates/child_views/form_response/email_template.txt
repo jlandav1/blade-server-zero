@@ -1,0 +1,21 @@
+header_logo_link	Logo link URL (e.g., homepage)
+header_logo_image	Logo image URL
+email_title	Subject heading of the email
+email_body_intro	Initial message or call to attention
+email_body_detail	Supporting context or details
+username	User's display name or email
+timestamp	Date/time of event (string)
+device	Device type
+ip	IP address (URL-safe string)
+location	Geographic location from IP
+action_code	2FA, password reset, or verification code
+reset_link	Link to reset password
+security_settings_link	Link to security settings (e.g., for enabling 2FA)
+support_link	Link to general support page
+support_chat_link	Full direct URL to chat or contact
+footer_logo	Footer logo URL
+footer_address	Company mailing address
+company_name	Your organization name
+founded_year	When your company was founded
+current_year	Current year (auto or injected)
+security_alert	Boolean (used for conditional rendering)

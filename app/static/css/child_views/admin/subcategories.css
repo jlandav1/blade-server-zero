@@ -1,0 +1,138 @@
+#subcategory_name::placeholder {
+    text-align: center;
+}
+
+#subcategory_description::placeholder {
+    text-align: center;
+}
+
+.submission-content .table thead th {
+    background-color: var(--bg-dark);
+    color: var(--text-color-default);
+    font-weight: 700;
+    position: sticky; /* Optional: Sticky headers */
+    top: 0;
+    z-index: 1;
+}
+
+.table-responsive {
+    overflow-x: auto; /* Enable horizontal scrolling */
+    -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
+    margin-bottom: var(--spacing-lg); /* Consistent spacing below table */
+    max-width: 100%; /* Prevent overflow beyond container */
+}
+
+.table {
+    background-color: var(--bg-light);
+    border-radius: var(--radius-sm);
+    width: 100%; /* Ensure table fits container */
+    margin-bottom: 0; /* Remove default margin to fit within .table-responsive */
+    table-layout: auto; /* Allow columns to adjust naturally */
+}
+
+
+.text-center.description-cell {
+    font-size: 0.75rem;
+    max-width: 250px; /* or any value like 25ch, 40%, etc. */
+    text-align: left;
+    white-space: normal;
+    word-break: break-word;
+}
+
+
+/* Buttons (Shared Properties, No Colors) */
+.btn {
+    display: inline-block;
+    padding: var(--spacing-md) var(--spacing-lg);
+    font-size: 1.125rem;
+    font-weight: 500;
+    text-align: center;
+    text-decoration: none;
+    border-radius: var(--radius-sm);
+    border: none;
+    transform: var(--transform-final);
+    transition: var(--transition-fast);
+}
+
+/* Button Colors for Add, Edit, Delete */
+.btn.btn-add {
+    background-color: var(--button-add);
+}
+
+.btn.btn-edit {
+    background-color: var(--button-edit);
+}
+
+.btn.btn-delete {
+    background-color: var(--button-delete);
+}
+
+/* Extra Small Custom Buttons */
+.btn-custom-xsmall {
+    padding: 0.1875rem 0.5rem; /* 3px 8px */
+    font-size: 0.625rem; /* 10px */
+    border-radius: var(--radius-sm);
+}
+
+
+/* 📦 Button Group Container */
+.vertical-button-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--gap-xxs);
+}
+
+/* 🔘 Base Button Style */
+.vertical-button-group .btn {
+    display: inline-block;
+    width: 100%;
+    max-width: 200px;
+    padding: var(--spacing-xs) var(--spacing-xs);
+    font-size: 0.75rem;
+    font-weight: var(--button-font-weight);
+    text-align: center;
+    text-decoration: none;
+    border-radius: var(--radius-sm);
+    border: none;
+    color: #fff;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+/* 🟩 Add Button */
+.vertical-button-group .btn.btn-add {
+    background-color: var(--button-add);
+}
+.vertical-button-group .btn.btn-add:hover {
+    background-color: var(--button-add-hover); /* or define --button-add-hover */
+}
+
+/* 🟥 Delete Button */
+.vertical-button-group .btn.btn-delete {
+    background-color: var(--button-delete);
+}
+.vertical-button-group .btn.btn-delete:hover {
+    background-color: var(--button-delete-hover); /* or define --button-delete-hover */
+}
+
+@media (max-width: 767.98px) {
+    
+    .vertical-button-group a {
+        padding: 0.75rem var(--spacing-md);
+        font-size: 1rem;
+    }
+    
+    h2 {
+        font-size: 1.5rem;
+    }
+
+    .submission-content .table-responsive {
+        -webkit-overflow-scrolling: touch;
+    }
+}
+
+@media (min-width: 768px) {
+    .text-center.description-cell {
+        max-width: 250px;
+    }
+}

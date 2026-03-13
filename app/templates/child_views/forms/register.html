@@ -1,0 +1,154 @@
+{% extends "base_form/base_form_submit.html" %}
+
+{% block head %}
+    <!-- Adds parent styling (e.g., common.css) to childview -->
+    {{ super() }}
+{% endblock %}
+
+{% block pageheader %}Sign Up{% endblock %}
+
+{% block content %}
+<h2>Account Details</h2>
+<form method="POST" action="{{ url_for('user.register') }}">
+    {{ form.hidden_tag() }}
+    <!-- First Name Field -->
+    <div class="form-group">
+        <div class="input-group">
+            {{ form.first_name(class="form-control", placeholder="First Name", size=32) }}
+        </div>
+        <!-- Display errors if any -->
+        {% if form.first_name.errors %}
+        <div class="text-danger" id="text-danger-js">
+            {% for error in form.first_name.errors %}
+                <p>{{ error }}</p>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Last Name Field -->
+    <div class="form-group">
+        <div class="input-group">
+            {{ form.last_name(class="form-control", placeholder="Last Name", size=32) }}
+        </div>
+        <!-- Display errors if any -->
+        {% if form.last_name.errors %}
+        <div class="text-danger" id="text-danger-js">
+            {% for error in form.last_name.errors %}
+                <p>{{ error }}</p>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Email Field -->
+    <div class="form-group">
+        <div class="input-group">
+            {{ form.email(class="form-control", placeholder="Email", id="email") }}
+        </div>
+        <!-- Display errors if any -->
+        {% if form.email.errors %}
+        <div class="text-danger" id="text-danger-js">
+            {% for error in form.email.errors %}
+                <p>{{ error }}</p>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+    
+    <!-- Password Field -->
+    <div class="form-group">
+        <div class="password-container">
+            {{ form.password(class="form-control", placeholder="Password", id="password") }}
+            <span id="togglePassword" class="toggle-password">
+                <i class="fas fa-eye"></i>
+            </span>
+        </div>
+        <!-- Display errors if any -->
+        {% if form.password.errors %}
+            <div class="text-danger" id="text-danger-js">
+                {% for error in form.password.errors %}
+                    <p>{{ error }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+
+    <!-- Confirm Password Field -->
+    <div class="form-group">
+        <div class="password-container">
+            {{ form.password_confirmation(class="form-control", placeholder="Confirm Password", size=32, id="confirmPassword") }}
+            <span id="toggleConfirmPassword" class="toggle-confirm-password">
+                <i class="fas fa-eye"></i>
+            </span>
+        </div>
+        <!-- Display errors if any -->
+        {% if form.password_confirmation.errors %}
+            <div class="text-danger" id="text-danger-js">
+                {% for error in form.password_confirmation.errors %}
+                    <p>{{ error }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+
+    <!-- Timezone Field -->
+    {{ form.timezone() }}
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+            document.getElementById('timezone').value = timezone;  // Match the ID to the form field's ID
+        });
+    </script>
+
+    <!-- Submit Button -->
+    <div class="form-group">
+        {{ form.submit(class="submit-btn") }}
+    </div>
+
+    <!-- Terms and Privacy Links -->
+    <div class="form-group terms-links">
+        <p>When you register by clicking the sign-up button, you agree to our
+            <a href="#" target="_blank">Terms and Conditions</a> and
+            <a href="#" target="_blank">Privacy Policy</a>.
+        </p>
+    </div>
+	
+	<!-- Already have an account? Link to login page -->
+    <div class="form-group privacy-policy">
+		<p>Already have an account? <a href="{{ url_for('user.login') }}">Login here</a>.</p>
+        <p>Return <a href="{{ url_for('home') }}">Home</a>.</p>
+	</div>
+</form>
+{% endblock %}
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const password = document.querySelector('#password');
+        
+        const toggleConfirmPassword = document.querySelector('#toggleConfirmPassword');
+        const togglePassword = document.querySelector('#togglePassword');
+        const confirmPassword = document.querySelector('#confirmPassword');
+
+        togglePassword.addEventListener('click', function () {
+            // Toggle the type attribute
+            const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
+            password.setAttribute('type', type);
+
+            // Toggle the eye icon
+            this.querySelector('i').classList.toggle('fa-eye');
+            this.querySelector('i').classList.toggle('fa-eye-slash');
+        });
+
+        toggleConfirmPassword.addEventListener('click', function () {
+            // Toggle the type attribute
+            const type = confirmPassword.getAttribute('type') === 'password' ? 'text' : 'password';
+            confirmPassword.setAttribute('type', type);
+
+            // Toggle the eye icon
+            this.querySelector('i').classList.toggle('fa-eye');
+            this.querySelector('i').classList.toggle('fa-eye-slash');
+        });
+    });
+</script>
+{% endblock %}

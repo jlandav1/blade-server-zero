@@ -1,0 +1,108 @@
+/* Optional: Style for Action buttons (if needed) */
+
+
+/* Headings in Content */
+h2 {
+    text-align: center;
+    margin-top: var(--spacing-xl);
+    margin-bottom: var(--spacing-md);
+}
+
+
+.form-control {
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    padding: var(--spacing-md);
+    font-size: 1rem;
+    width: 100%;
+    transition: border-color 0.3s ease;
+}
+
+.form-control:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.2rem rgba(17, 17, 17, 0.25);
+}
+
+.form-control::placeholder {
+    color: var(--text-muted);
+    opacity: 0.7;
+}
+
+.text-danger {
+    font-size: 0.875rem;
+    margin-top: var(--spacing-sm);
+    color: var(--text-danger);
+}
+
+.text-center.description-cell {
+    font-size: 0.75rem;
+    max-width: 250px; /* or any value like 25ch, 40%, etc. */
+    text-align: left;
+    white-space: normal;
+    word-break: break-word;
+}
+
+
+
+/* === Table Styling with Horizontal Scrolling === */
+.table {
+    background-color: var(--bg-light);
+    border-radius: var(--radius-sm);
+    width: 100%; /* Ensure table fits container */
+    margin-bottom: 0; /* Remove default margin to fit within .table-responsive */
+    table-layout: auto; /* Allow columns to adjust naturally */
+}
+
+.table-responsive {
+    overflow-x: auto; /* Enable horizontal scrolling */
+    -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
+    margin-bottom: var(--spacing-lg); /* Consistent spacing below table */
+    max-width: 100%; /* Prevent overflow beyond container */
+}
+
+.table th,
+.table td {
+    text-align: center;
+    vertical-align: middle;
+    padding: var(--spacing-md);
+    white-space: nowrap; /* Prevent text wrapping, trigger scroll instead */
+}
+
+.table thead th {
+    background-color: var(--bg-dark);
+    color: var(--text-color-default);
+    font-weight: 700;
+    position: sticky; /* Optional: Sticky headers */
+    top: 0;
+    z-index: 1;
+}
+
+.table tbody tr:hover {
+    background-color: #f1f1f1; /* Hover effect */
+}
+
+.table-striped tbody tr:nth-of-type(odd) {
+    background-color: rgba(0, 0, 0, 0.05); /* Striped effect */
+}
+
+
+/* === Responsive Adjustments === */
+@media (max-width: 767.98px) {
+
+    .table-responsive {
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .table th,
+    .table td {
+        padding: var(--spacing-sm); /* Reduce padding on mobile */
+        font-size: 0.875rem; /* Smaller text for mobile */
+    }
+}
+
+@media (min-width: 768px) {
+    .text-center.description-cell {
+        max-width: 250px;
+    }
+}
+

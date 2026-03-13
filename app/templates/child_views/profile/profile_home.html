@@ -1,0 +1,44 @@
+{% extends "base_user/base_user.html" %}
+
+{% block head %}
+    {{ super() }}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/child_views/profile/profile_home.css') }}">
+{% endblock %}
+
+{% block content %}
+<!-- Flash Messages -->
+<div id="dynamic-messages" class="myalert">
+    {% with messages = get_flashed_messages(with_categories=True) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <p class="myalert-{{ category }}">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+</div>
+
+<!-- Main Content -->
+<div class="container profile-container">
+    <!-- Profile Content -->
+    <div class="profile-card">
+        <h1 class="profile-title">Account Home</h1>
+        <div class="info-item">
+            <span class="info-label">Email:</span> {{ user.email }}
+        </div>
+        <div class="info-item">
+            <span class="info-label">Role:</span> {{ user.role }}
+        </div>
+        <div class="info-item">
+            <span class="info-label">Account Status:</span> 
+            <span class="badge bg-{{ 'success' if user.account_status == 'active' else 'warning' }}">
+                {{ user.account_status }}
+            </span>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+    <!-- Adds base scripts -->
+    {{ super() }}
+{% endblock %}

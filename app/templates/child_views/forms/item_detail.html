@@ -1,0 +1,106 @@
+{% extends "base_form/base_form_submit.html" %}
+
+{% block head %}
+    <!-- Adds parent styling (e.g., common.css) to childview -->
+    {{ super() }}
+{% endblock %}
+
+{% block pageheader %}Details for Item: {{ item.item_name }}{% endblock %}
+
+{% block content %}
+<form method="POST" action="{{ url_for('item.item_detail', id=item.id) }}" enctype="multipart/form-data">
+
+    <!-- CSRF token -->
+    {{ form.hidden_tag() }}
+
+    <!-- Item Name Field -->
+    <div class="form-group">
+        {{ form.item_name.label(class="form-label") }}
+        {{ form.item_name(class="form-control", placeholder="Enter item name") }}
+        {% if form.item_name.errors %}
+        <div class="text-danger" id="text-danger-js">
+            {% for error in form.item_name.errors %}
+                <p>{{ error }}</p>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Description Field -->
+    <div class="form-group">
+        {{ form.description.label(class="form-label") }}
+        {{ form.description(class="form-control", placeholder="Enter description") }}
+        {% if form.description.errors %}
+        <div class="text-danger" id="text-danger-js">
+            {% for error in form.description.errors %}
+                <p>{{ error }}</p>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Price Field -->
+    <div class="form-group">
+        {{ form.price.label(class="form-label") }}
+        {{ form.price(class="form-control", placeholder="Enter price") }}
+        {% if form.price.errors %}
+        <div class="text-danger" id="text-danger-js">
+            {% for error in form.price.errors %}
+                <p>{{ error }}</p>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Quantity in Stock Field -->
+    <div class="form-group">
+        {{ form.quantity_in_stock.label(class="form-label") }}
+        {{ form.quantity_in_stock(class="form-control", placeholder="Enter stock quantity") }}
+        {% if form.quantity_in_stock.errors %}
+        <div class="text-danger" id="text-danger-js">
+            {% for error in form.quantity_in_stock.errors %}
+                <p>{{ error }}</p>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Display Existing Images -->
+    <div class="form-group">
+        <label>Existing Images:</label>
+        <div>
+            {% for image in item.image_urls %}
+                <div>
+                    <img src="{{ image['url'] }}" alt="Image {{ loop.index }}" class="img-thumbnail" style="max-width: 200px;">
+                    <p>{{ image['description'] }}</p>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Image Upload Fields -->
+    <div class="form-group">
+        {{ form.image1.label(class="form-label") }}
+        {{ form.image1() }}
+    </div>
+
+    <div class="form-group">
+        {{ form.image2.label(class="form-label") }}
+        {{ form.image2() }}
+    </div>
+
+    <div class="form-group">
+        {{ form.image3.label(class="form-label") }}
+        {{ form.image3() }}
+    </div>
+
+    <!-- Submit Button -->
+    <div class="form-group">
+        {{ form.submit(class="submit-btn") }}
+    </div>
+</form>
+
+<!-- Back to Item List -->
+<p><a href="{{ url_for('item.item_list') }}">Back to item list</a></p>
+
+{% endblock %}

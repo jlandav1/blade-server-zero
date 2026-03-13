@@ -1,0 +1,39 @@
+{% block footer %}
+<div class="container">
+    <!-- Footer Rows: Contact Info and Social Media -->
+    <div class="row">
+        <!-- Contact Information Section -->
+        <div class="col-md-6 mb-4 mb-md-0">
+            <h5 class="text-uppercase">Contact Us</h5>
+            <ul class="list-unstyled">
+                <li><i class="bi bi-phone"></i> Phone: {{ config['BUSINESS_PHONE'] }}</li>
+                <li><i class="bi bi-envelope"></i> Email: {{ config['BUSINESS_EMAIL'] }}</li>
+                <li><i class="bi bi-geo-alt"></i> Address: {{ config['BUSINESS_ADDRESS'] }}</li>
+            </ul>
+        </div>
+
+        <!-- Social Media Section -->
+        <div class="col-md-6">
+            <h5 class="text-uppercase">Follow Us</h5>
+            <ul class="list-unstyled d-flex">
+                <li class="mr-3">
+                    <a href="https://tiktok.com" target="_blank" class="text-white"><i class="bi bi-tiktok"></i>TikTok</a>
+                </li>
+                <li class="mr-3">
+                    <a href="https://instagram.com" target="_blank" class="text-white"><i class="bi bi-instagram"></i>Instagram</a>
+                </li>
+                <li class="mr-3">
+                    <a href="https://youtube.com" target="_blank" class="text-white"><i class="bi bi-youtube"></i>YouTube</a>
+                </li>
+            </ul>
+        </div>
+
+    <!-- Footer Divider -->
+    <hr class="border-light">
+
+    <!-- Copyright Section -->
+    <div class="text-center">
+        <p class="mb-0">&copy; {{ config['LAST_UPDATE'] }} {{ config['APP_NAME'] }} - All Rights Reserved</p>
+    </div>
+</div>
+{% endblock %}

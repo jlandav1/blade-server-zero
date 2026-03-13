@@ -1,0 +1,130 @@
+<h2>Remove Images</h2>
+<div class="existing-images-wrapper">
+    <div id="existing-images-container">
+        <!-- Images will be dynamically inserted here -->
+        {% for url in urls %}
+            <div class="image-item">
+                <img src="{{ url }}" alt="Image" class="image-view">
+                <button class="remove-image-btn" data-url="{{ url }}">Remove</button>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+
+<script>
+    
+    
+    // Function to fetch and display images associated with the item
+    function loadExistingImages(itemId) {
+        $.ajax({
+            url: getItemsImageUrlsBlpRouteUrl.replace('0', itemId),  // Use the correct URL to get the images for this item
+            type: 'GET',
+            dataType: 'json',
+            success: function(data) {
+                const container = $('#existing-images-container');
+                container.empty();
+                if (data && data.length > 0) {
+                    data.forEach(function(url, index) {
+                        if (url && url !== "None") {
+                            const order = index + 1;
+                            const imgElement = $('<img>')
+                                .attr('src', url)
+                                .addClass('existing-image') // Class for styling
+                                .attr('id', 'image-' + order)
+                                .attr('image-order', order); // No inline styles!
+                            const imageWrapper = $('<div>').addClass('image-wrapper'); // Class for styling
+                            imageWrapper.append(imgElement);
+                            createRemoveButtonAndHandleRemoval(itemId, imgElement, imageWrapper, order);
+                            container.append(imageWrapper);
+                        }
+                    });
+                } else {
+                    container.html('<p>No images available.</p>'); // Use container variable
+                }
+            },
+            error: function(xhr, status, error) {
+                console.error("Error loading images:", error);
+                container.html('<p>Error loading images.</p>'); // Use container variable
+            }
+        });
+
+    }
+
+    // Function to handle image removal
+    document.querySelectorAll('.remove-image-btn').forEach(button => {
+        button.addEventListener('click', function() {
+            const imageUrl = button.getAttribute('data-url');
+            
+            // Send a request to remove the image from the database (API call)
+            fetch('/remove_image', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ url: imageUrl })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    // Remove the image from the UI
+                    button.parentElement.remove();
+                } else {
+                    alert('Error removing image');
+                }
+            });
+        });
+    });
+
+    // Handle image upload
+    document.getElementById('upload-image-form').addEventListener('submit', function(event) {
+        event.preventDefault();
+
+        const itemId = document.getElementById('item-id').value;
+        const formData = new FormData();
+        const imageFile = document.getElementById('image-upload').files[0];
+        formData.append('image', imageFile);
+        formData.append('item_id', itemId);
+
+        // Send the image file to the backend for uploading (OLD uploadImagesBlpRouteURL - editItemBlpRouteUrl)
+        fetch(editItemBlpRouteUrl.replace('0', itemId), {
+            method: 'POST',
+            body: formData
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                // Dynamically add the new image to the container
+                const newImageElement = document.createElement('div');
+                newImageElement.classList.add('image-item');
+                newImageElement.innerHTML = `
+                    <img src="${data.url}" alt="Image" class="image-view">
+                    <button class="remove-image-btn" data-url="${data.url}">Remove</button>
+                `;
+                document.getElementById('existing-images-container').appendChild(newImageElement);
+
+                // Add the remove button functionality for the new image
+                newImageElement.querySelector('.remove-image-btn').addEventListener('click', function() {
+                    const imageUrl = this.getAttribute('data-url');
+                    fetch('/remove_image', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({ url: imageUrl })
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            this.parentElement.remove();
+                        } else {
+                            alert('Error removing image');
+                        }
+                    });
+                });
+            } else {
+                alert('Error uploading image');
+            }
+        });
+    });
+
+</script>

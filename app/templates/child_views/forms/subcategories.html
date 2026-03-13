@@ -1,0 +1,93 @@
+<!-- templates/child_views/forms/subcategories.html -->
+{% extends "base_form/base_form_submit.html" %}
+
+{% block head %}
+    <!-- Parent styling -->
+    {{ super() }}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/child_views/admin/subcategories.css') }}">
+{% endblock %}
+
+{% block pageheader %}Add a Subcategory to '{{ category.name }}'{% endblock %}
+
+
+{% block content %}
+    <a href="{{ url_for('category.create_category') }}" class="back-icon-container" title="Back" aria-label="Back">
+        <i class="fas fa-angle-left"></i>  <!-- Or use 'fa-chevron-left' -->
+    </a>
+    <a href='{{ url_for("admin.dashboard") }}' class="exit-icon-container" title="Close" aria-label="Close">
+        <i class="fas fa-times"></i>
+    </a>
+    <form method="POST" action="{{ url_for('subcategory.create_subcategory', category_id=category.id) }}">
+        <!-- CSRF token -->
+        {{ form.hidden_tag() }}
+        
+        <!-- Subcategory Name Field -->
+        <div class="form-group">
+            <label for="subcategory_name">Subcategory</label>
+            {{ form.subcategory_name(class="form-control", id="subcategory_name", placeholder="Name") }}
+            {% if form.subcategory_name.errors %}
+            <div class="text-danger" id="text-danger-js">
+                {% for error in form.subcategory_name.errors %}
+                    <p>{{ error }}</p>
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Subcategory Description Field -->
+        <div class="form-group">
+            <label for="subcategory_description">Description</label>
+            {{ form.subcategory_description(class="form-control", id="subcategory_description", placeholder="E.g., All fiction books...") }}
+            {% if form.subcategory_description.errors %}
+            <div class="text-danger" id="text-danger-js">
+                {% for error in form.subcategory_description.errors %}
+                    <p>{{ error }}</p>
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+        
+        <!-- Submit Button -->
+        <div class="form-group">
+            {{ form.submit(class_="submit-btn") }}
+        </div>
+    </form>
+    <!-- Display Subcategories for the Parent Category -->
+    <h2 class="mt-5">'{{ category.name }}' Subcategories</h2>
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Subcategory</th>
+                    <th>Description</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for subcategory in subcategories %}
+                <tr id="subcategory-{{ subcategory.id }}" data-subcategory-id="{{ subcategory.id }}">
+                    <td class="text-center"><strong>{{ subcategory.name }}</strong></td>
+                    <td class="text-center description-cell">{{ subcategory.description }}</td>
+                    <td class="text-center">
+                        <div class="vertical-button-group">
+                            <a href="{{ url_for('subcategory.update_subcategory', subcategory_id=subcategory.id) }}" class="btn btn-add">Update</a>
+                            <!-- DELETE link styled as a button -->
+                            <a href="#" onclick="event.preventDefault(); document.getElementById('delete-subcategory-form-{{ subcategory.id }}').submit();" class="btn btn-delete">Delete</a>
+                        </div>
+                        <!-- Hidden delete form -->
+                        <form action="{{ url_for('subcategory.delete_subcategory', subcategory_id=subcategory.id) }}" method="POST" style="display: none;" id="delete-subcategory-form-{{ subcategory.id }}">
+                            {{ form.hidden_tag() }} <!-- CSRF token for security -->
+                            <input type="hidden" name="_method" value="DELETE"> <!-- Simulate DELETE method -->
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}
+
+{% block scripts %}
+    <!-- Parent styling -->
+    {{ super() }}
+{% endblock %}

@@ -1,0 +1,152 @@
+/* General container for tiles */
+.tile-grid {
+    display: flex;
+    justify-content: space-evenly; /* Distribute tiles evenly with equal space around each */
+    flex-wrap: nowrap; /* Prevent wrapping to next line */
+    align-items: stretch; /* Ensure tiles stretch to match height if content differs */
+    padding: 10px 0; /* Space above and below the grid */
+}
+
+/* Tile styling */
+.tile {
+    background-color: #fff; /* White background */
+    border: 1px solid #ddd; /* Light border */
+    border-radius: 8px; /* Rounded corners */
+    padding: 10px; /* Space inside the tile */
+    text-align: center; /* Center text */
+    flex: 1; /* Allow tiles to grow and shrink equally */
+    margin: 0 6px; /* Space between tiles */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1); /* Subtle shadow for depth */
+    max-width: calc(20% - 10px); /* Ensure tiles are roughly 20% wide minus margin */
+    min-width: 120px; /* Minimum width for each tile */
+    transition: all 0.3s ease; /* Smooth transition for hover effects */
+}
+
+/* Hover effect for tiles */
+.tile:hover {
+    transform: var(--transform-final);
+    transition: var(--transition-fast); /* Lift effect on hover */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2); /* Increased shadow on hover */
+}
+
+/* Tile header */
+.tile h2 {
+    margin: 0 0 10px 0;
+}
+
+/* Tile paragraph */
+.tile p {
+    font-size: 1.5em;
+    margin: 0;
+    color: #444;
+}
+
+/* Responsive adjustments for mobile */
+@media (max-width: 768px) {
+    .tile {
+        flex: 1 1 calc(25% - 20px); /* Adjust this to control tile size */
+        max-width: calc(25% - 20px); /* 25% is for 4 tiles per row, adjust as needed */
+        margin: 10px;
+        min-width: 100px; /* Minimum size for each tile */
+    }
+
+    .tile-grid {
+        flex-wrap: wrap; /* Prevent wrapping to next line */
+    }
+
+    table, thead, tbody, th, td, tr { 
+        display: block; 
+    }
+
+    table {
+        border-collapse: collapse;
+    }
+
+    thead tr { 
+        position: absolute;
+        top: -9999px;
+        left: -9999px;
+    }
+
+    th, td {
+        margin: 0;
+        padding: 10px; /* Adjust as needed */
+    }
+
+    tr, td {
+        min-height: 30px; /* Adjust as needed */
+    }
+
+    td {
+        overflow-y: auto; /* Adds a scroll bar if content exceeds height */
+    }
+
+    td:before { 
+        position: absolute;
+        top: 6px;
+        left: 6px;
+        width: 45%;
+        padding-right: 10px;
+        white-space: nowrap;
+        content: attr(data-label);
+        font-weight: bold;
+    }
+
+    /* Add data-label attribute to each <td> in your HTML */
+    tr td:nth-of-type(1):before { content: "ID"; }
+    tr td:nth-of-type(2):before { content: "First Name"; }
+    tr td:nth-of-type(3):before { content: "Last Name"; }
+    tr td:nth-of-type(4):before { content: "Email"; }
+    tr td:nth-of-type(5):before { content: "Account Status"; }
+    tr td:nth-of-type(6):before { content: "Role"; }
+    tr td:nth-of-type(7):before { content: "Last Login"; }
+    tr td:nth-of-type(8):before { content: "Timezone"; }
+}
+
+.table-wrapper {
+    display: block;
+    max-width: 100%;
+    overflow-x: scroll;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 800px; /* Adjust based on the number of columns */
+}
+
+th, td {
+    padding: 10px;
+    border: 1px solid #ddd;
+    text-align: left;
+    white-space: nowrap; /* Prevent text wrapping */
+}
+
+/* Fix the header at the top */
+thead th {
+    position: sticky;
+    top: 0;
+    background-color: #f8f8f8;
+    z-index: 2;
+}
+
+/* Fix the first column to the left */
+tbody td:first-child, thead th:first-child {
+    position: sticky;
+    left: 0;
+    background-color: #f8f8f8;
+    z-index: 1;
+}
+
+.table-wrapper::-webkit-scrollbar {
+    height: 8px;
+}
+
+.table-wrapper::-webkit-scrollbar-thumb {
+    background-color: darkgrey;
+    border-radius: 10px;
+}
+
+.table-wrapper::-webkit-scrollbar-track {
+    background-color: #f1f1f1;
+}

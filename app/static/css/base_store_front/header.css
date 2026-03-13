@@ -1,0 +1,181 @@
+/* 
+######################
+Header Start Container 
+######################
+*/
+
+.logo-wrapper-header {
+    max-width: 100%;
+    height: auto;
+    border-radius: 100%;
+}
+
+.logo-wrapper-header img {
+    padding: var(--spacing-sm);
+    max-width: 100%;
+    height: auto;
+}
+
+/* 
+######################
+Header Center Container 
+######################
+*/
+
+.navbar-brand {
+    color: var(--text-color-default) !important;
+    font-family: var(--font-family);
+    font-size: var(--font-size-xxl);
+    font-weight: var(--heading-font-weight);
+    text-transform: capitalize;
+    letter-spacing: 0.6px;
+    text-decoration: none;
+}
+
+/* 
+######################
+Header End Container 
+######################
+*/
+
+.navbar {
+    background-color: var(--primary-color);
+    padding: var(--spacing-md);
+    color: var(--text-color-default);
+    position: relative;
+    border-radius: var(--radius-md);
+    border: 2px transparent;
+}
+
+.navbar:hover {
+    border: 2px solid var(--text-color-default);
+    box-shadow: var(--shadow-primary-hover);
+}
+
+/* 
+######################
+Hamburger Icon 
+######################
+*/
+
+.hamburger-container {
+    display: inline-block;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    z-index: 1000;
+    transition: box-shadow 0.4s ease;
+}
+
+.hamburger-container .bar1,
+.hamburger-container .bar2,
+.hamburger-container .bar3 {
+    width: 30px;
+    height: 4px;
+    background-color: var(--text-color-default);
+    margin: var(--spacing-xs) 0;
+    transition: 0.4s ease;
+}
+
+/* 
+######################
+Divider 
+######################
+*/
+
+.divider {
+    border-top: 1px solid var(--text-color-default);
+    width: 95%;
+    margin: var(--spacing-sm) auto;
+    box-shadow: var(--shadow-subtle);
+}
+
+/* 
+######################
+Dropdown Menu Styling 
+######################
+*/
+
+#Menu {
+    background-color: var(--primary-color);
+    color: var(--text-color-default);
+    padding: var(--spacing-sm);
+    position: absolute;
+    top: calc(100% + var(--spacing-xs));
+    left: -45px;
+    width: 165px;
+    border-radius: var(--radius-sm);
+    text-align: center;
+    font-family: 'Roboto', sans-serif;
+
+    /* Transition Effects */
+    opacity: 0;
+    transform: scale(0.95);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    pointer-events: none;
+    z-index: 999;
+}
+
+#Menu.open {
+    opacity: 1;
+    transform: scale(1);
+    pointer-events: auto;
+}
+
+#Menu h2 {
+    margin: var(--spacing-sm) 0;
+    padding: var(--spacing-xs) 0;
+}
+
+#Menu .menu-item-secondary {
+    font-size: var(--font-size-md);
+}
+
+#Menu a {
+    text-decoration: none;
+    color: var(--text-color-default);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    display: block;
+    transition: background-color 0.2s ease;
+}
+
+#Menu a:hover {
+    background-color: var(--secondary-hover);
+}
+
+/* 
+######################
+Mobile Responsive 
+######################
+*/
+
+@media (max-width: 767.98px) {
+    .navbar {
+        padding: var(--spacing-xs);
+    }
+    /* Page header font size */
+    .navbar-brand {
+        font-size: var(--font-size-xl);
+        font-weight: var(--heading-font-weight);
+    }
+
+    #Menu {
+        left: -35px;
+        width: 125px;
+    }
+
+    #Menu h2 {
+        font-size: var(--font-size-lg);
+    }
+    
+    #Menu .menu-item-secondary {
+        font-size: var(--font-size-sm);
+    }
+
+    .hamburger-container .bar1,
+    .hamburger-container .bar2,
+    .hamburger-container .bar3 {
+        width: 27px;
+        height: 3px;
+        margin: var(--spacing-xxs) 0;
+    }
+}

@@ -1,0 +1,4 @@
+{% block footer %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/child_views/profile/profile_footer.css') }}">
+<p class="mb-0">&copy; {{ config['APP_NAME'] }} {{ config['LAST_UPDATE'] }}. All rights reserved.</p>
+{% endblock %}

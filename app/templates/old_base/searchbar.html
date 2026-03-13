@@ -1,0 +1,52 @@
+{% block search_filter %}
+<div class="container">
+    <div class="search_and_filter_container">
+    <div class="search_tools_container">
+        <div class="product_search_bar">
+            <form class="search_form" role="search" method="get" action="/search/" name="simple_search">
+                <div class="search_input_wrapper">
+                    <div class="input_wrapper">
+                        <input class="search_input" id="header_search_input" role="combobox" aria-autocomplete="list" aria-controls="search_suggestions_list" aria-expanded="true" aria-haspopup="listbox" aria-label="Search" aria-owns="search_suggestions_list" type="search" name="q" value="" autocapitalize="off" autocomplete="off" autocorrect="false" spellcheck="false" maxlength="75" enterkeyhint="search" placeholder="Shop Now.....">
+                    </div>
+                    <button class="search_submit" type="submit" aria-label="Search" data-tau="search_dialog_input_submit">
+                        <i class="fast_search">Search</i>
+                    </button>  
+                </div>
+                <input type="hidden" name="lang" value="en_US">
+            </form>
+        </div>
+    </div>
+    <div class="filter_bar_container">
+        <div class="cat_sub_filter_bucket">
+            <div class="category_dropdown_wrapper">
+                <select class="category_dropdown" id="category_dropdown_id">
+                    <option value="">Product Category</option>
+                    <option value="clothing_and_accessories">Clothing & Accessories</option>
+                    <option value="home_goods">Home Goods</option>
+                    <option value="electronics">Electronics</option>
+                    <option value="toys_games">Toys & Games</option>
+                    <option value="books_media">Books & Media</option>
+                    <option value="sports_outdoors">Sports & Outdoors</option>
+                    <option value="kids_baby">Kids & Baby</option>
+                    <option value="collectibles_antiques">Collectibles & Antiques</option>
+                </select>
+            </div>
+            <div class="sub_category_dropdown_wrapper">
+                <select class="sub_category_dropdown" id="sub_category_dropdown_id" disabled>
+                    <option>Product Type</option>
+                </select>
+            </div>
+        </div>
+        <div class="checkbox_pane_wrapper" id="checkbox_pane_wrapper_id">
+            <!-- Checkbox pane content will be dynamically inserted here -->
+        </div>
+        <div class="search_button_container">
+            <div class="search_button_wrapper">
+                <button class="search_button" id="search_button_id">Search</button>
+            </div>
+        </div>
+    </div>
+    </div>
+</div>
+{% endblock %}
+

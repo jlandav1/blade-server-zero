@@ -1,0 +1,273 @@
+/* General container */
+.container {
+    max-width: 600px;
+    margin: var(--spacing-xl) auto;
+    padding: var(--spacing-lg);
+    background-color: var(--background-muted);
+    border-radius: var(--radius-lg);
+    font-family: var(--font-family);
+    position: relative;
+    box-shadow: var(--shadow-subtle);
+    color: var(--primary-bg);
+}
+
+/* Close button */
+.close-btn {
+    position: absolute;
+    top: var(--spacing-sm);
+    right: var(--spacing-md);
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: var(--secondary-color);
+    cursor: pointer;
+}
+
+.close-btn:hover {
+    color: var(--text-dark);
+}
+
+/* Main header */
+h1 {
+    text-align: center;
+    margin-bottom: var(--spacing-md);
+}
+
+/* MFA status section */
+.mfa-status {
+    text-align: center;
+    font-weight: bold;
+    margin-bottom: var(--spacing-md);
+    color: var(--text-muted);
+}
+
+.status-icon {
+    margin-left: var(--spacing-sm);
+    font-weight: normal;
+}
+
+.status-icon.yes {
+    color: var(--icon-active); /* Uses green from token */
+  }
+  
+  .status-icon.no {
+    color: var(--icon-inactive); /* Bootstrap-style red; optionally create --danger-color */
+  }
+
+.pending {
+    background-color: var(--alerts-info-bg);
+    color: var(--alerts-info-text);
+    border: var(--alerts-info-border);
+}
+
+.danger {
+    background-color: var(--alerts-danger-bg);
+    color: var(--alerts-danger-text);
+    border: var(--alerts-danger-border);
+}
+
+.success {
+    background-color: var(--alerts-success-bg);
+    color: var(--text-dark);
+    border: var(--alerts-success-border);
+}
+
+.error {
+    background-color: var(--alerts-error-bg);
+    color: var(--alerts-error-text);
+    border: var(--alerts-error-border);
+}
+
+.info {
+    background-color: var(--alerts-info-bg);
+    color: var(--alerts-info-text);
+    border: var(--alerts-info-border);
+}
+
+/* Phone section */
+.phone-section {
+    margin-bottom: var(--spacing-md);
+}
+
+.phone-display {
+    font-weight: bold;
+    margin-top: var(--spacing-sm);
+    color: var(--text-dark);
+}
+
+
+
+/* Buttons */
+button[type="submit"] {
+    display: inline-block;
+    padding: var(--spacing-md) var(--spacing-lg);
+    font-size: var(--font-size-lg);
+    font-weight: var(--button-font-weight);
+    text-align: center;
+    text-decoration: none;
+    border-radius: var(--radius-sm);
+    background-color: var(--button-primary);
+    color: var(--text-color-default);
+    border: none;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    cursor: pointer;
+}
+button[type="submit"]:hover {
+    background-color: var(--button-primary-hover);
+    transform: var(--transform-final);
+    transition: var(--transition-fast);
+}
+button[type="submit"]:disabled {
+    background-color: var(--secondary-hover);
+    cursor: not-allowed;
+    transform: none;
+}
+
+
+
+.toggle-button {
+    display: inline-block; /* Or block, depending on your parent's display */
+    width: 100%; 
+    padding: var(--spacing-md) var(--spacing-lg);
+    background-color: var(--primary-color);
+    color: var(--text-color-default);
+    font-weight: var(--button-font-weight);
+    font-size: var(--font-size-lg);
+    text-align: center;
+    text-decoration: none;
+    border: none;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-btn);
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    margin-bottom: var(--spacing-sm); /* Now part of this class */
+}
+
+.toggle-button:hover {
+    background-color: var(--primary-hover);
+    box-shadow: var(--shadow-primary-hover);
+    cursor: pointer;
+}
+
+
+/* Link styling */
+a {
+    text-decoration: none;
+    color: var(--primary-color);
+}
+a:hover {
+    text-decoration: underline;
+    color: var(--primary-hover);
+}
+
+/* Data rates message */
+.data-rates {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-top: var(--spacing-sm);
+    text-align: center;
+}
+/* Terms links */
+.terms-links {
+    text-align: center;
+    margin-top: var(--spacing-sm);
+}
+
+
+/* Styles for the "Send Code Now" button after successful submission */
+.submit-btn.disabled-permanently {
+    cursor: not-allowed;
+    opacity: 0.5; /* Makes it appear grayed out */
+    background-color: #cccccc; /* Example background color */
+    border-color: #999999; /* Example border color */
+    pointer-events: none; /* Ensures it's not clickable */
+}
+/* Deemphasize phone number display after code sent*/
+.phone-section.deemphasized {
+    opacity: 0.7; /* Slightly fades the content */
+    color: #888; /* Makes the text a bit grayer */
+    /* You could also add a border or other visual cues */
+}
+
+
+/*  2FA code form used for entering the mfa mfa code once it has been sent */
+/* It is initally disabled */
+.code-form[disabled] {
+    opacity: 0.6;
+    pointer-events: none; /* Prevents clicks on disabled elements */
+}
+.code-form[disabled] input,
+.code-form[disabled] button {
+    cursor: not-allowed;
+}
+
+/* When enabled */
+.code-form {
+    margin-top: var(--spacing-lg);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+.code-form label {
+    font-weight: var(--heading-font-weight);
+    color: var(--text-dark);
+}
+.code-form input {
+    padding: var(--spacing-sm);
+    font-size: 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .container {
+        padding: var(--spacing-md);
+        margin: var(--spacing-lg) auto;
+    }
+
+    h1 {
+        font-size: 1.4em;
+    }
+
+    .code-form input,
+    button[type="submit"] {
+        font-size: 0.95rem;
+    }
+
+    .close-btn {
+        font-size: 1.25rem;
+        top: var(--spacing-sm);
+        right: var(--spacing-sm);
+    }
+
+    .phone-display {
+        font-size: 0.95rem;
+    }
+
+    .data-rates,
+    .terms-links {
+        font-size: 0.85rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: var(--spacing-sm);
+    }
+
+    h1 {
+        font-size: 1.2em;
+    }
+
+    .code-form input,
+    button[type="submit"] {
+        width: 100%;
+    }
+
+    .close-btn {
+        top: 10px;
+        right: 10px;
+    }
+}

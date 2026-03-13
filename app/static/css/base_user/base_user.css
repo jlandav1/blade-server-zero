@@ -1,0 +1,279 @@
+/* === Navbar === */
+.main-navbar {
+    background-color: var(--bg-dark); /* Dark gray for the top navbar */
+    border-bottom: 1px solid var(--border-gray);
+    height: var(--navbar-height); /* Explicit height matching body padding-top */
+    color: var(--text-color-default); /* Text color for brand and links */
+    font-weight: bold;
+    /* Ensure fixed positioning */
+    position: fixed; /* Ensure the navbar is fixed */
+    top: 0;          /* Ensure it's fixed to the very top */
+    width: 100%;     /* Ensure it spans the full width */
+    z-index: 1040;   /* Higher z-index to ensure it sits above other content */
+    /* border: solid 2px red; */
+}
+
+
+.logo-title-container {
+    flex: 1; /* Fills available space in the navbar */
+    display: flex;
+    align-items: center;
+    margin: 0 var(--gap-xxs);
+    justify-content: flex-end; /* Mobile first: left-align by default */
+    /* border: solid 2px blue; */
+  }
+  
+.logo-section {
+    /* border: solid 2px greenyellow; */
+    display: flex;
+    align-items: center;
+    gap: var(--gap-md);
+    flex-direction: row; /* Default: mobile layout (text left, image right) */
+}
+
+.logo-image {
+    width: 75px; /* Size of your logo image */
+    height: 75px;
+    border-radius: 50%; /* Make it circular if desired */
+}
+
+.logo-name {
+    font-size: var(--font-size-xl);
+    font-weight: bold;
+}
+
+/* === Sidebar === */
+.sidebar-panel {
+    position: fixed;
+    top: var(--navbar-height);
+    left: 0;
+    bottom: 0;
+    width: 25%; /* Matches col-md-3 */
+    background-color: var(--bg-subtle);
+    z-index: 1002;
+    padding: var(--spacing-md);
+    overflow-y: auto;
+    transition: width 0.3s ease, transform 0.3s ease;
+}
+
+/* Mobile toggle class */
+.sidebar-panel-mobile {
+    display: block !important; /* Force display on mobile when toggled */
+    width: 250px; /* Fixed width for mobile */
+    height: calc(100vh - var(--navbar-height) - var(--footer-height)); /* Viewport height minus navbar and footer */
+    bottom: var(--footer-height); /* End above footer */
+    transform: translateX(0); /* Start visible */
+}
+
+.sidebar-panel:not(.sidebar-panel-mobile) {
+    display: none; /* Hide by default on mobile */
+}
+
+.sidebar .nav-link {
+    color: var(--text-dark);
+    padding: var(--spacing-sm) var(--spacing-md);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.sidebar .nav-link:hover,
+.sidebar .nav-link.active {
+    background-color: var(--primary-color);
+    color: #fff;
+}
+
+.sidebar .nav-link i {
+    margin-right: var(--spacing-sm);
+    width: 1.5rem;
+}
+
+
+.my-shadow {
+    box-shadow: var(--shadow-box);
+}
+
+/* === Main Content === */
+.content-panel,
+main[role="main"].col-md-9.ml-sm-auto.col-lg-10.px-4 {
+    margin-top: var(--navbar-height);
+    margin-left: 0;
+    padding: var(--spacing-lg);
+    min-height: calc(100vh - var(--navbar-height) - var(--footer-height));
+    background-color: var(--bg-light);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-subtle);
+    transition: margin-left 0.3s ease, transform 0.3s ease;
+}
+
+main[role="main"] .container {
+    max-width: 100%;
+    padding: 0;
+}
+
+.content-scrollable {
+    margin-bottom: var(--footer-height);
+}
+.content-scrollable.p-4{
+    padding: 0 !important;
+}
+
+
+/* === Typography === */
+.view-header {
+    font-size: 2rem;
+    text-align: center;
+    color: var(--text-dark);
+    margin-bottom: var(--spacing-md);
+    margin-top: var(--spacing-md);
+}
+
+main[role="main"] h1,
+main[role="main"] h2,
+main[role="main"] h3 {
+    color: var(--text-dark);
+    margin-bottom: var(--spacing-md);
+}
+
+main[role="main"] .info-item {
+    color: var(--text-muted);
+}
+
+
+/* === Buttons === */
+.button-container-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 10vh;
+}
+
+
+.lrg-btn-link,
+main[role="main"] .btn,
+.btn {
+    display: inline-block;
+    padding: var(--spacing-md) var(--spacing-lg);
+    font-size: 1.125rem;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+    border-radius: var(--radius-sm);
+    color: #fff;
+    border: none;
+    background-color: var(--primary-color);
+    transition: var(--transition-fast);
+    transform: var(--transform-initial-state);
+}
+
+
+.lrg-btn-link:hover,
+main[role="main"] .btn:hover,
+.btn:hover {
+    color: #fff;
+    background-color: var(--primary-hover);
+    transform: var(--transform-final);
+}
+
+/* === Profile Card === */
+main[role="main"] .profile-card {
+    background-color: var(--bg-subtle);
+    padding: var(--spacing-lg);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-inset);
+}
+
+/* === Footer === */
+.footer-panel {
+    background-color: var(--bg-dark);
+    padding: var(--spacing-md) 0;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    height: var(--footer-height);
+    z-index: 1003;
+}
+
+.footer-panel p {
+    color: var(--text-color-default);
+    font-size: var(--font-size-md);
+}
+
+
+@media (min-width: 992px) {
+    .sidebar-panel {
+        width: 16.666%; /* Matches col-lg-2 */
+    }
+    .content-panel,
+    main[role="main"].col-md-9.ml-sm-auto.col-lg-10.px-4 {
+        margin-left: 16.666%;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .sidebar-toggle {
+        margin-left: var(--gap-sm);
+        /* border: solid 2px red; */
+    }
+
+    .logo-section {
+        /* border: solid 2px greenyellow; */
+        align-items: center;
+        gap: var(--gap-sm);
+    }
+    
+    .logo-image {
+        width: 60px; /* Size of your logo image */
+        height: 60px;
+    }
+
+    
+    .logo-name {
+        font-size: var(--font-size-md);
+    }
+
+    .navbar-nav {
+        text-align: center;
+        padding: var(--spacing-sm) 0;
+    }
+
+    .view-header {
+        font-size: 1.5rem;
+    }
+
+    .lrg-btn-link,
+    main[role="main"] .btn,
+    .btn {
+        padding: 0.75rem var(--spacing-md);
+        font-size: 1rem;
+    }
+    .footer-panel {
+        position: static;
+    }
+}
+
+@media (min-width: 768px) {
+    .logo-title-container {
+        justify-content: flex-start; /* Right-align for desktop and larger */
+      }
+    
+    .logo-section {
+        flex-direction: row-reverse;
+    }
+
+    .sidebar-panel {
+        display: block; /* Always visible on medium and up */
+    }
+
+    .sidebar-panel-mobile {
+        display: none !important; /* Disable toggle class on medium and up */
+        width: 16.666%; /* Revert to column width */
+        bottom: 0; /* Full height on desktop */
+        transform: none; /* Reset transform */
+    }
+    .content-panel,
+    main[role="main"].col-md-9.ml-sm-auto.col-lg-10.px-4 {
+        margin-left: 16.666%;
+    }
+}

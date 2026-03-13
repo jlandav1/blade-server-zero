@@ -1,0 +1,64 @@
+/* Optional: Style for Action buttons (if needed) */
+.table .btn {
+    margin-right: 5px;  /* Space between action buttons */
+}
+
+/* Center all table headers and content */
+table th, table td {
+    text-align: center;  /* Centers the text inside both <th> and <td> */
+    vertical-align: middle;  /* Ensures vertical alignment is in the center */
+    align-items: center;
+}
+
+.table td {
+    vertical-align: middle;
+}
+
+/* Optional: Styling for table image container */
+.image-container img {
+    margin-right: 10px;  /* Space between multiple images */
+    border-radius: 5px;  /* Optional rounded corners */
+}
+
+/* Optional: Style the hover effect on rows */
+table tbody tr:hover {
+    background-color: #f1f1f1; /* Light gray on hover */
+}
+
+
+.vertical-buttons a {
+    display: block;
+    margin-bottom: 5px;  /* Add some space between buttons */
+}
+
+/* Button Colors for Add, Edit, Delete */
+.vertical-buttons .btn.btn-add {
+    background-color: var(--button-add);
+}
+
+.vertical-buttons .btn.btn-edit {
+    background-color: var(--button-edit);
+}
+
+.vertical-buttons .btn.btn-delete {
+    background-color: var(--button-delete);
+}
+
+
+@media (max-width: 767.98px) {
+    .vertical-buttons a {
+        display: block;
+        width: 100%;
+        margin-bottom: var(--spacing-sm);
+        padding: 0.75rem;
+    }
+}
+
+@media (min-width: 768px) {
+
+    .vertical-buttons a {
+        margin-right: var(--spacing-sm);
+        margin-bottom: 0;
+    }
+
+}

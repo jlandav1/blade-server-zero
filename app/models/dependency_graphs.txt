@@ -1,0 +1,130 @@
+# High-Level Domains
+
+Corporation
+├── Gigs
+│    ├── Tasks
+│    │    ├── task_employee        (Employee ↔ Task)
+│    │    ├── task_tool            (Tool ↔ Task)
+│    │    └── task_supplies        (Task ↔ Supply, assoc object)
+│    ├── gig_employee              (Employee ↔ Gig)
+│    └── gig_tool                  (Tool ↔ Gig)
+│
+├── Employees
+│    ├── EmployeeYTDWages
+│    └── EmployeeGigHours
+│
+├── PayrollRuns
+│    └── Paychecks
+│
+├── Financials
+│    ├── IncomeEvent
+│    ├── COGSEntry
+│    ├── OverheadEntry
+│    ├── MonthlyExpense
+│    └── FinancialSnapshot
+│
+├── Taxes
+│    ├── TaxEstimate
+│    └── TaxInstallment
+│
+└── Capital
+     └── CapitalEvent
+
+# Core Entity Root entity — everything hangs off this
+
+Corporation (corporation.py)
+├── → PayrollRun
+├── → COGSEntry
+├── → OverheadEntry
+├── → MonthlyExpense
+├── → IncomeEvent
+├── → TaxEstimate
+├── → CapitalEvent
+├── → FinancialSnapshot
+└── → Gig
+
+Employees (employee.py)
+├── ⟷ Task        (task_employee)
+├── ⟷ Gig         (gig_employee)
+├── → EmployeeYTDWages
+├── → Paycheck
+└── → EmployeeGigHours
+
+
+# Gigs & Operations 
+
+Gig (gig.py)
+├── → Corporation
+├── ⟷ Employee    (gig_employee assoc table)
+├── ⟷ Tool        (gig_tool assoc table)
+├── → Task
+├── → IncomeEvent
+├── → COGSEntry
+└── → EmployeeGigHours
+
+
+Task (task.py)
+├── → Gig
+├── ⟷ Employee    (task_employee assoc table)
+├── ⟷ Tool        (task_tool assoc table)
+├── ⟷ Supply      (task_supplies — association object)
+└── ⟷ TaskGroup   (taskgroup_task assoc table)
+
+
+Tool (tool.py)
+├── ⟷ Gig     (gig_tool)
+└── ⟷ Task    (task_tool)
+
+Supply (supply.py)
+└── ⟷ Task    (task_supplies)
+
+
+TaskGroup (task_group.py)
+└── ⟷ Task    (taskgroup_task)
+
+# Payroll System
+
+PayrollRun (payroll_runs.py)
+├── → Corporation
+└── → Paycheck
+
+Paycheck (paychecks.py)
+├── → PayrollRun
+└── → Employee
+
+EmployeeYTDWages (emp_ytd_wages.py)
+└── → Employee
+
+
+# COGS & Overhead
+COGSEntry (cogs_entry.py)
+├── → Corporation
+└── → Gig (nullable)
+
+OverheadEntry (overhead_entry.py)
+└── → Corporation
+
+MonthlyExpense (monthly_expenses.py)
+└── → Corporation
+
+# Financial Reporting
+
+IncomeEvent (income_event.py)
+├── → Corporation
+└── → Gig
+
+FinancialSnapshot (finance_snapshot.py)
+└── → Corporation
+
+# Taxes
+
+TaxEstimate (tax_estimate.py)
+└── → Corporation
+
+TaxInstallment (tax_installment.py)
+└── → TaxEstimate
+
+# Capital Structure
+
+CapitalEvent (capital_event.py)
+└── → Corporation

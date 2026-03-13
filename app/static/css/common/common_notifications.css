@@ -1,0 +1,216 @@
+/* if notification has a container */
+.notification-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1050;
+    max-width: 300px;
+}
+
+.alert {
+    position: relative; /* Needed for positioning the close button */
+}
+.alert .close-btn {
+    position: absolute;
+    top: 0px;
+    left: 10px;
+    padding: 3px;
+    background: none;
+    border: none;
+    color: var(--text-dark);
+    font-size: var(--font-size-xl);
+    font-weight: var(--button-font-weight);
+    cursor: pointer;
+    opacity: 0.7;
+}
+.alert .close-btn:hover {
+    opacity: 1;
+}
+.alert-heading {
+    font-size: var(--font-size-md);
+    font-weight: var(--button-font-weigh);
+    color: var(--text-color-default);
+}
+.alert-success .alert-heading {
+    color: var(--text-color-default);
+}
+.alert-success {
+    background-color: var(--alerts-success-bg);
+    color: var(--alerts-success-text);
+    border-color: var(--alerts-success-border);
+    font-size: var(--font-size-lg);
+    font-weight: var(--heading-font-weight);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-subtle);
+    padding: var(--padding-alerts);
+}
+.alert-info {
+    background-color: var(--alerts-info-bg);
+    color: var(--alerts-info-text);
+    border-color: var(--alerts-info-border);
+    font-size: var(--font-size-md);
+    font-weight: var(--heading-font-weight);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-subtle);
+    padding: var(--padding-alerts);
+}
+.alert-error {
+    background-color: var(--alerts-error-bg);
+    color: var(--alerts-error-text);
+    border-color: var(--alerts-error-border);
+    font-size: var(--font-size-md);
+    font-weight: var(--heading-font-weight);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-subtle);
+    padding: var(--padding-alerts);
+}
+.alert-danger {
+    background-color: var(--alerts-danger-bg);
+    color: var(--alerts-danger-text);
+    border-color: var(--alerts-danger-border);
+    font-size: var(--font-size-md);
+    font-weight: var(--heading-font-weight);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-subtle);
+    padding: var(--padding-alerts);
+}
+.alert-warning {
+    background-color: var(--alerts-warning-bg); /* Yellow */
+    color: var(--alerts-warning-text);
+    border-color: var(--alerts-warning-border);
+    font-size: var(--font-size-md);
+    font-weight: var(--heading-font-weight);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-subtle);
+    padding: var(--padding-alerts);
+}
+
+.alert .message {
+    margin-left: 10px; /* Adjust the margin as needed */
+}
+@keyframes fadeIn {
+    0% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+@keyframes fadeOut {
+    0% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+
+
+
+.message {
+    margin: var(--spacing-sm) 0;
+    text-align: center;
+}
+.message .close-btn {
+    position: absolute;
+    top: 0px;
+    left: 10px;
+    padding: 5px;
+    background: none;
+    border: none;
+    color: var(--text-color-default);
+    font-size: var(--font-size-xl);
+    font-weight: var(--button-font-weight);
+    cursor: pointer;
+    opacity: 0.7;
+}
+.message .close-btn:hover {
+    opacity: 1;
+}
+.message .myalert-p {
+    border-radius: var(--radius-sm);
+    margin: 0; /* Remove default paragraph margin */
+    font-size: var(--font-size-md);
+    font-weight: var(--button-font-weight);
+    line-height: 1.5;
+}
+
+#text-danger-js { /* Assuming your div has this ID */
+    margin: var(--spacing-md) 0;
+    text-align: center;
+  }
+/* Base styles for the message paragraphs within the container */
+#text-danger-js  p {
+    background-color: var(--alerts-danger-bg); /* Light red background */
+    padding: 10px 15px;
+    border-radius: var(--radius-sm);
+    margin: 0; /* Remove default paragraph margin */
+    font-size: var(--font-size-md);
+    font-weight: var(--button-font-weight);
+    line-height: 1.5;
+    box-shadow: var(--shadow-box);
+    }
+  #text-danger-js p.success {
+    background-color: var(--alerts-success-bg) !important; /* Light green background */
+    color: var(--alerts-success-text); /* Dark green text */
+    border-color: var(--alerts-success-border); /* Green border */
+  }
+  #text-danger-js p.danger {
+    background-color: var(--alerts-danger-bg) !important; /* Light red background */
+    color: var(--alerts-danger-text); /* Dark red text */
+    border-color: var(--alerts-danger-border); /* Red border */
+  }
+  #text-danger-js p.warning {
+    background-color: var(--alerts-warning-bg) !important; /* Light red background */
+    color: var(--alerts-warning-text); /* Dark red text */
+    border-color: var(--alerts-warning-border); /* Red border */
+  }
+  #text-danger-jss p.info {
+    background-color: var(--alerts-info-bg) !important; /* Light red background */
+    color: var(--alerts-info-text); /* Dark red text */
+    border-color: var(--alerts-info-border); /* Red border */
+  }
+
+
+#dynamic-messages { /* Assuming your div has this ID */
+    margin: var(--spacing-md) 0;
+    text-align: center;
+  }
+  /* Base styles for the message paragraphs within the container */
+  #dynamic-messages p {
+    padding: 10px 15px;
+    border-radius: var(--radius-sm);
+    margin: 0; /* Remove default paragraph margin */
+    font-size: var(--font-size-md);
+    font-weight: var(--button-font-weight);
+    line-height: 1.5;
+    box-shadow: var(--shadow-box);
+  }
+  #dynamic-messages p.success {
+    background-color: var(--alerts-success-bg); /* Light green background */
+    color: var(--text-color-default); /* Dark green text */
+    border-color: var(--alerts-success-border); /* Green border */
+  }
+  #dynamic-messages p.danger {
+    background-color: var(--alerts-danger-bg); /* Light red background */
+    color: var(--text-dark); /* Dark red text */
+    border-color: var(--alerts-danger-border); /* Red border */
+  }
+  #dynamic-messages p.warning {
+    background-color: var(--alerts-warning-bg); /* Light red background */
+    color: var(--text-color-default); /* Dark red text */
+    border-color: var(--alerts-warning-border); /* Red border */
+  }
+  #dynamic-messages p.info {
+    background-color: var(--alerts-info-bg); /* Light red background */
+    color: var(--text-dark); /* Dark red text */
+    border-color: var(--alerts-info-border); /* Red border */
+  }
+
+@media (min-width: 768px) {
+/* note */
+}
+
+@media (max-width: 767.98px) {
+/* note */
+}

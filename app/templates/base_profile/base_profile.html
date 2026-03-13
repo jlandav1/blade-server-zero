@@ -1,0 +1,40 @@
+<!-- templates/base_profile/base_profile.html -->
+{% extends 'base_master/master.html' %}
+
+{% block head %}
+    <!-- Include Common Styling -->
+    {{ super() }}
+        <!--  Custom Styling For Nested -->
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/base_profile/base_profile.css') }}">
+{% endblock %}
+
+{% block body %}
+    <input type="hidden" id="user-id" name="user_id" value="{{ user_id }}">
+    <input type="hidden" id="edit-item-url" value="{{ url_for('item.edit_item', id=0)}}">
+    <input type="hidden" id="csrf_access_token" value="{{ csrf_access_token }}">
+    {% block navbar %}{% endblock %}
+    <main>
+        {% block content %}
+            <div class="profile-container">
+                <div class="profile-card">
+                        {% block profile_info %}{% endblock %}
+                        {% block profile_edit_details %}{% endblock %}
+                        {% block verify_phone %}{% endblock %}
+                </div>
+            </div>
+        {% endblock %}
+    </main>
+    {% block footer %}
+        {% include "base_profile/profile_footer.html" %}
+    {% endblock %}
+{% endblock %}
+
+{% block scripts %}
+    <!-- Adds super scripts from master.html to childviews -->
+    {{ super() }}
+    <!-- Pass dynamic variables to the external script -->
+    <script>
+        window.editItemBlpRouteUrl = "{{ url_for('item.edit_item', id=0) }}";
+        // window.csrfToken = "{{ csrf_token }}";
+    </script>
+{% endblock %}

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ email_title }}</title>
+</head>
+<body style="margin: 0; padding: 0; background-color: #f2f2f2; font-family: Arial, sans-serif;">
+  <table bgcolor="#F2F2F2" width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation">
+    <tbody>
+      <tr>
+        <td align="center" style="padding: 12px 24px;">
+          <table width="640" border="0" cellpadding="0" cellspacing="0" style="background-color: #ffffff; border: 1px solid #e8e8e8;">
+            <tbody>
+              <!-- Header with logo -->
+              <tr>
+                <td align="left" style="padding: 24px;">
+                  <a href="{{ header_logo_link }}" target="_blank">
+                    <img src="{{ header_logo_image }}" alt="Company Logo" width="172" height="32" border="0" />
+                  </a>
+                </td>
+              </tr>
+
+              <!-- Main content -->
+              <tr>
+                <td align="left" style="padding: 24px;">
+                  <h1 style="margin-bottom: 24px; font-size: 24px;">{{ email_title }}</h1>
+
+                  <p style="font-size: 16px; margin-bottom: 12px;">
+                    {{ email_body_intro }}
+                  </p>
+                  <p style="font-size: 16px; margin-bottom: 24px;">
+                    {{ email_body_detail }}
+                  </p>
+
+                  <!-- Context info -->
+                  <table width="100%" border="0" cellspacing="0" cellpadding="0" style="margin-bottom: 24px;">
+                    {% if username %}
+                    <tr>
+                      <td>• Account: <strong>{{ username }}</strong></td>
+                    </tr>
+                    {% endif %}
+                    {% if timestamp %}
+                    <tr>
+                      <td>• Date/Time: <strong>{{ timestamp }}</strong></td>
+                    </tr>
+                    {% endif %}
+                    {% if device and ip %}
+                    <tr>
+                      <td>• Device/IP: <strong>{{ device }} — <a href="#" target="_blank">{{ ip }}</a></strong></td>
+                    </tr>
+                    {% endif %}
+                    {% if location %}
+                    <tr>
+                      <td>• Location: <strong>{{ location }}</strong></td>
+                    </tr>
+                    {% endif %}
+                  </table>
+
+                  <!-- Verification / MFA code -->
+                  {% if action_code %}
+                  <p style="margin: 24px 0 12px; font-weight: bold;">Use this code:</p>
+                  <table border="0" cellspacing="0" cellpadding="0" style="margin-bottom: 24px;">
+                    <tr>
+                      <td align="center" bgcolor="#eaf1f1" style="font-size: 20px; padding: 12px 24px; border-radius: 5px; font-weight: bold;">
+                        {{ action_code }}
+                      </td>
+                    </tr>
+                  </table>
+                  {% endif %}
+
+                  <!-- Optional security warning -->
+                  {% if security_alert %}
+                  <p style="color: #de3723; margin-top: 36px;">
+                    If you did not initiate this request, please <a href="{{ reset_link }}" style="color: #de3723;">reset your password</a> immediately and enable <a href="{{ two_factor_link }}" style="color: #de3723;">2FA</a>.
+                  </p>
+                  {% endif %}
+
+                  <!-- Help section -->
+                  <p style="margin-top: 36px; font-size: 14px;">
+                    Need help? Visit <a href="{{ support_link }}" target="_blank">our support page</a> or paste this link in your browser:<br />
+                    <span style="word-break: break-all;">{{ support_chat_link }}</span>
+                  </p>
+                </td>
+              </tr>
+
+              <!-- Footer -->
+              <tr>
+                <td align="center" style="padding: 24px; font-size: 12px; color: #999;">
+                  <p>{{ company_address }}</p>
+                  <p>© {{ current_year }} {{ company_name }}. All rights reserved.</p>
+                  {% if footer_logo %}
+                  <img src="{{ footer_logo }}" alt="{{ company_name }}" width="40" height="40" />
+                  {% endif %}
+                  {% if founded_year %}
+                  <p>Serving customers since {{ founded_year }}.</p>
+                  {% endif %}
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</body>
+</html>

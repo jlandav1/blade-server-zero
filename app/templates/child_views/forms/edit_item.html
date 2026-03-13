@@ -1,0 +1,216 @@
+{% extends "base_form/base_form_submit.html" %}
+
+{% block head %}
+    <!-- Parent styling -->
+    {{ super() }}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/child_views/admin/edit_item.css') }}">
+{% endblock %}
+
+{% block pageheader %}Edit Item{% endblock %}
+
+
+{% block content %}
+<input type="hidden" id="item-id" name="item_id" value="{{ item.id }}">
+<div class="form-container">
+    <div class="sub-container edit-details">
+        {% include "child_views/forms/edit_item_details.html" %}
+        <script src="{{ url_for('static', filename='js/edit_item_details.js') }}"></script>  <!-- Loads first -->
+    </div>
+    <div class="sub-container present-images">
+        {% include "child_views/forms/present_images.html" %}
+        <script src="{{ url_for('static', filename='js/present_images.js') }}"></script>  <!-- Loads second -->
+    </div>
+    <div class="sub-container upload-images">
+        {% include "child_views/forms/upload_images.html" %}
+        <!-- <script src="{{ url_for('static', filename='js/upload_images.js') }}"></script> --> <!-- Loads third -->
+    </div>
+</div>
+
+<a href="{{ url_for('item.list_items') }}" 
+class="submit-btn" 
+style="margin: 5px 10px">
+Back to Dashboard
+</a>
+
+{% endblock %}
+
+{% block scripts %}
+    <!-- Parent scripts -->
+    {{ super() }}
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const accessToken = localStorage.getItem('access_token_cookie');
+        const csrfToken = document.getElementById('csrf_access_token').value;
+        const form = document.getElementById('edit-item-form');
+        if (!form) {
+            console.error('Form with id "edit-item-form" not found.');
+            AppHelpers.displayMessage('Form not found. Please try reloading the page.', 'danger');
+            return;
+        }
+
+        const submitButton = form.querySelector('.submit-btn');
+        if (!submitButton) {
+            console.error('Submit button with name "submit_edit_form" not found.');
+            AppHelpers.displayMessage('Submit button not found.', 'danger');
+            return;
+        }
+
+        if (form.dataset.listenerAdded) {
+            return;
+        }
+        form.dataset.listenerAdded = 'true';
+
+        // Load existing images
+        const itemId = document.getElementById('item-id')?.value;
+        if (itemId) {
+            if (typeof loadExistingImages === 'function') {
+                loadExistingImages(itemId);
+            } else {
+                console.warn('loadExistingImages function not defined.');
+            }
+        }
+
+        // Bind category change event to update subcategories
+        const categorySelect = document.getElementById('category_id');
+        if (categorySelect) {
+            categorySelect.addEventListener('change', function() {
+                const newCategoryId = this.value;
+                if (newCategoryId) {
+                    if (typeof updateSubcategories === 'function') {
+                        updateSubcategories(newCategoryId);
+                    } else {
+                        console.warn('updateSubcategories function not defined.');
+                        document.getElementById('subcategory_id').innerHTML = '<option value="">Select Subcategory</option>';
+                    }
+                } else {
+                    const subcategorySelect = document.getElementById('subcategory_id');
+                    if (subcategorySelect) {
+                        subcategorySelect.innerHTML = '<option value="">Select Subcategory</option>';
+                    }
+                }
+            });
+        }
+
+        submitButton.addEventListener('click', function(event) {
+            event.preventDefault();
+            submitButton.disabled = true;
+
+            const itemId = document.getElementById('item-id')?.value;
+            const csrfToken = document.querySelector('input[name="csrf_token"]')?.value;
+            const editItemUrl = document.getElementById('edit-item-url')?.value.replace('0', itemId || '0');
+
+            if (!itemId || !csrfToken || !editItemUrl) {
+                console.error('Missing required form inputs (item-id, csrf_token, or edit-item-url).');
+                AppHelpers.displayMessage('Form configuration error.', 'danger');
+                submitButton.disabled = false;
+                return;
+            }
+
+            const priceInput = document.getElementById('price');
+            if (!priceInput) {
+                AppHelpers.displayMessage('Price input field not found.', 'danger');
+                submitButton.disabled = false;
+                return;
+            }
+
+            const rawPrice = priceInput.value.trim();
+            const priceRegex = /^\d+\.\d{2}$/;
+            if (!priceRegex.test(rawPrice)) {
+                AppHelpers.displayMessage('Price must be in the format XX.XX (e.g., 12.34).', 'error', 'myalert-price');
+                submitButton.disabled = false;
+                return;
+            }
+
+            const priceAsNumber = parseFloat(rawPrice);
+            if (priceAsNumber <= 0) {
+                AppHelpers.displayMessage('Price must be a positive value.', 'error', 'myalert-price');
+                submitButton.disabled = false;
+                return;
+            }
+
+            const formData = {
+                csrf_token: csrfToken,
+                item_name: document.getElementById('item_name')?.value.trim() || '',
+                description: document.getElementById('description')?.value.trim() || '',
+                price: rawPrice,
+                quantity_in_stock: document.getElementById('quantity_in_stock')?.value || '0',
+                category_id: document.getElementById('category_id')?.value || '',
+                subcategory_id: document.getElementById('subcategory_id')?.value || ''
+            };
+
+            if (!formData.item_name) {
+                AppHelpers.displayMessage('Item name is required.', 'error', 'myalert-item_name');
+                submitButton.disabled = false;
+                return;
+            }
+            if (parseInt(formData.quantity_in_stock) < 0) {
+                AppHelpers.displayMessage('Quantity in stock cannot be negative.', 'error', 'myalert-quantity_in_stock');
+                submitButton.disabled = false;
+                return;
+            }
+
+            console.log('Sending form data:', formData);
+
+            $.ajax({
+                url: editItemUrl,
+                type: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-Requested-With': 'XMLHttpRequest'
+                    // 'Authorization': 'Bearer ' + localStorage.getItem('access_token_cookie')
+                },
+                data: JSON.stringify(formData),
+                success: function(response) {
+                    AppHelpers.displayMessage(response.message, response.category);
+                    console.log('Server response:', response);
+                    if (response.redirect_url) {
+                        window.location.href = response.redirect_url;
+                    } else {
+                        form.reset();
+                    }
+                    submitButton.disabled = false;
+                },
+                error: function(xhr, status, error) {
+                    console.error('Error:', error);
+                    document.querySelectorAll('.form-group .myalert').forEach(div => div.innerHTML = '');
+                    document.querySelectorAll('.is-invalid').forEach(el => el.classList.remove('is-invalid'));
+
+                    const responseData = xhr.responseJSON || {};
+                    const fieldErrors = responseData.errors || {};
+                    const generalMessage = responseData.message;
+
+                    if (fieldErrors) {
+                        for (const fieldName in fieldErrors) {
+                            if (fieldErrors.hasOwnProperty(fieldName)) {
+                                const errors = fieldErrors[fieldName];
+                                const fieldElement = document.getElementById(fieldName);
+                                if (fieldElement) {
+                                    const formGroup = fieldElement.closest('.form-group');
+                                    const errorDiv = formGroup.querySelector('.myalert');
+                                    const labelText = formGroup.querySelector(`label[for="${fieldName}"]`)?.textContent.replace(':', '').trim() || fieldName;
+                                    if (errorDiv) {
+                                        errorDiv.innerHTML = '';
+                                        errors.forEach(errorText => {
+                                            AppHelpers.displayMessage(`${labelText}: ${errorText}`, 'error', `myalert-${fieldName}`);
+                                        });
+                                        fieldElement.classList.add('is-invalid');
+                                    }
+                                } else {
+                                    AppHelpers.displayMessage(`${fieldName}: ${errors.join(', ')}`, 'danger');
+                                }
+                            }
+                        }
+                    }
+                    if (generalMessage) {
+                        AppHelpers.displayMessage(generalMessage, responseData.category || 'danger');
+                    }
+                    if (!fieldErrors && !generalMessage) {
+                        AppHelpers.displayMessage('An unknown validation error occurred.', 'danger');
+                    }
+                    submitButton.disabled = false;
+                }
+            });
+        });
+    });
+    </script>
+{% endblock %}

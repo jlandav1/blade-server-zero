@@ -1,0 +1,50 @@
+<!-- templates/child_views/main/new_clearance.html -->
+{% extends 'base_store_front/base_store_front.html' %}
+
+<!-- Extra styles specific to this page (optional) -->
+{% block head %}
+    <!-- Include Common Styling -->
+    {{ super() }}
+    <!-- Adds styling for new_clearance.html -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/child_views/main/clearance.css') }}">
+{% endblock %}
+
+{% block search %}
+    <div class="search-block">
+        {% include 'base_store_front/searchbar.html' %}
+    </div>
+{% endblock %}
+
+<!-- Main content of the page -->
+{% block content %}
+<div class="main-block">
+    <div class="product_panel_container">
+        <div class="product_panel" data-name="Lamp" data-gtm-display-name="Vintage Amber Lamp">
+            <a href="#"> 
+                <img src="{{ url_for('static', filename='images/staff.svg') }}" alt="Night Lamp" class="product_image"> 
+                <div class="product_info">
+                    <div class="product_title_wrapper">
+                        <h3 class="product_title">Your Grandma's Staff</h3> 
+                    </div> 
+                    <div class="product_description_wrapper">
+                        <p class="product_description">Black Staff</p> 
+                    </div>
+                    <div class="product_price_wrapper">
+                        <span class="product_price">$129.99</span> 
+                    </div>
+                </div>
+            </a>
+            <div class="action_container_buy_add_offer">
+                <button class="add_to_bag_button">Add to Bag</button>
+                <button class="make_offer_button">Make Offer</button>
+                <button class="buy_now_button">Buy Now</button>
+            </div>
+        </div>
+</div>
+{% endblock %}
+
+<!-- Extra scripts specific to this page (optional) -->
+{% block scripts %}
+    {{ super() }}
+    <!-- <script src="{{ url_for('static', filename='js/pages/home.js') }}"></script> -->
+{% endblock %}

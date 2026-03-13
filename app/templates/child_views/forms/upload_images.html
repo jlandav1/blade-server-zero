@@ -1,0 +1,44 @@
+<!-- Add for Systematic Notifications -->
+{% from "common/form_notifications.html" import render_field %}
+
+<h2>Add Images</h2>
+<form id="image-upload-form" method="POST" action="{{ url_for('item.edit_item', id=item.id) }}" enctype="multipart/form-data">
+    {{ image_form.hidden_tag() }}
+
+    {{ render_field(image_form.image1) }}
+    {{ render_field(image_form.image2) }}
+    {{ render_field(image_form.image3) }}
+    {{ render_field(image_form.image4) }}
+    <div class="form-group">
+        {{ image_form.submit(class="submit-btn") }}
+    </div>
+    <div class="form-messages"></div>
+</form>
+<script>
+    // Triggered on image upload form submission
+    $("#image-upload-form").click(function(event) {
+        event.preventDefault();  // Prevent the default form submission
+
+        // Create a new FormData object to hold the form data (including files)
+        var formData = new FormData($("#image-upload-form")[0]);  // '0' to get the actual DOM element
+
+        console.log("Sending form data:", formData);
+
+        // Send form data with images as payload (multipart/form-data)
+        $.ajax({
+            url: editItemBlpRouteURL.replace('0', categoryId),  // This URL will use the ID to process the request
+            type: 'POST',
+            data: formData,
+            processData: false,  // Important: don't let jQuery process the data (since it's FormData)
+            contentType: false,  // Important: don't set contentType to multipart/form-data
+            success: function(response) {
+                console.log("Server response:", response);
+                alert('Images uploaded successfully!');
+            },
+            error: function(xhr, status, error) {
+                console.error('Error:', error);
+                alert('An error occurred while uploading the images.');
+            }
+        });
+    });
+</script>

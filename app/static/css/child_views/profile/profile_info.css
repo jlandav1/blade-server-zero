@@ -1,0 +1,100 @@
+.profile-title {
+  color: var(--primary-color);
+  padding-bottom: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+
+.info-item {
+  flex: 1;
+  padding: var(--spacing-md);
+  background: var(--bg-subtle);
+  border-radius: var(--radius-sm);
+  width: 80%;
+  text-align: center;
+}
+
+.grid-container {
+  display: inline-flex;
+  max-width: 1200px; /* Limits the maximum width */
+  width: 85%; /* Allows the grid to fill available space up to max-width */
+  margin: 0 auto; /* Centers the grid horizontally */
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Flexible columns for desktop */
+  gap: 1rem; /* Space between grid items */
+  padding: 1rem;
+}
+
+.info-category-container {
+  background: var(--bg-subtle);
+  border: var(--alerts-success-border);
+  padding: var(--spacing-sm);
+  margin: var(--spacing-xxs);
+}
+
+
+.info-category-container-header {
+  font-size: var(--font-size-xl);
+  font-weight: var(--heading-font-weight);
+}
+
+.data-item {
+  flex: 1;
+  border-radius: var(--radius-sm);
+  text-align: start;
+  font-size: var(--font-size-xl);
+  margin-left: var(--spacing-xl);
+}
+
+
+.mfa-data-item {
+    font-weight: bold;
+    color: var(--text-muted);
+  }
+
+.status-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  font-size: var(--font-size-lg);
+  color: var(--text-muted); /* Fallback default icon color */
+}
+
+.status-icon.yes {
+  color: var(--icon-active); /* Uses green from token */
+}
+
+.status-icon.no {
+  color: var(--icon-inactive); /* Bootstrap-style red; optionally create --danger-color */
+}
+
+.phone-section {
+  text-align: center;
+}
+
+
+@media (max-width: 767.98px) {
+
+  .info-category-container-header {
+    font-size: var(--font-size-lg);
+  }
+
+  .data-item {
+      flex-direction: column;
+      font-size: var(--font-size-md);
+      padding: var(--spacing-xxs);
+  }
+
+  .data-item strong {
+      min-width: 100%;
+      margin-bottom: var(--spacing-xs);
+  }
+
+  .data-item .mfa-status {
+      margin-left: 0;
+      margin-top: var(--spacing-md);
+  }
+
+  .data-item span {
+      font-size: 0.95rem;
+  }
+}

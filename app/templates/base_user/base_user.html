@@ -1,0 +1,91 @@
+<!-- templates/base_user/base_user.html -->
+{% extends 'base_master/master.html' %}
+
+{% block head %}
+    <!-- Include Common Styling -->
+    {{ super() }}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base_user/base_user.css') }}">
+{% endblock %}
+
+{% block body %}
+    <nav class="navbar navbar-expand-md navbar-dark bg-dark fixed-top main-navbar">
+        <button id="sidebar-toggle-top" class="navbar-toggler sidebar-toggle" type="button">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="logo-title-container">
+            <a class="navbar-brand logo-section" href="{{ url_for('user.user_home') }}">
+                <span class="logo-name">{{ config['APP_NAME'] }}</span>
+                <img src="{{ url_for('static', filename='images/logo_large.svg') }}" alt="Logo" class="logo-image">
+            </a>
+        </div>
+    </nav>
+    <div class="main-wrapper">
+        <div class="container-fluid h-100 p-0"> 
+            <div class="row g-0 h-100"> 
+                <nav class="col-md-3 col-lg-2 d-md-block bg-sidebar sidebar-panel" id="sidebar">
+                    <div class="sidebar-sticky py-3">
+                        <ul class="nav flex-column">
+                            <li class="nav-item">
+                                <a class="nav-link sidebar-link" href="{{ url_for('user.user_home') }}">
+                                    <i class="fas fa-tachometer-alt"></i>
+                                    Home
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link sidebar-link" href="#">
+                                    <i class="fas fa-shopping-cart"></i>
+                                    Orders
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link sidebar-link" href="{{ url_for('shopnow') }}">
+                                    <i class="fas fa-shopping-bag"></i>
+                                    Storefront
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link sidebar-link" href="{{ url_for('user.user_profile') }}">
+                                    <i class="fa fa-user-circle"></i>
+                                    Account Profile
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link sidebar-link" href="#">
+                                    <i class="fas fa-cogs"></i>
+                                    Settings
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link sidebar-link" href="{{ url_for('user.logout') }}">
+                                    <i class="fa fa-sign-out"></i>
+                                    Logout
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </nav>
+                <main role="main" class="col-md-9 col-lg-10 content-panel">
+                    <div class="content-scrollable p-4"> 
+                        {% block content %}
+                            {% block profile_info %}{% endblock %}
+                            {% block profile_edit_details %}{% endblock %}
+                            {% block verify_phone %}{% endblock %}
+                        {% endblock %}
+                    </div>
+                </main>
+            </div>
+        </div>
+    </div>
+    <footer class="footer-panel text-center py-3">
+        <p class="mb-0">&copy; {{ config['APP_NAME'] }} {{ config['LAST_UPDATE'] }}. All rights reserved.</p>
+    </footer>
+{% endblock %}
+{% block scripts %}
+    <!-- Adds super scripts from master.html to childviews -->
+    {{ super() }}
+    <script>
+        document.getElementById('sidebar-toggle-top').addEventListener('click', function() {
+            document.getElementById('sidebar').classList.toggle('sidebar-panel-mobile');
+        });
+    </script>
+{% endblock %}

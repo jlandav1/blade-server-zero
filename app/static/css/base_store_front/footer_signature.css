@@ -1,0 +1,35 @@
+.footer-signature-wrapper {
+    padding-top: var(--spacing-md);
+    padding-bottom: var(--spacing-md);
+    text-align: center;
+  }
+
+.footer-section-signature {
+    padding-top: var(--spacing-sm);
+    text-align: center;
+}
+
+.footer-section-signature p {
+    color: var(--text-color-default);
+    font-family: var(--font-family);
+    font-size: var(--font-size-md);
+    text-align: center;
+    margin: 0;
+}
+
+/* Signature column */
+.signature-column {
+    text-align: center;
+    color: var(--text-color-default);
+    font-size: var(--font-size-sm);
+}
+
+
+
+/*  .footer-section-signature {
+    display: block;
+    display: inline-block;  
+    text-align: center;      
+    }
+*/
+    
