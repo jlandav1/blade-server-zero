@@ -8,7 +8,7 @@ from models import User, Item, TwoFactorCode, HomeAddress, ShippingAddress, Blac
 from forms import PasswordChangeForm, HomeAddressForm, ShippingAddressForm, BasicDetailsForm
 from flask import session, abort, make_response, render_template, jsonify, redirect, Response, url_for, flash, request, current_app
 from utils import verify_admin_logged_in_and_active, get_authenticated_user, generate_csrf_token, verify_jwt_token, verify_forgot_hashed_password_match, roles_required, verify_logged_in_and_active_user, validate_email_format, process_mfa_request, refresh_token_and_log, block_email, get_blocked_email_list
-from scripts import relativepath_templates_childviewsadmindashboardhtml, relativepath_templates_childviewsadminblockuserhtml, relativepath_templates_childviewsadminlistusershtml, relativepath_templates_childviewsprofileadminprofilehtml, relativepath_templates_childviewsprofileprofilehomehtml
+from proj_routes import relativepath_templates_childviewsadmindashboardhtml, relativepath_templates_childviewsadminblockuserhtml, relativepath_templates_childviewsadminlistusershtml, relativepath_templates_childviewsprofileadminprofilehtml, relativepath_templates_childviewsprofileprofilehomehtml
 
 blp = Blueprint('admin', __name__)
 

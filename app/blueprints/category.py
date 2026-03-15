@@ -5,7 +5,7 @@ from models.subcategories import Subcategory
 from forms import CreateCategoryForm, CreateSubcategoryForm, UpdateCategoryForm
 from flask_jwt_extended import jwt_required
 from utils import roles_required, verify_admin_logged_in_and_active
-from scripts import relativepath_templates_childviewsformscategorieshtml, relativepath_templates_childviewsformsupdatecategoryformhtml, relativepath_templates_childviewsformsupdatecategoryformhtml
+from proj_routes import relativepath_templates_childviewsformscategorieshtml, relativepath_templates_childviewsformsupdatecategoryformhtml, relativepath_templates_childviewsformsupdatecategoryformhtml
 
 # Create a blueprint for category management
 blp = Blueprint('category', __name__)

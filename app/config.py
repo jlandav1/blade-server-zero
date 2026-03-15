@@ -13,10 +13,10 @@ from app.paths import BASE_DIR
 # load_dotenv(dotenv_path='/Users/Shared/STNDVARS/commonchild.sh')
 
 # 1. Load the environment variables BEFORE the class is defined
-load_dotenv(dotenv_path='/Users/Josevv/Desktop/Main/Coding/corp/ignore/vars/env/gunicorn_corp.env')
+load_dotenv(dotenv_path='/Users/Josevv/Desktop/Main/Coding/corp/ignore/VARS/env/gunicorn_corp.env')
 
 # 2. Load specific secrets (this will NOT overwrite vars already set above)
-load_dotenv(dotenv_path='/Users/Josevv/Desktop/Main/Coding/corp/ignore/vars/env/commonchild.env')
+load_dotenv(dotenv_path='/Users/Josevv/Desktop/Main/Coding/corp/ignore/VARS/env/commonchild.env')
 
 
 

@@ -6,7 +6,7 @@ from functools import lru_cache
 from flask import flash, session, abort, redirect, url_for, request, current_app, render_template, jsonify
 from flask_jwt_extended import jwt_required, get_jwt, verify_jwt_in_request, get_jwt_identity
 from utils import generate_activation_token, create_account_verification_email, EmailUtility
-from scripts import relativepath_templates_childviewsformresponseregistrationconfirmationhtml, relativepath_static_imagesmylogopng, relativepath_templates_childviewsformsverificationtokenrenewhtml
+from proj_routes import relativepath_templates_childviewsformresponseregistrationconfirmationhtml, relativepath_static_imagesmylogopng, relativepath_templates_childviewsformsverificationtokenrenewhtml
 
 
 
