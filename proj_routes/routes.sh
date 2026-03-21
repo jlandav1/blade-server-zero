@@ -1,6 +1,6 @@
 ## VM Project active directory - only used for troubleshooting and venv ops jl_repo_v7 ###
 ## Step 1: Update any new extensions in this document
-## Step 2: Go to formate_routes.sh and re-run bash function call_format_routes_script to get the update list
+## Step 2: Go to format_routes.sh and re-run bash function call_format_routes_script to get the update list
 ## Use variables from routes.py in python program
 
 export REPOVAL="jl_repo_v7"

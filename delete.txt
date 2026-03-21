@@ -1,0 +1,166 @@
+Updating /Users/Shared/STNDVARS/entry.sh to value: carbide_blade...
+--- Verification ---
+export REPOVAL="carbide_blade"
+export LEGACYREPOVAL="carbide_blade"
+export SCAFFOLDNAME="carbide_blade"
+export SCAFFOLDPATH="${DEVDIRVAL}/${SCAFFOLDNAME}"
+REPODIRPATH="${DEVDIRVAL}/${REPOVAL}"
+OLDLOCALCODINGDIRVAL="${CODINGDIR}/${LEGACYREPOVAL}"
+MKAPPLOCALCODINGDIRVAL="${CODINGDIR}/${REPOVAL}"
+export VMPROJDIRNAME="${REPOVAL}"
+export DBNAME="db_${REPOVAL}"
+export DBADMIN="db_admin_${REPOVAL}"
+        export GUNICORNENVFILEREADYNAME="gunicorn_${REPOVAL}.env"
+        export GUNICORNSOCKETFILENAME="gunicorn_socket_${REPOVAL}.socket"
+        # export GUNICORNENVFILEREADYNAME="gunicorn_${REPOVAL}.env"
+        export NGINXCUSTOMDOMAINBLOCKFILENAME="${REPOVAL}.conf"
+        export NGINXLEGACYCUSTOMDOMAINBLOCKFILENAME="${LEGACYREPOVAL}.conf"
+Refresing key scripts.
+🔄 Processing and quoting /Users/Shared/STNDVARS/entry.sh...
+✅ Conversion complete: /Users/Josevv/Desktop/Main/Coding/carbide_blade/ignore/VARS/env/entry.env
+🔄 Processing and quoting /Users/Shared/STNDVARS/commonchild.sh...
+✅ Conversion complete: /Users/Shared/STNDVARS/commonchild.env
+🔄 Processing and quoting /Users/Josevv/Desktop/Main/Coding/carbide_blade/ignore/GUNICORN/processing_scripts/gunicornvars_populated.sh...
+✅ Conversion complete: /Users/Josevv/Desktop/Main/Coding/carbide_blade/ignore/GUNICORN/config_files/gunicorn_carbide_blade.env
+File already exists: /Users/Josevv/Desktop/Main/Coding/carbide_blade/ignore/GUNICORN/processing_scripts/gunicornvars_populated.sh
+Sourcing /Users/Shared/STNDVARS/varssource.sh
+Sourcing /Users/Shared/STNDVARS/entry.sh
+Sourcing /Users/Shared/STNDVARS/scaff_directoryvars.sh
+Sourcing /Users/Shared/STNDVARS/locsysconfig_directoryvars.sh
+Sourcing /Users/Shared/STNDVARS/commonchild.sh
+Sourcing /Users/Shared/STNDVARS/vmprojdir_directoryvars.sh
+Sourcing /Users/Shared/STNDVARS/vmsysconfig_directoryvars.sh
+Sourcing /Users/Shared/STNDVARS/repodir_directoryvars.sh
+
+
+Updating the legacy reponame from '(carbide_blade)' to '(zoey_fray)'
+Updated LEGACYREPOVAL to "zoey_fray" in /Users/Josevv/Desktop/Main/Coding/carbide_blade/ignore/VARS/directory/entry.sh
+Sourced /Users/Josevv/Desktop/Main/Coding/carbide_blade/ignore/VARS/directory/entry.sh: LEGACYREPOVAL is now set to 'zoey_fray'
+Updating the current reponame from '(carbide_blade)' to '(zoey_fray)'
+Updated REPOVAL to "zoey_fray" in /Users/Josevv/Desktop/Main/Coding/carbide_blade/ignore/VARS/directory/entry.sh
+Sourced /Users/Josevv/Desktop/Main/Coding/carbide_blade/ignore/VARS/directory/entry.sh: REPOVAL is now set to 'zoey_fray'
+Refresing script sources.
+Traceback (most recent call last):
+  File "<string>", line 3, in <module>
+FileNotFoundError: [Errno 2] No such file or directory
+Traceback (most recent call last):
+  File "<string>", line 3, in <module>
+FileNotFoundError: [Errno 2] No such file or directory
+
+Updating REPOVAL to 'zoey_fray' in /Users/Shared/STNDVARS/entry.sh...
+--- Verification ---
+export REPOVAL="zoey_fray"
+[OK] Match! Inode: 137918607 -> /Users/Josevv/Desktop/Main/Coding/zoey_fray/ignore/VARS/directory/entry.sh
+Error: Command '['/Users/Josevv/Desktop/Main/Coding/zoey_fray/.venv/bin/python3', '-Im', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+Ownership of '/Users/Josevv/Desktop/Main/Coding/zoey_fray/ignore/VARS/directory' and all contents set to josevv:staff
+Directories set to 755, files set to 644 under '/Users/Josevv/Desktop/Main/Coding/zoey_fray/ignore/VARS/directory'
+--> Initializing Python 3.11 Environment at: /Users/Josevv/Desktop/Main/Coding/zoey_fray/.venv
+ERROR: Could not install packages due to an OSError: [Errno 2] No such file or directory
+
+
+[notice] A new release of pip is available: 24.2 -> 26.0.1
+[notice] To update, run: python3.11 -m pip install --upgrade pip
+[FAILURE] Setup failed during venv or pip installation
+✅ SQL file created at: /Users/Josevv/Desktop/Main/Coding/zoey_fray/ignore/MYSQL/create_database/create_db.sql
+user    host
+zoey_fray_admin localhost
+Database (zoey_fray)
+zoey_fray
+Grants for zoey_fray_admin@localhost
+GRANT USAGE ON *.* TO `zoey_fray_admin`@`localhost`
+GRANT ALL PRIVILEGES ON `zoey_fray`.* TO `zoey_fray_admin`@`localhost`
+Updating /Users/Shared/STNDVARS/entry.sh to value: zoey_fray...
+--- Verification ---
+export REPOVAL="zoey_fray"
+export LEGACYREPOVAL="carbide_blade"
+export SCAFFOLDNAME="zoey_fray"
+export SCAFFOLDPATH="${DEVDIRVAL}/${SCAFFOLDNAME}"
+REPODIRPATH="${DEVDIRVAL}/${REPOVAL}"
+OLDLOCALCODINGDIRVAL="${CODINGDIR}/${LEGACYREPOVAL}"
+MKAPPLOCALCODINGDIRVAL="${CODINGDIR}/${REPOVAL}"
+export VMPROJDIRNAME="${REPOVAL}"
+export DBNAME="db_${REPOVAL}"
+export DBADMIN="db_admin_${REPOVAL}"
+        export GUNICORNENVFILEREADYNAME="gunicorn_${REPOVAL}.env"
+        export GUNICORNSOCKETFILENAME="gunicorn_socket_${REPOVAL}.socket"
+        # export GUNICORNENVFILEREADYNAME="gunicorn_${REPOVAL}.env"
+        export NGINXCUSTOMDOMAINBLOCKFILENAME="${REPOVAL}.conf"
+        export NGINXLEGACYCUSTOMDOMAINBLOCKFILENAME="${LEGACYREPOVAL}.conf"
+Refresing key scripts.
+🔄 Processing and quoting /Users/Shared/STNDVARS/entry.sh...
+✅ Conversion complete: /Users/Josevv/Desktop/Main/Coding/zoey_fray/ignore/VARS/env/entry.env
+🔄 Processing and quoting /Users/Shared/STNDVARS/commonchild.sh...
+✅ Conversion complete: /Users/Shared/STNDVARS/commonchild.env
+🔄 Processing and quoting /Users/Josevv/Desktop/Main/Coding/zoey_fray/ignore/GUNICORN/processing_scripts/gunicornvars_populated.sh...
+✅ Conversion complete: /Users/Josevv/Desktop/Main/Coding/zoey_fray/ignore/GUNICORN/config_files/gunicorn_zoey_fray.env
+File already exists: /Users/Josevv/Desktop/Main/Coding/zoey_fray/ignore/GUNICORN/processing_scripts/gunicornvars_populated.sh
+Sourcing /Users/Shared/STNDVARS/varssource.sh
+Sourcing /Users/Shared/STNDVARS/entry.sh
+Sourcing /Users/Shared/STNDVARS/scaff_directoryvars.sh
+Sourcing /Users/Shared/STNDVARS/locsysconfig_directoryvars.sh
+Sourcing /Users/Shared/STNDVARS/commonchild.sh
+Sourcing /Users/Shared/STNDVARS/vmprojdir_directoryvars.sh
+Sourcing /Users/Shared/STNDVARS/vmsysconfig_directoryvars.sh
+Sourcing /Users/Shared/STNDVARS/repodir_directoryvars.sh
+Error: While importing 'main', an ImportError was raised:
+
+Traceback (most recent call last):
+  File "/opt/homebrew/lib/python3.11/site-packages/flask/cli.py", line 245, in locate_app
+    __import__(module_name)
+  File "/Users/Josevv/Desktop/Main/Coding/zoey_fray/main.py", line 2, in <module>
+    from app import create_app
+  File "/Users/Josevv/Desktop/Main/Coding/zoey_fray/app/__init__.py", line 5, in <module>
+    from app.config import Config, DevelopmentConfig
+  File "/Users/Josevv/Desktop/Main/Coding/zoey_fray/app/config.py", line 3, in <module>
+    from dotenv import load_dotenv
+ModuleNotFoundError: No module named 'dotenv'
+
+
+Usage: flask [OPTIONS] COMMAND [ARGS]...
+Try 'flask --help' for help.
+
+Error: No such command 'db'.
+Error: While importing 'main', an ImportError was raised:
+
+Traceback (most recent call last):
+  File "/opt/homebrew/lib/python3.11/site-packages/flask/cli.py", line 245, in locate_app
+    __import__(module_name)
+  File "/Users/Josevv/Desktop/Main/Coding/zoey_fray/main.py", line 2, in <module>
+    from app import create_app
+  File "/Users/Josevv/Desktop/Main/Coding/zoey_fray/app/__init__.py", line 5, in <module>
+    from app.config import Config, DevelopmentConfig
+  File "/Users/Josevv/Desktop/Main/Coding/zoey_fray/app/config.py", line 3, in <module>
+    from dotenv import load_dotenv
+ModuleNotFoundError: No module named 'dotenv'
+
+
+Usage: flask [OPTIONS] COMMAND [ARGS]...
+Try 'flask --help' for help.
+
+Error: No such command 'db'.
+Error: While importing 'main', an ImportError was raised:
+
+Traceback (most recent call last):
+  File "/opt/homebrew/lib/python3.11/site-packages/flask/cli.py", line 245, in locate_app
+    __import__(module_name)
+  File "/Users/Josevv/Desktop/Main/Coding/zoey_fray/main.py", line 2, in <module>
+    from app import create_app
+  File "/Users/Josevv/Desktop/Main/Coding/zoey_fray/app/__init__.py", line 5, in <module>
+    from app.config import Config, DevelopmentConfig
+  File "/Users/Josevv/Desktop/Main/Coding/zoey_fray/app/config.py", line 3, in <module>
+    from dotenv import load_dotenv
+ModuleNotFoundError: No module named 'dotenv'
+
+
+Usage: flask [OPTIONS] COMMAND [ARGS]...
+Try 'flask --help' for help.
+
+Error: No such command 'db'.
+✅ Flask DB reset complete
+▶ Running common setup with run_id = 1774034546
+▶ Bootstrapping utilities: 99_utils.sql
+mysql: [Warning] Using a password on the command line interface can be insecure.
+▶ Utilities ready (test_context ensured).
+▶ Running purge: 10_setup.sql
+mysql: [Warning] Using a password on the command line interface can be insecure.
+ERROR 1146 (42S02) at line 8: Table 'zoey_fray.tax_installments' doesn't exist

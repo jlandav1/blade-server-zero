@@ -1,5 +1,5 @@
 # Auto-generated from Bash script
-## This python module was created by bash script /Users/Josevv/Desktop/Main/Coding/jl_repo_v7/scripts/routes.sh ###
+## This python module was created by bash script /Users/Josevv/Desktop/Main/Coding/carbide_blade/proj_routes/routes.sh ###
 # Do not edit manually
 
 ## VM Project active directory - only used for troubleshooting and venv ops jl_repo_v7 ###
@@ -7,7 +7,7 @@
 ## Step 2: Go to formate_routes.sh and re-run bash function call_format_routes_script to get the update list
 ## Use variables from routes.py in python program
 
-REPOVAL=f"jl_repo_v7"
+REPOVAL=f"carbide_blade"
 PROJECTROOTLOGNAME=f"app.log"
 VENVNAME=f".venv"
 MANAGEDBNAME=f"manage.py"
@@ -62,7 +62,7 @@ APPPROJDIR_SCHEMASINIT=f"{APPPROJDIR_SCHEMASDIR}/__init__.py"
 APPPROJDIR_SCHEMASPASSWRDRESET=f"{APPPROJDIR_SCHEMASDIR}/password_reset_schema.py"
 APPPROJDIR_SCHEMASREGISTERUSER=f"{APPPROJDIR_SCHEMASDIR}/register_user_schema.py"
 APPPROJDIR_SCHEMASUSER=f"{APPPROJDIR_SCHEMASDIR}/user_schema.py"
-APPPROJDIR_PROJROUTESSDIR=f"{APPPROJDIR_PROJECTROOTPATH}/scripts"
+APPPROJDIR_PROJROUTESSDIR=f"{APPPROJDIR_PROJECTROOTPATH}/proj_routes"
 APPPROJDIR_PROJROUTES=f"{APPPROJDIR_PROJROUTESSDIR}/routes.sh"
 APPPROJDIR_STATICDIR=f"{APPPROJDIR_PROJECTROOTPATH}/static"
 APPPROJDIR_STATICSSDIR=f"{APPPROJDIR_STATICDIR}/css"
