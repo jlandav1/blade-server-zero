@@ -1,11 +1,11 @@
 # Auto-generated from Bash script
-## This python module was created by bash script /Users/Josevv/Desktop/Main/Coding/tungsten_bar/ignore/SCRIPTS/proj_dir_routes/mid_processing/pathvariables.sh ###
+## This python module was created by bash script /Users/Josevv/Desktop/Main/Coding/dipthong-fr/ignore/SCRIPTS/proj_dir_routes/mid_processing/pathvariables.sh ###
 # Do not edit manually
 
 # Project directory location (parent directory)
 OPTPROJLAKEDIRPATH=f"/var/www"
 # Base path directory name
-REPOVAL=f"tungsten_bar"
+REPOVAL=f"dipthong-fr"
 
 app_dir=f"app"
 relativepath_app_blueprintsuserpy=f"blueprints/user.py"
