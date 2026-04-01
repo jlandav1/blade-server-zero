@@ -1,11 +1,11 @@
 # Auto-generated from Bash script
-## This python module was created by bash script /Users/Josevv/Desktop/Main/Coding/blade-server-one/ignore/SCRIPTS/proj_dir_routes/mid_processing/pathvariables.sh ###
+## This python module was created by bash script /Users/Josevv/Desktop/Main/Coding/blade-server-two/ignore/SCRIPTS/proj_dir_routes/mid_processing/pathvariables.sh ###
 # Do not edit manually
 
 # Project directory location (parent directory)
 OPTPROJLAKEDIRPATH=f"/var/www"
 # Base path directory name
-REPOVAL=f"blade-server-one"
+REPOVAL=f"blade-server-two"
 
 app_dir=f"app"
 relativepath_app_blueprintsuserpy=f"blueprints/user.py"

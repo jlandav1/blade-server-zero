@@ -1,8 +1,8 @@
 """Fresh Build
 
-Revision ID: 181b4f74a962
+Revision ID: b17b763597c8
 Revises: 
-Create Date: 2026-04-01 09:34:28.569070
+Create Date: 2026-04-01 11:22:31.355820
 
 """
 from alembic import op
@@ -10,7 +10,7 @@ import sqlalchemy as sa
 
 
 # revision identifiers, used by Alembic.
-revision = '181b4f74a962'
+revision = 'b17b763597c8'
 down_revision = None
 branch_labels = None
 depends_on = None
